@@ -52,12 +52,16 @@
 .strip a[aria-current] .mini { outline: 3px solid var(--red); }
 .strip span:last-child { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-@media (max-width: 900px) {
+/* Long groups need a row of their own before the window gets this narrow. */
+@media (max-width: 1300px) {
   .reader .bar { flex-wrap: wrap; }
   .reader .brand { margin-right: auto; }
   .reader .tabs[hidden] + .btn { margin-left: 0; }
   .tabs { order: 2; flex: 1 0 100%; margin: 0; overflow-x: auto; scrollbar-width: none; }
   .tabs a:first-child { padding-left: 0; }
+  .now { grid-template-columns: minmax(15rem, 1fr) minmax(0, calc((100dvh - 20rem) * 1.6)); }
+}
+@media (max-width: 900px) {
   .now { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: stretch; gap: 1.1rem; }
   #ask { max-width: none; font-size: 1.15rem; margin-top: .4rem; }
   .go { margin-top: 1rem; }
