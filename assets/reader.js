@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const $ = s => document.querySelector(s), PATHS = window.PATHS;
+  const $ = s => document.querySelector(s), PATHS = window.PATHS, GROUPS = window.GROUPS;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   let path = null, at = 0, frame = 0, playing = false, showing = false;
 
@@ -8,8 +8,8 @@
   const link = (p, s) => `#${p.id}/${s.id}`;
 
   function build() {
-    $("#goals").innerHTML = PATHS.map(p => `<a class="goal" href="${link(p, p.steps[0])}"><span class="shot">${pic(p, p.steps[p.steps.length - 1])}</span><strong>${p.name}</strong><small>${p.goal}</small></a>`).join("");
-    $("#tabs").innerHTML = PATHS.map(p => `<a href="${link(p, p.steps[0])}">${p.name}</a>`).join("");
+    $("#goals").innerHTML = GROUPS.map(g => `<section id="group-${g.id}"><h2>${g.name}</h2><p>${g.line}</p><div class="tiles">${PATHS.filter(p => p.group === g.id).map(p => `<a class="goal" href="${link(p, p.steps[0])}"><span class="shot">${pic(p, p.steps[p.steps.length - 1])}</span><strong>${p.name}</strong><small>${p.goal}</small></a>`).join("")}</div></section>`).join("");
+    $("#jump").innerHTML = GROUPS.map(g => `<button class="btn line" data-to="group-${g.id}">${g.name}</button>`).join("");
   }
 
   function stop() { cancelAnimationFrame(frame); playing = false; SONG.stop(); }
@@ -31,14 +31,14 @@
   }
   function play() {
     if (path.steps[at].sound) return listen();
-    const s = path.steps[at], p = path, t0 = performance.now(), long = SCENES.moving[p.id][s.id];
+    const s = path.steps[at], p = path, t0 = performance.now(), long = SCENES.moving[p.id][s.id], all = Math.round(long / 1000 * 12);
     let last = -1;
     playing = true; label();
     const tick = now => {
       if (!playing) return;
       // Two screen frames per drawing, the way animation is usually shot.
-      const n = Math.floor(((now - t0) % (long + 500)) / long * 24);
-      if (n !== last) { last = n; paint(p, s, Math.min(1, n / 23)); }
+      const n = Math.floor(((now - t0) % (long + 900)) / long * all);
+      if (n !== last) { last = n; paint(p, s, Math.min(1, n / (all - 1))); }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -48,7 +48,7 @@
   // The red part flies from the old picture to its place in the new one, so the eye never loses it.
   function redBox(svg) {
     const host = $("#picture").getBoundingClientRect(), b = svg?.querySelector(".thread > *")?.getBoundingClientRect();
-    return b && b.width ? { left: b.left - host.left, top: b.top - host.top, width: Math.max(b.width, 6), height: Math.max(b.height, 6) } : null;
+    return b && (b.width || b.height) ? { left: b.left - host.left, top: b.top - host.top, width: Math.max(b.width, 6), height: Math.max(b.height, 6) } : null;
   }
   function change(html, move) {
     const host = $("#picture"), old = host.lastElementChild;
@@ -90,11 +90,12 @@
       const a = li.firstElementChild; n === i ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current");
       if (n === i) { const st = $("#strip"); st.scrollTo({ left: li.offsetLeft - st.clientWidth / 2 + li.offsetWidth / 2, behavior: same && !calm.matches ? "smooth" : "auto" }); }
     });
-    document.querySelectorAll("#tabs a").forEach((a, n) => {
-      if (PATHS[n] !== p) return a.removeAttribute("aria-current");
-      a.setAttribute("aria-current", "true");
-      const tb = $("#tabs"); tb.scrollLeft = a.offsetLeft - tb.clientWidth / 2 + a.offsetWidth / 2;
-    });
+    if (!same) {
+      // Only the neighbors: the other paths in the same group.
+      const tb = $("#tabs");
+      tb.innerHTML = `<a href="#">All paths</a>` + PATHS.filter(q => q.group === p.group).map(q => `<a href="${link(q, q.steps[0])}"${q === p ? ' aria-current="true"' : ""}>${q.name}</a>`).join("");
+      const a = tb.querySelector("[aria-current]"); tb.scrollLeft = a.offsetLeft - tb.clientWidth / 2 + a.offsetWidth / 2;
+    }
     document.title = `${s.name}, ${p.name} | Visual Thinking Tools`;
     if (!first) { $("#name").focus({ preventScroll: true }); if (!same) scrollTo(0, 0); }
     if (s.play) { label(); if (!calm.matches) setTimeout(() => { if (path === p && at === i && !playing && !showing) play(); }, same ? 560 : 100); }
@@ -127,6 +128,7 @@
   route(true);
   addEventListener("hashchange", () => route(false));
   $("#home").addEventListener("click", e => { e.preventDefault(); location.hash = ""; });
+  $("#jump").addEventListener("click", e => { const b = e.target.closest("button"); if (b) document.getElementById(b.dataset.to).scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" }); });
   $("#next").addEventListener("click", () => go(1));
   $("#prev").addEventListener("click", () => go(-1));
   $("#film").addEventListener("click", toggleFilm);

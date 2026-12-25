@@ -5,13 +5,19 @@
 .tabs { display: flex; margin-right: auto; margin-left: 1.5rem; }
 .reader .brand { margin-right: 0; }
 .reader .tabs[hidden] + .btn { margin-left: auto; }
-.tabs a { color: var(--soft); text-decoration: none; font-weight: 600; padding: .45rem .8rem; border-bottom: 3px solid transparent; }
+.tabs a { white-space: nowrap; color: var(--soft); text-decoration: none; font-weight: 600; padding: .45rem .8rem; border-bottom: 3px solid transparent; }
 .tabs a:hover { color: var(--graphite); }
 .tabs a[aria-current] { color: var(--graphite); border-color: var(--red); }
 
 #start { padding-top: clamp(1.2rem, 4vh, 3rem); padding-bottom: 3rem; }
 #start h1 { font-size: clamp(2rem, 3.5vw, 3.2rem); letter-spacing: -.02em; }
-.goals { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 1.4rem; margin-top: 1.6rem; max-width: 74rem; }
+.goals { margin-top: 2rem; }
+.goals section { scroll-margin-top: 1.5rem; }
+.goals section + section { margin-top: 3.2rem; }
+.goals h2 { font-size: 1.9rem; font-stretch: 118%; letter-spacing: -.01em; }
+.goals section > p { color: var(--soft); font-size: 1.1rem; margin: .1rem 0 1.1rem; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem 1.4rem; }
+.jump { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
 .goal { color: inherit; text-decoration: none; }
 .goal .shot { display: block; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 0 var(--red); transition: box-shadow .2s var(--ease); }
 .goal:hover .shot { box-shadow: 0 0 0 4px var(--red); }
@@ -44,7 +50,7 @@
 .strip a:hover .mini { outline-color: var(--blue); }
 .strip a[aria-current] { color: var(--graphite); }
 .strip a[aria-current] .mini { outline: 3px solid var(--red); }
-.strip span:last-child { white-space: nowrap; }
+.strip span:last-child { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 @media (max-width: 900px) {
   .reader .bar { flex-wrap: wrap; }
@@ -61,7 +67,9 @@
   #path { padding-inline: 0; }
   #picture { border-radius: 0; }
   .say, .strip { padding-inline: 1rem; }
-  .goals { grid-template-columns: 1fr; }
+  .tiles { grid-template-columns: 1fr 1fr; gap: 1.1rem .8rem; }
+  .goal strong { font-size: 1.15rem; }
+  .goal small { font-size: .9rem; }
 }
 
 /* The same idea in a finished film */
@@ -74,9 +82,11 @@
 .still img { width: 100%; height: auto; display: block; }
 .still figcaption { color: #c9d3e6; font-size: .8rem; padding: .4rem .8rem; }
 
-/* Start: the question on the left, the four finished works on the right */
-@media (min-width: 901px) {
-  #start:not([hidden]) { display: grid; grid-template-columns: minmax(15rem, 1fr) minmax(0, calc((100dvh - 14rem) * 2.4)); gap: 2.5rem; align-items: center; padding-top: 0; padding-bottom: 1.5rem; }
-  #start .goals { margin-top: 0; max-width: none; grid-template-columns: repeat(3, 1fr); }
-}
 .hello p { font-size: 1.25rem; line-height: 1.4; color: var(--soft); margin-top: 1rem; max-width: 24ch; }
+
+/* Start: the question stays on the left while the three groups scroll past. */
+@media (min-width: 901px) {
+  #start:not([hidden]) { display: grid; grid-template-columns: minmax(15rem, 1fr) minmax(0, 3.4fr); gap: 2.5rem; align-items: start; }
+  .hello { position: sticky; top: 24vh; }
+  #start .goals { margin-top: 0; }
+}
