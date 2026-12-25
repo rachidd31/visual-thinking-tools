@@ -4,7 +4,6 @@
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-4285F4?style=for-the-badge&logo=google-chrome)](https://rachidd31.github.io/visual-thinking-tools/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg?style=for-the-badge)](LICENSE)
-[![Design System](https://img.shields.io/badge/UI-Material%203%20Design-34A853?style=for-the-badge&logo=material-design)](https://m3.material.io/)
 [![Schema Validation](https://img.shields.io/badge/Schema-JSON%20Schema%202020--12-EA4335?style=for-the-badge&logo=json)](schema.json)
 
 ---
@@ -24,14 +23,15 @@ Every artifact in the catalog is paired with:
 
 ## ✨ Features
 
-* 🔍 **Instant Search & Real-Time Filtering**: Search across artifact names, definitions, stages, and outputs.
-* 🌓 **Material 3 Design System**: Native light and dark themes with smooth transitions and elevation tokens.
-* 🏷️ **28 Categories**: Concept Art, Character Design, Storyboarding, Animation, Motion, UI/UX, Brand, Infoviz, Audio, Video, Software, Marketing, Finance, Project Management, and seven for Game Design.
-* ⏱️ **11 Production Workflow Stages**: Research $\to$ Ideation $\to$ Exploration $\to$ Selection $\to$ Definition $\to$ Structure $\to$ Narrative $\to$ Construction $\to$ Execution $\to$ Validation $\to$ Communication.
-* 🤖 **Dynamic AI Prompt Generator**: Automatically generates calibrated visual generation prompts and LLM design briefs from any card definition.
-* 💾 **Local Persistence**: Save your favorite artifacts and bookmarks directly in your browser (`localStorage`).
-* ➕ **In-Browser Card Editor & JSON Importer**: Edit cards inline or paste custom JSON tool definitions with live schema validation against [`schema.json`](schema.json).
-* ⚡ **Zero-Backend Architecture**: 100% client-side vanilla JavaScript/HTML/CSS. No build steps, no node_modules, no dependencies.
+* **A drawing for every artifact**: each card shows the form of the thing itself (a matrix, a curve, a floor plan). Red marks the part to look at first.
+* **Find by question**: start from what you need to see, such as "How do these compare?" or "What happens next?", then narrow by project stage and field.
+* **Ranked search** across names, purposes, outputs and examples. Press `/` to jump to it.
+* **Saved artifacts become a plan**: grouped by stage, and copied as a Markdown checklist in one click.
+* **Links to any view**: searches, filters and open artifacts are kept in the address.
+* **AI prompts**: one for an assistant and one for an image generator, built from each artifact's definition.
+* **Your own artifacts**: add, edit, or import from JSON. Everything stays in your browser.
+* **Light and dark themes**, keyboard navigation, and reduced motion support.
+* **No build step, no dependencies**: plain HTML, CSS and JavaScript that also runs by opening `index.html`.
 
 ---
 
@@ -65,7 +65,7 @@ npx skills add rachidd31/visual-thinking-tools
 
 Or copy the folders in `skills/` to your project's `.agents/skills/` (Antigravity and others) or `.claude/skills/` (Claude Code).
 
-The reference files inside the skills are generated from the data in `index.html`. After changing it, run `node scripts/build-skills.mjs`.
+The reference files inside the skills are generated from `assets/catalog.js`. After changing it, run `node scripts/build-skills.mjs`.
 
 ---
 
@@ -73,28 +73,21 @@ The reference files inside the skills are generated from the data in `index.html
 
 ```
 visual-thinking-tools/
-├── index.html                       # Standalone single-page web application (GitHub Pages entrypoint)
-├── tools.html                       # Master SPA source
-├── schema.json                      # Formal JSON Schema (Draft 2020-12) validating tool data models
-├── categories.txt                   # Complete 360-artifact taxonomy across 28 categories & 11 stages
-├── genData.txt                      # AI dataset generator prompt & contract
-├── README.md                        # Project documentation
-├── LICENSE                          # MIT License
-├── .gitignore                       # Git ignore definitions
-│
-├── .claude-plugin/                  # Claude Code plugin and marketplace manifests
-├── .antigravity-plugin/             # Google Antigravity plugin manifest
-├── skills/                          # Agent skills: visual-artifact, project-blueprint
-├── scripts/build-skills.mjs         # Regenerates the skills' catalog from index.html
-│
-└── components/                      # Modular HTML UI components
-    ├── hero.html                    # Top hero banner component
-    ├── left-sidebar.html            # Navigation sidebar with search, theme toggle, views & filters
-    ├── card.html                    # Interactive tool card template with hover-expanded metadata
-    ├── card-details.html            # Deep-dive popup modal with specs, media & AI prompt generators
-    ├── card-edit.html               # In-browser card editing modal
-    ├── add-json-modal.html          # JSON import/validation modal for adding new tools
-    └── footer.html                  # App footer component
+├── index.html                # The website (GitHub Pages entry point)
+├── assets/
+│   ├── catalog.js            # All artifact data: the only copy you edit
+│   ├── drawings.js           # Draws each form as SVG
+│   ├── app.js                # Search, filters, saving, editing
+│   ├── style.css
+│   └── fonts/                # Mona Sans (SIL Open Font License)
+├── skills/                   # Agent skills: visual-artifact, project-blueprint
+├── scripts/build-skills.mjs  # Regenerates the skills' catalog from assets/catalog.js
+├── .claude-plugin/           # Claude Code plugin and marketplace manifests
+├── .antigravity-plugin/      # Google Antigravity plugin manifest
+├── schema.json               # JSON Schema (Draft 2020-12) for the catalog
+├── categories.txt            # The 360 artifacts by category and stage
+├── genData.txt               # Prompt for generating new entries
+└── tools.html                # Redirects old links to index.html
 ```
 
 ---
@@ -134,13 +127,12 @@ Each tool object adheres strictly to [`schema.json`](schema.json):
   "n": "Thumbnail Sketch Sheet",
   "c": "drawing",
   "s": "Ideation",
-  "e": "✏️",
+  "f": "panels",
   "p": "Rapid, low-fidelity conceptual drawings exploring volumetric massing, silhouette, and fundamental compositional structure.",
   "i": "Core design brief requirements, bounding envelope constraints, and functional component footprints.",
   "o": "Single canvas containing 20-50 small, energetic structural studies exploring diverse formal directions.",
   "st": "Monochrome loose sketches arranged in a dense contact sheet layout focusing entirely on contour and negative space.",
-  "ex": "Executing 40 thumbnail sketches in 60 minutes to discover an aggressive form factor for a sci-fi tactical transport craft.",
-  "img": "https://images.unsplash.com/photo-1581291518655-9523c932edcf?w=640&h=400&fit=crop"
+  "ex": "Executing 40 thumbnail sketches in 60 minutes to discover an aggressive form factor for a sci-fi tactical transport craft."
 }
 ```
 

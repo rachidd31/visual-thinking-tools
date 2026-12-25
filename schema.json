@@ -5,9 +5,9 @@
   "description": "JSON Schema defining the shape and structure of the Visual Thinking Toolkit dataset.",
   "type": "object",
   "required": [
-    "tools",
-    "categories",
-    "stages"
+    "fields",
+    "stages",
+    "tools"
   ],
   "properties": {
     "tools": {
@@ -17,18 +17,18 @@
         "$ref": "#/$defs/VisualThinkingTool"
       }
     },
-    "categories": {
-      "type": "object",
-      "description": "Lookup map of visual thinking categories and domain disciplines.",
-      "additionalProperties": {
-        "$ref": "#/$defs/CategoryDefinition"
-      }
-    },
     "stages": {
       "type": "array",
       "description": "Ordered progression of creative workflow stages.",
       "items": {
         "$ref": "#/$defs/WorkflowStage"
+      }
+    },
+    "fields": {
+      "type": "array",
+      "description": "Groups of categories, in the order the site lists them.",
+      "items": {
+        "$ref": "#/$defs/FieldGroup"
       }
     }
   },
@@ -96,19 +96,6 @@
         "s": {
           "$ref": "#/$defs/WorkflowStage"
         },
-        "e": {
-          "type": "string",
-          "description": "Representative emoji icon for quick visual identification.",
-          "examples": [
-            "🧠",
-            "🖼",
-            "📌",
-            "💡",
-            "✏️",
-            "🔄",
-            "🎬"
-          ]
-        },
         "p": {
           "type": "string",
           "description": "Core purpose and definition of why and when this artifact is used.",
@@ -154,53 +141,61 @@
         },
         "img": {
           "type": "string",
-          "description": "Optional image URL providing a visual reference example.",
+          "description": "Optional image address, shown instead of the drawing.",
           "format": "uri",
           "examples": [
             "https://images.unsplash.com/photo-1558655146-d09347e92766?w=640&h=400&fit=crop"
           ]
-        }
-      },
-      "additionalProperties": false
-    },
-    "CategoryDefinition": {
-      "type": "object",
-      "title": "CategoryDefinition",
-      "description": "Metadata and color branding for a creative discipline / category.",
-      "required": [
-        "n",
-        "c",
-        "tint"
-      ],
-      "properties": {
-        "n": {
+        },
+        "f": {
           "type": "string",
-          "description": "Human-readable display name of the category.",
-          "examples": [
-            "Research & Ideation",
-            "Composition & Drawing",
-            "Story & Film"
+          "description": "Form of the artifact. Decides which drawing stands for it. If missing, the site guesses from the name.",
+          "enum": [
+            "matrix",
+            "table",
+            "quad",
+            "venn",
+            "bars",
+            "flow",
+            "state",
+            "cycle",
+            "panels",
+            "funnel",
+            "curve",
+            "timeline",
+            "wave",
+            "score",
+            "pose",
+            "map",
+            "plan",
+            "section",
+            "cone",
+            "tree",
+            "network",
+            "layers",
+            "sankey",
+            "kit",
+            "board",
+            "swatches",
+            "scene",
+            "figure",
+            "face",
+            "screen",
+            "mark",
+            "document",
+            "deck",
+            "checklist",
+            "profile",
+            "canvas"
           ]
         },
-        "c": {
+        "customImgPrompt": {
           "type": "string",
-          "description": "Primary accent hex color code for this category.",
-          "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
-          "examples": [
-            "#4285f4",
-            "#ea4335",
-            "#34a853"
-          ]
+          "description": "Optional prompt used instead of the generated one."
         },
-        "tint": {
+        "customLlmPrompt": {
           "type": "string",
-          "description": "Subtle background tint hex or color code for badges and highlights.",
-          "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
-          "examples": [
-            "#e8f0fe",
-            "#fce8e6",
-            "#e6f4ea"
-          ]
+          "description": "Optional prompt used instead of the generated one."
         }
       },
       "additionalProperties": false
@@ -222,6 +217,26 @@
         "Validation",
         "Communication"
       ]
+    },
+    "FieldGroup": {
+      "type": "object",
+      "required": [
+        "name",
+        "categories"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "categories": {
+          "type": "object",
+          "description": "Category key to display name.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }
