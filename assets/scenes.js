@@ -15,7 +15,12 @@
     const t = Math.atan2(d - b, c - a), h = q => `${n(c - s * Math.cos(t + q))} ${n(d - s * Math.sin(t + q))}`;
     return L(a, b, c, d, k) + P(`M${h(.5)}L${n(c)} ${n(d)}L${h(-.5)}`, k);
   };
-  const svg = (inner, label) => `<svg class="scene" viewBox="0 0 800 500" role="img" aria-label="${esc(label)}">${inner}</svg>`;
+  // Every copy gets its own gradient names: a gradient inside a hidden copy would leave the visible one without a sky.
+  let copies = 0;
+  const svg = (inner, label) => {
+    const k = ++copies;
+    return `<svg class="scene" viewBox="0 0 800 500" role="img" aria-label="${esc(label)}">${inner.replace(/ id="(\w+)"/g, ` id="$1${k}"`).replace(/url\(#(\w+)\)/g, `url(#$1${k})`)}</svg>`;
+  };
 
   /* ================= Software: a coffee ordering app. Red is the order. ================= */
   const phone = (x, y, inner) => R(x, y, 210, 400, "s", 28) + R(x + 80, y + 12, 50, 8, "f", 4) + inner;
@@ -232,7 +237,113 @@
     final() { return img("color", 0, 0, 800, 500) + mark(110, 122, 262, 256); }
   };
 
-  const all = { software, game, animation, film };
+  // A small standing figure: a holds eight limb angles in degrees from straight down.
+  const man = (x, head, foot, a, c) => {
+    const s = (foot - head) / 7, hip = [x, foot - 3.3 * s], sh = [x, head + 1.3 * s], k = (o, i) => { const e = pt(o, 1.55 * s, a[i]); return [o, e, pt(e, 1.55 * s, a[i + 1])]; };
+    return P([k(sh, 0), k(sh, 2), k(hip, 4), k(hip, 6), [sh, hip]].map(q => "M" + q.map(z => n(z[0]) + " " + n(z[1])).join("L")).join(""), c) + C(x, head, s * .8, "g");
+  };
+  const smooth = (p, c) => P(`M${n(p[0][0])} ${n(p[0][1])}` + p.slice(1).map((q, i) => { const o = p[i], m = (o[0] + q[0]) / 2; return `C${n(m)} ${n(o[1])} ${n(m)} ${n(q[1])} ${n(q[0])} ${n(q[1])}`; }).join(""), c);
+
+  /* ================= Brand: a kite shop. Red is the kite. ================= */
+  // A kite centered on (x, y): s is half its width, a its angle. Without a class it is the red one.
+  const kite = (x, y, s, a = 20, c = "", tail = true) => `<g transform="translate(${n(x)} ${n(y)}) rotate(${a}) scale(${n(s / 40)})">` + P("M0 -52L40 -8L0 62L-40 -8Z", c || "kf") + P("M0 -52V62M-40 -8H40", c ? "b" : "wl") + (tail ? P("M0 62C-22 84 22 100 0 124S14 154 4 168", c ? "l" : "k") : "") + "</g>";
+  const cloud = (x, y, s, c = "s") => `<g transform="translate(${x} ${y}) scale(${s})">` + P("M-50 18A20 20 0 0 1 -44 -20A28 28 0 0 1 8 -30A24 24 0 0 1 48 -10A15 15 0 0 1 48 18Z", c) + "</g>";
+  const brand = {
+    board() {
+      return R(30, 30, 300, 210, "f", 0) + cloud(105, 90, .8) + cloud(250, 190, .6) + T(kite(210, 95, 26, 24)) +
+        R(344, 30, 200, 210, "bf", 0) + [70, 110, 150, 190].map(y => P(`M344 ${y}q25 -22 50 0t50 0t50 0t50 0`, "wl")).join("") +
+        R(558, 30, 212, 100, "g", 0) + W(664, 92, "Up!", { c: "w", s: 46, w: 800 }) + R(558, 144, 212, 96, "s", 0) + P("M580 220L640 164L690 220M650 220L720 176L752 220", "l") +
+        R(30, 254, 200, 216, "s", 0) + P("M60 446C90 380 170 430 150 360S100 330 190 280", "l") + [[82, 414, 10], [150, 384, 70], [134, 324, -40]].map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})">` + P("M0 0L-20 -12V12ZM0 0L20 -12V12Z", "bf") + "</g>").join("") + R(244, 254, 300, 216, "f", 0) + P("M244 430q75 -46 150 0t150 0V470H244Z", "bf") + man(330, 330, 418, [-20, -10, 130, 150, -12, -12, 14, 14], "l") + P("M355 317L468 291", "b") + T(kite(486, 276, 15, 50, "", false)) +
+        ["g", "bf", "f"].map((c, i) => R(558 + i * 72, 254, 68, 100, c, 0)).join("") + R(558, 366, 212, 104, "s", 0) + W(664, 430, "Light", { s: 38, w: 300 });
+    },
+    map() {
+      const dot = (x, y, s) => C(x, y, 13, "bf") + W(x, y + 40, s, { s: 20, w: 500 });
+      return L(400, 50, 400, 450) + L(60, 250, 740, 250) + W(400, 34, "For play") + W(400, 484, "For sport") + W(60, 236, "Simple", { a: "start" }) + W(740, 236, "Technical", { a: "end" }) +
+        dot(560, 380, "Wind Pro") + dot(670, 330, "AeroLab") + dot(620, 130, "Kite Kingdom") + dot(210, 370, "Beach Sports") + dot(520, 310, "SkyGear") + `<ellipse class="b" cx="220" cy="140" rx="126" ry="78" stroke-dasharray="8 8"/>` + T(kite(220, 122, 20, 16, "", false)) + W(220, 190, "Us", { c: "tr", w: 700 });
+    },
+    marks() {
+      const cell = (i, s) => { const x = 40 + (i % 4) * 184, y = 40 + (i / 4 | 0) * 216; return R(x, y, 168, 200, "s", 2) + `<g transform="translate(${x + 84} ${y + 100})">${s}</g>`; };
+      return cell(0, kite(0, -34, 21, 0, "s")) + cell(1, C(0, 0, 58, "l") + kite(0, -10, 22, 0, "g", false)) + cell(2, P("M-34 -50V50M-34 6L34 -50M-12 -12L36 50", "l", 'style="stroke-width:9"')) + cell(3, P("M0 -56L44 0H-44Z", "g") + P("M-44 8H44L0 58Z", "bf")) +
+        cell(4, cloud(0, 20, 1.1) + kite(10, -44, 13, 30, "g")) + cell(5, `<g>${kite(0, -8, 40, 32, "", false)}</g>`) + cell(6, P("M-50 50C-10 40 -30 -10 6 -6S20 -40 50 -56", "l", 'style="stroke-width:7"') + C(50, -56, 9, "g")) + cell(7, W(0, 14, "kite", { s: 44, w: 800 })) + T(`<ellipse class="k" cx="308" cy="356" rx="96" ry="106"/>`);
+    },
+    grid() {
+      const g = Array.from({ length: 9 }, (_, i) => L(200 + i * 50, 40, 200 + i * 50, 460, "b") + L(190, 50 + i * 50, 610, 50 + i * 50, "b")).join("");
+      return `<g opacity=".55">${g}</g>` + T(P("M400 50L550 200L400 450L250 200Z", "kf")) + P("M400 50V450M250 200H550", "wl") + `<g fill="none">${C(400, 200, 150, "l")}</g>` + L(250, 30, 550, 30) + L(250, 22, 250, 38) + L(550, 22, 550, 38) + W(400, 22, "6") + L(640, 50, 640, 450) + L(632, 50, 648, 50) + L(632, 450, 648, 450) + W(664, 258, "8", { a: "start" }) + W(182, 208, "3", { a: "end" }) + L(200, 50, 230, 50) + L(200, 200, 230, 200) + L(214, 50, 214, 200) + W(182, 332, "5", { a: "end" }) + L(200, 450, 230, 450) + L(214, 200, 214, 450);
+    },
+    system() {
+      return T(R(40, 40, 330, 270, "kf", 0)) + W(60, 290, "Kite red", { a: "start", c: "wt", w: 700 }) + R(370, 40, 150, 270, "g", 0) + W(386, 290, "Night", { a: "start", c: "w" }) + R(520, 40, 130, 270, "bf", 0) + W(536, 290, "Sky", { a: "start", c: "dt" }) + R(650, 40, 110, 270, "f", 0) + W(664, 290, "Cloud", { a: "start" }) + W(40, 420, "Look up", { a: "start", s: 88, w: 800 }) + W(42, 462, "Headlines are bold. Everything else stays light.", { a: "start", s: 22, w: 400 }) + W(760, 420, "Aa", { a: "end", s: 88, w: 300 });
+    },
+    kit() {
+      const m = (x, y, s) => kite(x, y, s, 20, "", false);
+      return P("M70 150H250L268 440H52Z", "s") + P("M110 150C110 70 210 70 210 150", "l") + T(m(160, 290, 46)) + W(160, 410, "Bag") + R(320, 60, 210, 124, "g", 8) + m(364, 112, 17) + W(398, 122, "Look up", { a: "start", c: "w", w: 700 }) + W(425, 220, "Card") + P("M330 290L372 262Q425 292 478 262L520 290L498 338L480 328V430H370V328L352 338Z", "f") + m(425, 344, 19) + W(425, 470, "Shirt") +
+        R(590, 60, 170, 330, "s", 24) + R(604, 100, 142, 170, "f", 4) + m(675, 176, 30) + R(620, 296, 110, 12, "bf", 6) + R(620, 330, 110, 34, "g", 17) + W(675, 430, "Website");
+    },
+    shop() {
+      return `<defs><linearGradient id="day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa9e6"/><stop offset="1" stop-color="#d9eefb"/></linearGradient></defs><rect width="800" height="500" fill="url(#day)"/><g fill="#fff">` + [[130, 90, 1.1], [420, 60, .8], [700, 170, 1]].map(([x, y, s]) => cloud(x, y, s, "").replace('class=""', "")).join("") + `</g><path d="M0 390Q200 360 420 392T800 380V500H0Z" fill="#f2dcae"/><path d="M0 372H800V392Q600 376 420 398T0 396Z" fill="#2f78b7"/>` +
+        `<rect x="90" y="230" width="280" height="210" fill="#fff"/><path d="M70 230L110 176H350L390 230Z" fill="#1d2a44"/><rect x="120" y="290" width="120" height="96" fill="#cfe6f6"/><rect x="270" y="290" width="70" height="150" fill="#1d2a44"/><circle cx="328" cy="368" r="4" fill="#fff"/><text x="230" y="272" text-anchor="middle" fill="#1d2a44" style="font-size:32px;font-weight:800">Look up</text>` + kite(180, 334, 18, 12, "", false) + `<path d="M548 357L601 190" fill="none" stroke="#fff" stroke-width="2.5"/>` +
+        `<g fill="none" stroke="#1d2a44" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M560 452L566 416L576 452M566 416V384M566 390L548 358M566 392L582 408"/></g><circle cx="567" cy="368" r="13" fill="#1d2a44"/>` + T(`<g>${kite(628, 128, 56, 34)}</g>`);
+    }
+  };
+
+  /* ================= Music: Ode to Joy. Red is the tune. Pictures follow the beat while it plays. ================= */
+  const song = window.SONG, STEP = { g: -3, C: 0, D: 1, E: 2, F: 3, G: 4 };
+  const beatOf = (t, bars) => t === undefined ? -1 : t * bars * 4;
+  const now = (m, b) => b >= m.at && b < m.at + m.len;
+  const roll = (b, y, h) => { // the first eight bars, one row per pitch
+    const X = q => 90 + q * 21, N = song.melody.filter(m => m.at < 32);
+    return ["G", "F", "E", "D", "C"].map((p, i) => R(90, y + i * h, 672, h, i % 2 ? "sf" : "f", 0) + W(66, y + i * h + h / 2 + 7, p, { s: 21 })).join("") + Array.from({ length: 9 }, (_, i) => L(X(i * 4), y, X(i * 4), y + 5 * h, "b")).join("") +
+      T(N.map(m => R(X(m.at) + 1.5, y + (4 - STEP[m.name]) * h + 5, m.len * 21 - 3, h - 10, now(m, b) ? "g" : "r", 5)).join("")) + (b >= 0 ? L(X(b), y - 14, X(b), y + 5 * h + 14) : "");
+  };
+  const clef = (x, y) => P(`M${x + 2} ${y + 34}C${x - 16} ${y + 34} ${x - 18} ${y + 8} ${x + 2} ${y + 6}C${x + 26} ${y + 6} ${x + 26} ${y + 46} ${x - 2} ${y + 46}C${x - 36} ${y + 44} ${x - 34} ${y + 4} ${x - 6} ${y - 16}C${x + 22} ${y - 38} ${x + 16} ${y - 74} ${x + 6} ${y - 70}C${x - 8} ${y - 62} ${x - 4} ${y - 30} ${x + 8} ${y + 62}C${x + 10} ${y + 82} ${x - 14} ${y + 84} ${x - 14} ${y + 70}`, "l", 'style="stroke-width:4.5"');
+  const parts = [["Melody", "melody"], ["Bass", "bass"], ["Chords", "chords"], ["Drums", "drums"]];
+  const music = {
+    melody(t) { return roll(beatOf(t, 8), 70, 66) + W(426, 450, "Up a little, down a little. Easy to sing.", { s: 22, w: 500 }); },
+    score(t) {
+      const b = beatOf(t, 8);
+      return [0, 1].map(r => {
+        const y0 = 176 + r * 210, X = (q, d) => 138 + (q + (d === .5 ? -.25 : d === 2 && q % 4 === 2 ? .3 : 0)) * 40.5, Y = s => y0 - (s - 2) * 8;
+        return [0, 1, 2, 3, 4].map(i => L(30, y0 - i * 16, 770, y0 - i * 16, "b")).join("") + clef(66, y0 - 36) + [1, 2, 3, 4].map(i => L(120 + i * 162, y0 - 64, 120 + i * 162, y0)).join("") +
+          T(song.melody.filter(m => m.at >= r * 16 && m.at < r * 16 + 16).map(m => {
+            const x = X(m.at - r * 16, m.len), y = Y(STEP[m.name]), on = now(m, b), ink = on ? "g" : "kf", st = `style="stroke:var(--${on ? "graphite" : "red"});stroke-width:3.5"`;
+            return (m.name === "C" ? L(x - 17, y, x + 17, y, "b") : "") + `<ellipse class="${m.len === 2 ? "sf" : ink}" ${m.len === 2 ? st : ""} cx="${x}" cy="${y}" rx="10.5" ry="8" transform="rotate(-18 ${x} ${y})"/>` + P(`M${x + 9.5} ${y - 3}V${y - 54}` + (m.len === .5 ? `Q${x + 14} ${y - 38} ${x + 24} ${y - 30}` : ""), "l", st) + (m.len === 1.5 ? C(x + 19, y - 4, 3.5, ink) : "");
+          }).join(""));
+      }).join("");
+    },
+    chords(t) {
+      const b = beatOf(t, 8);
+      return roll(b, 36, 50) + song.chords.filter(c => c.at < 32).map(c => R(91.5 + c.at * 21, 330, c.len * 21 - 3, 110, now(c, b) ? "g" : c.name === "C" ? "bf" : "f", 6) + W(90 + (c.at + c.len / 2) * 21, 394, c.name, { s: 30, w: 700, c: now(c, b) ? "w" : c.name === "C" ? "dt" : "t" })).join("") + W(426, 480, "Only two chords", { s: 22, w: 500 });
+    },
+    map(t) {
+      const b = beatOf(t, 16), P4 = [["Tune", 110, 1], ["Tune again", 180, 1], ["New part", 250, 0], ["Tune is back", 330, 1]];
+      const col = ([s, h, red], i) => R(46 + i * 180, 420 - h, 168, h, red ? "r" : "bf", 8) + W(130 + i * 180, 420 - h + 38, s, { c: red ? "wt" : "dt", w: 700 }) + W(130 + i * 180, 452, `Bars ${i * 4 + 1} to ${i * 4 + 4}`, { s: 20, w: 500 });
+      return T(col(P4[0], 0)) + [1, 2, 3].map(i => col(P4[i], i)).join("") + L(40, 420, 766, 420) + W(46, 60, "Fuller sound", { a: "start", s: 20, c: "tb" }) + arrow(46, 250, 46, 80, "b") + (b >= 0 ? L(46 + b / 64 * 708, 80, 46 + b / 64 * 708, 430) : "");
+    },
+    tracks(t) {
+      const b = beatOf(t, 16), X = q => 170 + q * 9.3;
+      return parts.map(([s, id], i) => {
+        const y = 60 + i * 98, from = song.ENTER[id] * 4, live = b >= from;
+        const inside = id === "melody" ? song.melody.map(m => R(X(m.at) + 1, y + 58 - STEP[m.name] * 9, m.len * 9.3 - 2, 8, "wf", 3)).join("") : id === "drums" ? Array.from({ length: 16 }, (_, k) => C(X(48 + k) + 5, y + (k % 2 ? 26 : 54), 5, "wf")).join("") : song.chords.filter(c => c.at >= from).map(c => id === "bass" ? R(X(c.at) + 2, y + 46, c.len * 9.3 - 4, 14, "wf", 4) : [22, 38, 54].map(d => R(X(c.at) + 2, y + d, c.len * 9.3 - 4, 9, "wf", 3)).join("")).join("");
+        const body = R(X(from), y, (64 - from) * 9.3, 80, id === "melody" ? "r" : live ? "g" : "bf", 8) + inside;
+        return R(170, y, 595, 80, "f", 8) + W(150, y + 48, s, { a: "end", c: id === "melody" ? "tr" : "t" }) + (id === "melody" ? T(body) : body);
+      }).join("") + (b >= 0 ? L(X(b), 46, X(b), 450) : "") + W(170, 478, "One player joins every four bars", { a: "start", s: 22, w: 500 });
+    },
+    mix(t) {
+      const b = beatOf(t, 8), beat = b >= 0 ? 1 - (b % 1) : 0, hit = song.melody.find(m => now(m, b)), up = hit ? 1 - (b - hit.at) / hit.len : 0;
+      const blob = (x, y, r, s, c) => C(x, y, r, c) + W(x, y + 8, s, { c: c === "bf" ? "dt" : c === "g" ? "w" : "wt", w: 700 });
+      return R(100, 40, 600, 400, "f", 14) + `<path class="b" d="M400 40V440" stroke-dasharray="8 8"/>` + W(100, 474, "Left", { a: "start", c: "tb" }) + W(400, 474, "Middle", { c: "tb" }) + W(700, 474, "Right", { a: "end", c: "tb" }) + W(84, 66, "High", { a: "end", c: "tb" }) + W(84, 436, "Low", { a: "end", c: "tb" }) +
+        blob(400, 366, 58 + beat * 4, "Bass", "g") + blob(230, 236, 56, "Chords", "bf") + blob(580, 262, 50 + (b >= 0 && Math.floor(b) % 2 ? beat * 12 : 0), "Drums", "g") + T(blob(400, 140, 78 + up * 12, "Melody", "kf"));
+    },
+    concert(t) {
+      const b = beatOf(t, 16), pts = song.melody.map(m => [30 + m.at * 11.6, 212 - STEP[m.name] * 24 + Math.sin(m.at / 9) * 16]);
+      const i = song.melody.findIndex(m => now(m, b)), player = (x, y, extra) => `<circle cx="${x}" cy="${y - 62}" r="11"/><path d="M${x - 13} ${y}L${x - 9} ${y - 48}H${x + 9}L${x + 13} ${y}Z"/>${extra}`;
+      return `<defs><linearGradient id="hall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1734"/><stop offset="1" stop-color="#4b3f86"/></linearGradient></defs><rect width="800" height="500" fill="url(#hall)"/>` + [[120, "#7db8e6"], [310, "#ffd98a"], [490, "#ffd98a"], [680, "#7db8e6"]].map(([x, c]) => `<path d="M${x} 0L${x - 90} 372H${x + 90}Z" fill="${c}" opacity=".2"/><circle cx="${x}" cy="6" r="12" fill="${c}"/>`).join("") + `<path d="M60 372H740L770 400H30Z" fill="#2a2354"/>` +
+        `<g fill="#0b1028">` + player(200, 372, `<path d="M214 320L250 262L256 266L224 330ZM222 308q22 4 18 34q-22 8 -30 -10Z"/>`) + player(330, 372, `<rect x="348" y="322" width="96" height="12"/><path d="M356 334V372M436 334V372" stroke="#0b1028" stroke-width="6"/>`) + player(560, 372, `<circle cx="596" cy="350" r="22"/><ellipse cx="626" cy="318" rx="24" ry="5"/><path d="M626 318V372" stroke="#0b1028" stroke-width="4"/>`) + "</g>" +
+        T(`<path d="${smooth(pts, "").match(/d="([^"]+)"/)[1]}" fill="none" stroke="#e2364a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`) + pts.map((q, k) => `<circle cx="${n(q[0])}" cy="${n(q[1])}" r="${k === i ? 15 : 5}" fill="${k === i ? "#ffd98a" : "#fff"}"/>`).join("") +
+        `<g fill="#070b1c">` + Array.from({ length: 17 }, (_, k) => { const y = 470 + (k % 3) * 9 - (b >= 0 && Math.floor(b) % 2 === k % 2 ? 9 : 0); return `<circle cx="${k * 50}" cy="${y - 28}" r="17"/><path d="M${k * 50 - 28} 520V${y}Q${k * 50} ${y - 24} ${k * 50 + 28} ${y}V520Z"/>` + (k % 4 === 1 ? `<path d="M${k * 50 + 20} ${y}L${k * 50 + 34} ${y - 66}" stroke="#070b1c" stroke-width="10" stroke-linecap="round"/>` : ""); }).join("") + "</g>";
+    }
+  };
+
+  const all = { software, game, animation, film, brand, music };
   window.SCENES = {
     picture: (p, s, t) => svg(all[p.id][s.id](t), `${s.name}: ${s.alt || s.ask}`),
     moving: { animation: { timing: 2000, final: 2000 } }

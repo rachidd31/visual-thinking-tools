@@ -1,4 +1,4 @@
-// The four paths. Each step is one picture and the one question it answers.
+// The six paths. Each step is one picture and the one question it answers.
 // "tool" is the matching entry in catalog.js, so the list of all tools can show the same picture.
 window.PATHS = [
   { id: "software", name: "Software", goal: "A coffee app", red: "the order", steps: [
@@ -44,5 +44,21 @@ window.PATHS = [
     { id: "arc", name: "Story arc", ask: "When does the tension rise?", tool: "Plot Structure Diagram" },
     { id: "set", name: "Set", ask: "How big is it, and where do people stand?" },
     { id: "board", name: "Shot sequence", ask: "What happens, and in what order?" },
-    { id: "final", name: "The film", ask: "Finished. This print was colored by hand." }] }
+    { id: "final", name: "The film", ask: "Finished. This print was colored by hand." }] },
+  { id: "brand", name: "Brand", goal: "A kite shop", red: "the kite", steps: [
+    { id: "board", name: "Moodboard", ask: "How should it feel?", tool: "Brand Moodboard" },
+    { id: "map", name: "Positioning map", ask: "Where is there space for us?", tool: "Competitive Positioning Map (2x2)" },
+    { id: "marks", name: "Logo sketches", ask: "Which shape says it fastest?" },
+    { id: "grid", name: "Logo grid", ask: "Which proportions make it repeatable?", tool: "Logo Construction Grid" },
+    { id: "system", name: "Color and type", ask: "What stays the same everywhere?", tool: "Color System Sheet" },
+    { id: "kit", name: "In use", ask: "Does it work on everything?", tool: "Application Mockup Suite" },
+    { id: "shop", name: "The shop", ask: "Finished. You can spot it from the beach." }] },
+  { id: "music", name: "Music", goal: "Ode to Joy, for a small band", red: "the tune", steps: [
+    { id: "melody", name: "Melody", ask: "What will people hum?", tool: "Leitmotif Chart", sound: ["melody"], bars: 8 },
+    { id: "score", name: "Sheet music", ask: "How do you write it down?", tool: "Score Sketch/Sheet Music Draft", sound: ["melody"], bars: 8 },
+    { id: "chords", name: "Chords", ask: "What holds the tune up?", sound: ["melody", "chords"], bars: 8 },
+    { id: "map", name: "Song map", ask: "When does the tune come back?", tool: "Song Structure Map", sound: ["melody", "bass", "chords", "drums"], bars: 16, joins: true },
+    { id: "tracks", name: "Arrangement", ask: "Who plays, and when?", tool: "Music Bed Breakdown", sound: ["melody", "bass", "chords", "drums"], bars: 16, joins: true },
+    { id: "mix", name: "Mix", ask: "Where does each sound sit?", tool: "Stem Mix Chart", sound: ["melody", "bass", "chords", "drums"], bars: 8 },
+    { id: "concert", name: "The concert", ask: "Finished. Press Listen.", sound: ["melody", "bass", "chords", "drums"], bars: 16, joins: true }] }
 ];

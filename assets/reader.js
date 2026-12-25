@@ -12,21 +12,38 @@
     $("#tabs").innerHTML = PATHS.map(p => `<a href="${link(p, p.steps[0])}">${p.name}</a>`).join("");
   }
 
-  function stop() { cancelAnimationFrame(frame); playing = false; }
+  function stop() { cancelAnimationFrame(frame); playing = false; SONG.stop(); }
+  // Draw the current picture at moment t without touching the element itself.
+  function paint(p, s, t) { $("#picture").lastElementChild.innerHTML = new DOMParser().parseFromString(pic(p, s, t), "text/html").body.firstChild.innerHTML; }
+  function listen() {
+    const p = path, s = path.steps[at], clock = SONG.play(s.sound, s.bars, s.joins), beats = s.bars * 4;
+    if (!clock) return;
+    playing = true; label();
+    let last = -1;
+    const tick = () => {
+      if (!playing) return;
+      const b = clock(), n = Math.floor(b * 8);
+      if (b >= beats + .3) { stop(); label(); paint(p, s); return; }
+      if (n !== last && b >= 0 && b < beats) { last = n; paint(p, s, b / beats); }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+  }
   function play() {
-    const s = path.steps[at], p = path, t0 = performance.now(), long = SCENES.moving[p.id][s.id], box = $("#picture").lastElementChild;
+    if (path.steps[at].sound) return listen();
+    const s = path.steps[at], p = path, t0 = performance.now(), long = SCENES.moving[p.id][s.id];
     let last = -1;
     playing = true; label();
     const tick = now => {
       if (!playing) return;
       // Two screen frames per drawing, the way animation is usually shot.
       const n = Math.floor(((now - t0) % (long + 500)) / long * 24);
-      if (n !== last) { last = n; box.innerHTML = new DOMParser().parseFromString(pic(p, s, Math.min(1, n / 23)), "text/html").body.firstChild.innerHTML; }
+      if (n !== last) { last = n; paint(p, s, Math.min(1, n / 23)); }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
   }
-  function label() { $("#play").textContent = playing ? "Pause" : "Play"; }
+  function label() { const s = path.steps[at].sound; $("#play").textContent = s ? playing ? "Stop" : "Listen" : playing ? "Pause" : "Play"; }
 
   // The red part flies from the old picture to its place in the new one, so the eye never loses it.
   function redBox(svg) {
@@ -64,7 +81,7 @@
     $("#credit").innerHTML = s.credit || (i === 0 ? `Follow the red. It is ${p.red} in every picture.` : "");
     $("#prev").disabled = i === 0;
     $("#next").textContent = i < p.steps.length - 1 ? `Next: ${p.steps[i + 1].name.toLowerCase()}` : "Pick another path";
-    $("#play").hidden = !s.play;
+    $("#play").hidden = !s.play && !s.sound; label();
     const f = $("#film"); f.hidden = !s.film; showing = false; f.setAttribute("aria-pressed", "false");
     if (s.film) f.innerHTML = `<img src="${s.film.src}" width="1280" height="692" alt=""><span><b>In ${s.film.name}</b>${s.film.why}</span>`;
     if (!same) $("#strip").innerHTML = p.steps.map(q => `<li><a href="${link(p, q)}"><span class="mini" aria-hidden="true">${pic(p, q)}</span><span>${q.name}</span></a></li>`).join("");
@@ -73,7 +90,11 @@
       const a = li.firstElementChild; n === i ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current");
       if (n === i) { const st = $("#strip"); st.scrollTo({ left: li.offsetLeft - st.clientWidth / 2 + li.offsetWidth / 2, behavior: same && !calm.matches ? "smooth" : "auto" }); }
     });
-    document.querySelectorAll("#tabs a").forEach((a, n) => PATHS[n] === p ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    document.querySelectorAll("#tabs a").forEach((a, n) => {
+      if (PATHS[n] !== p) return a.removeAttribute("aria-current");
+      a.setAttribute("aria-current", "true");
+      const tb = $("#tabs"); tb.scrollLeft = a.offsetLeft - tb.clientWidth / 2 + a.offsetWidth / 2;
+    });
     document.title = `${s.name}, ${p.name} | Visual Thinking Tools`;
     if (!first) { $("#name").focus({ preventScroll: true }); if (!same) scrollTo(0, 0); }
     if (s.play) { label(); if (!calm.matches) setTimeout(() => { if (path === p && at === i && !playing && !showing) play(); }, same ? 560 : 100); }
@@ -109,7 +130,7 @@
   $("#next").addEventListener("click", () => go(1));
   $("#prev").addEventListener("click", () => go(-1));
   $("#film").addEventListener("click", toggleFilm);
-  $("#play").addEventListener("click", () => { if (playing) { stop(); label(); } else play(); });
+  $("#play").addEventListener("click", () => { if (playing) { stop(); label(); if (path.steps[at].sound) paint(path, path.steps[at]); } else play(); });
   $("#themeBtn").addEventListener("click", () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; setTheme(t); try { localStorage.setItem("vt-theme", t); } catch (e) {} });
   addEventListener("keydown", e => { if (e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
   let x0 = null;
