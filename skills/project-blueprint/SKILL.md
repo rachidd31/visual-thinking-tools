@@ -1,6 +1,6 @@
 ---
 name: project-blueprint
-description: Plans which design and planning artifacts a whole project needs, in what order and how each feeds the next, using a catalog of 391 types across games, film, animation, brand, UI/UX, software, marketing and business. Use when the user is starting or structuring a creative or product project (indie game, short film, app, brand launch, campaign, pitch), asks what documents, sheets or diagrams they need before building, or wants a pre-production plan, design package or game blueprint. For making a single artifact, use visual-artifact instead.
+description: Plans which design and planning artifacts a whole project needs, in what order and how each feeds the next, using a catalog of 450 types across games, film, animation, brand, UI/UX, software, marketing and business. Use when the user is starting or structuring a creative or product project (indie game, short film, app, brand launch, campaign, pitch), asks what documents, sheets or diagrams they need before building, or wants a pre-production plan, design package or game blueprint. For making a single artifact, use visual-artifact instead.
 ---
 
 # Project blueprint

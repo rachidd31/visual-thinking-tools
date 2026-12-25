@@ -2,7 +2,7 @@
 
 # Artifact index
 
-391 artifacts. Full entries are in the file named under each category.
+450 artifacts. Full entries are in the file named under each category.
 
 ## Software & Dev
 
@@ -66,6 +66,18 @@ File: [learning.md](learning.md)
 - Mind Map (Ideation)
 - Outline Tree (Structure)
 - Color-Coded Draft (Validation)
+- Eye Path (Research)
+- Trade-off Curve (Selection)
+- Prerequisite Tree (Structure)
+- Weekly Timetable (Execution)
+- Review Curve (Validation)
+- Analogy Drawing (Communication)
+- Thought Experiment (Definition)
+- Argument Map (Structure)
+- Paired Cases (Validation)
+- Opposites Table (Research)
+- Family Tree of Styles (Research)
+- Folding Diagram (Construction)
 
 ## Places & Everyday Plans
 
@@ -84,6 +96,63 @@ File: [everyday.md](everyday.md)
 - Day Plan (Execution)
 - Formation Board (Structure)
 - Tactics Board (Definition)
+- T-Account (Structure)
+- Balance Sheet Picture (Validation)
+- Color-Coded Contract (Research)
+- Video Beat Bar (Narrative)
+- Camera Plan (Definition)
+- Audience Retention Curve (Validation)
+- Stream Layout (Definition)
+- Run of Show (Execution)
+- Effort-and-Risk Map (Selection)
+- Fit Comparison (Selection)
+- Outfit Matrix (Selection)
+- Iceberg Diagram (Research)
+- Circles of Control (Selection)
+- Life Line (Research)
+- Smallest-Step Ladder (Execution)
+- Patient Path (Research)
+- Triage Scale (Selection)
+- Value Stream Strip (Validation)
+- Transit Map (Communication)
+- Density Comparison (Exploration)
+- Travel-Time Map (Exploration)
+- Figure-Ground Map (Research)
+- Hour Grid (Validation)
+- Before-and-After Plan (Communication)
+
+## Body & Training
+
+File: [body.md](body.md)
+
+- Stance Diagram (Definition)
+- Footwork Map (Construction)
+- Effort Chart (Structure)
+- Position Ladder (Structure)
+- Step-by-Step Sequence (Construction)
+- Range Diagram (Exploration)
+- Skill Radar (Validation)
+- If-Then Plan (Definition)
+- Plate Diagram (Definition)
+- Weekly Meal Grid (Execution)
+- Why Ladder (Definition)
+- Trend Line (Validation)
+- Habit Grid (Execution)
+
+## AI & Agents
+
+File: [ai.md](ai.md)
+
+- Token Strip (Research)
+- Word Map (Exploration)
+- Attention Map (Validation)
+- Probability Chart (Validation)
+- Agent Loop (Structure)
+- Permission Table (Definition)
+- Agent Trace (Validation)
+- Agent Stack Diagram (Structure)
+- Context Budget (Selection)
+- Before-and-After Score (Validation)
 
 ## Research & Ideation
 

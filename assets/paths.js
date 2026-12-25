@@ -1,9 +1,12 @@
-// Every path, in three groups. Each step is one picture and the one question it answers.
+// Every path, in six groups. Each step is one picture and the one question it answers.
 // "tool" is the matching entry in catalog.js, so the list of all tools can show the same picture.
 window.GROUPS = [
   { id: "make", name: "Make", line: "From first idea to finished work." },
+  { id: "ai", name: "AI", line: "See what happens behind the chat box." },
   { id: "learn", name: "Learn", line: "From a question to an answer you can see." },
-  { id: "plan", name: "Plan", line: "From a wish to the real thing." }
+  { id: "work", name: "Work", line: "From an idea to money, on paper you understand." },
+  { id: "body", name: "Body", line: "From day one to a body you can count on." },
+  { id: "life", name: "Life", line: "From a big question to a next step." }
 ];
 window.PATHS = [
   { id: "software", group: "make", name: "Software", goal: "A coffee app", red: "the order", steps: [
@@ -105,40 +108,174 @@ window.PATHS = [
     { id: "outline", name: "Outline", ask: "What comes first, and what proves it?", tool: "Outline Tree" },
     { id: "draft", name: "Color-coded draft", ask: "Does every sentence have a job?", tool: "Color-Coded Draft" },
     { id: "page", name: "The article", ask: "Finished. One idea, easy to remember." }] },
-  { id: "architecture", group: "plan", name: "Architecture", goal: "A tiny house", red: "the front door", steps: [
+  { id: "architecture", group: "make", name: "Architecture", goal: "A tiny house", red: "the front door", steps: [
     { id: "site", name: "Site plan", ask: "Where are the sun and the street?", tool: "Site Plan" },
     { id: "bubbles", name: "Bubble diagram", ask: "Which rooms want to be neighbors?", tool: "Bubble Diagram" },
     { id: "plan", name: "Floor plan", ask: "Does everything fit?", tool: "Floor Plan" },
     { id: "section", name: "Section", ask: "What if you cut it in half?", tool: "Section Cut/Cross-Section Diagram" },
     { id: "house", name: "The house", ask: "Finished. Come in." }] },
-  { id: "product", group: "plan", name: "Product", goal: "A desk lamp", red: "the shade", steps: [
+  { id: "product", group: "make", name: "Product", goal: "A desk lamp", red: "the shade", steps: [
     { id: "sketches", name: "Idea sketches", ask: "Which one solves the problem?" },
     { id: "reach", name: "Person and product", ask: "Does it fit the person?" },
     { id: "exploded", name: "Exploded view", ask: "Which parts, and in what order?", tool: "Exploded View" },
     { id: "drawing", name: "Technical drawing", ask: "How big is each part?", tool: "Dimensioned Drawing" },
     { id: "desk", name: "The lamp", ask: "Finished. Light on the page, not in your eyes." }] },
-  { id: "business", group: "plan", name: "Business", goal: "A small bakery", red: "the customer", steps: [
+  { id: "business", group: "work", name: "Business", goal: "A small bakery", red: "the customer", steps: [
     { id: "canvas", name: "Business canvas", ask: "How does the whole thing work?", tool: "Business Model Canvas" },
     { id: "journey", name: "Customer journey", ask: "Where does it feel bad?", tool: "User Journey Map" },
     { id: "breakeven", name: "Break-even chart", ask: "How many loaves pay for the day?", tool: "Break-Even Analysis Chart" },
     { id: "plan", name: "Eight-week plan", ask: "What has to happen first?", tool: "Gantt Chart" },
     { id: "shop", name: "Opening day", ask: "Finished. The first customer is happy." }] },
-  { id: "cooking", group: "plan", name: "Cooking", goal: "Pizza on Friday", red: "the tomato sauce", steps: [
+  { id: "cooking", group: "make", name: "Cooking", goal: "Pizza on Friday", red: "the tomato sauce", steps: [
     { id: "ingredients", name: "Ingredients", ask: "What do you need on the table?", tool: "Ingredient Layout" },
     { id: "flow", name: "Recipe flow", ask: "What can happen at the same time?", tool: "Flowchart" },
     { id: "clock", name: "Backward timeline", ask: "When do you start to eat at seven?", tool: "Backward Timeline" },
     { id: "layers", name: "Layers", ask: "What goes on top of what?", tool: "Layer Diagram" },
     { id: "pizza", name: "The pizza", ask: "Finished. Eat it hot." }] },
-  { id: "travel", group: "plan", name: "Travel", goal: "One day in Kyoto", red: "the route", steps: [
+  { id: "travel", group: "life", name: "Travel", goal: "One day in Kyoto", red: "the route", steps: [
     { id: "choose", name: "Choosing map", ask: "What is worth it, and close enough?", tool: "Priority Matrix (2x2)" },
     { id: "map", name: "Route map", ask: "In what order do you go?", tool: "Route Map" },
     { id: "day", name: "Day plan", ask: "Is there time to rest?", tool: "Day Plan" },
     { id: "budget", name: "Budget bar", ask: "Where does the money go?", tool: "Budget Allocation Chart", credit: "Example prices. Check them before you go." },
     { id: "gates", name: "You are there", ask: "Finished. The route runs through the red gates." }] },
-  { id: "sport", group: "plan", name: "Sport", goal: "One soccer goal", red: "the ball", steps: [
+  { id: "sport", group: "body", name: "Sport", goal: "One soccer goal", red: "the ball", steps: [
     { id: "shape", name: "Formation", ask: "Where does everyone stand?", tool: "Formation Board" },
     { id: "network", name: "Pass map", ask: "Who passes to whom?", tool: "Network/Node Graph" },
     { id: "play", name: "Tactics board", ask: "Who runs, and where does the ball go?", tool: "Tactics Board" },
     { id: "move", name: "Moving play", ask: "Does the timing work?", play: true },
-    { id: "goal", name: "The goal", ask: "Finished. It went exactly as drawn." }] }
+    { id: "goal", name: "The goal", ask: "Finished. It went exactly as drawn." }] },
+  { id: "llm", group: "ai", name: "LLM", goal: "How it writes the next word", red: "the next word", steps: [
+    { id: "pieces", name: "Word pieces", ask: "What does the computer see?", tool: "Token Strip" },
+    { id: "map", name: "Word map", ask: "Which words are neighbors?", tool: "Word Map" },
+    { id: "attention", name: "Attention", ask: "Which words matter for this one?", tool: "Attention Map" },
+    { id: "guess", name: "Best guesses", ask: "What could come next?", tool: "Probability Chart", credit: "Example numbers. Real models choose from many thousands of pieces." },
+    { id: "write", name: "One at a time", ask: "How does a guess become a story?", play: true },
+    { id: "chat", name: "The answer", ask: "Finished. Every word was a guess, one after another." }] },
+  { id: "agentic", group: "ai", name: "AI agent", goal: "Book a table for six", red: "the goal", steps: [
+    { id: "loop", name: "Agent loop", ask: "What does it do again and again?", tool: "Agent Loop", play: true },
+    { id: "allowed", name: "What it may do", ask: "What needs your yes?", tool: "Permission Table" },
+    { id: "stop", name: "When to stop", ask: "How does it know it is done?" },
+    { id: "trace", name: "The record", ask: "What did it really do?", tool: "Agent Trace" },
+    { id: "dinner", name: "Friday night", ask: "Finished. Six people, one table, no phone calls." }] },
+  { id: "stack", group: "ai", name: "Agent stack", goal: "What an agent is built from", red: "one request", steps: [
+    { id: "layers", name: "The floors", ask: "What sits on top of what?", tool: "Agent Stack Diagram" },
+    { id: "trip", name: "One request", ask: "Who talks to whom?" },
+    { id: "desk", name: "The desk", ask: "What fits in its head at once?", tool: "Context Budget" },
+    { id: "checks", name: "Before and after", ask: "Did the change help?", tool: "Before-and-After Score" },
+    { id: "tower", name: "The building", ask: "Finished. Follow the red elevator down." }] },
+  { id: "reading", group: "learn", name: "Reading", goal: "Read faster, and still understand", red: "your place on the page", steps: [
+    { id: "eyes", name: "Eye path", ask: "How do eyes really move?", tool: "Eye Path", play: true },
+    { id: "tradeoff", name: "Speed and understanding", ask: "What do you lose when you rush?", tool: "Trade-off Curve", credit: "The shape follows Rayner and others, \"So Much to Read, So Little Time\", 2016. The curve is a sketch, not exact data." },
+    { id: "choose", name: "Three speeds", ask: "Does this text need all of you?" },
+    { id: "year", name: "A year of reading", ask: "What do 20 minutes a day give you?" },
+    { id: "chair", name: "Your evening", ask: "Finished. The bookmark moves a little every day." }] },
+  { id: "university", group: "learn", name: "University", goal: "Three years to a robot", red: "the robot", steps: [
+    { id: "tree", name: "Course tree", ask: "What do you need before what?", tool: "Prerequisite Tree" },
+    { id: "week", name: "Weekly timetable", ask: "When do you build?", tool: "Weekly Timetable" },
+    { id: "memory", name: "Review curve", ask: "When should you look again?", tool: "Review Curve" },
+    { id: "term", name: "Term plan", ask: "What has to happen first?" },
+    { id: "day", name: "Graduation", ask: "Finished. All three of you made it." }] },
+  { id: "accounting", group: "work", name: "Accounting", goal: "Did the T-shirts make money?", red: "the profit", steps: [
+    { id: "receipts", name: "Two piles", ask: "What came in, what went out?" },
+    { id: "cash", name: "Cash box", ask: "How much is in the box?", tool: "T-Account" },
+    { id: "profit", name: "Profit steps", ask: "What is left after the costs?", tool: "Revenue Waterfall Chart" },
+    { id: "balance", name: "Balance", ask: "What do you have, and whose is it?", tool: "Balance Sheet Picture" },
+    { id: "stall", name: "The stall", ask: "Finished. The month made $300." }] },
+  { id: "legal", group: "work", name: "Legal", goal: "A rental contract you understand", red: "the deposit", steps: [
+    { id: "people", name: "Who owes what", ask: "What does each side promise?", tool: "Stakeholder Map", credit: "Follow the red. It is the deposit in every picture. This is an example, not legal advice: the rules depend on where you live." },
+    { id: "contract", name: "Colored contract", ask: "Which lines are about you?", tool: "Color-Coded Contract" },
+    { id: "dates", name: "Key dates", ask: "What happens when?" },
+    { id: "decide", name: "Yes or no", ask: "Do you get it all back?" },
+    { id: "back", name: "Moving day", ask: "Finished. Keys out, deposit back." }] },
+  { id: "online", group: "work", name: "Online shop", goal: "A shop that sells mugs", red: "the sale", steps: [
+    { id: "funnel", name: "Funnel", ask: "Where do people leave?", tool: "Marketing Funnel Diagram" },
+    { id: "page", name: "The page", ask: "What makes someone say yes?", tool: "Landing Page Wireframe" },
+    { id: "mugmoney", name: "One mug", ask: "What is left of $30?", tool: "Unit Economics Breakdown" },
+    { id: "loop", name: "Growth loop", ask: "How does one sale bring the next?", tool: "Growth Loop Diagram" },
+    { id: "door", name: "At the door", ask: "Finished. Someone you never met is happy.", credit: "All prices and numbers are examples." }] },
+  { id: "youtuber", group: "work", name: "YouTuber", goal: "One ten-minute video", red: "the boat", steps: [
+    { id: "thumbs", name: "Three thumbnails", ask: "Which one makes you curious?" },
+    { id: "beats", name: "Story bar", ask: "What happens in which minute?", tool: "Video Beat Bar" },
+    { id: "shots", name: "Camera plan", ask: "What if it only works once?", tool: "Camera Plan" },
+    { id: "keep", name: "Who stays", ask: "Where do people leave?", tool: "Audience Retention Curve", credit: "Example numbers." },
+    { id: "video", name: "The video", ask: "Finished. The promise from second one is kept." }] },
+  { id: "streamer", group: "work", name: "Streamer", goal: "Your first live evening", red: "the live sign", steps: [
+    { id: "desk", name: "The desk", ask: "What do you really need?" },
+    { id: "screen", name: "The screen", ask: "What do viewers see?", tool: "Stream Layout" },
+    { id: "evening", name: "Run of show", ask: "What happens when?", tool: "Run of Show" },
+    { id: "viewers", name: "Viewers", ask: "When do people come and go?", credit: "Example numbers." },
+    { id: "room", name: "You are live", ask: "Finished. Say hello." }] },
+  { id: "boxing", group: "body", name: "Boxing", goal: "The jab and the cross", red: "the right glove", steps: [
+    { id: "stance", name: "Stance", ask: "How do you stand?", tool: "Stance Diagram" },
+    { id: "feet", name: "Feet", ask: "Where does the power start?", tool: "Footwork Map" },
+    { id: "combo", name: "One, two", ask: "What does it look like in motion?", play: true },
+    { id: "round", name: "One round", ask: "When do you work, when do you rest?", tool: "Effort Chart" },
+    { id: "ring", name: "In the ring", ask: "Finished. Learn it with a coach, gloves and a mouthguard." }] },
+  { id: "bjj", group: "body", name: "Jiu-jitsu", goal: "Escape from the bottom", red: "you", steps: [
+    { id: "ladder", name: "Position ladder", ask: "Where are you, and what is better?", tool: "Position Ladder" },
+    { id: "steps", name: "Three moves", ask: "How do you get out?", tool: "Step-by-Step Sequence" },
+    { id: "why", name: "Why it works", ask: "What holds a table up?", tool: "Analogy Drawing" },
+    { id: "points", name: "Points", ask: "What counts in a match?", credit: "Common IBJJF scoring. Check the rulebook of your event." },
+    { id: "mat", name: "On top", ask: "Finished. Practice it slowly, with a coach." }] },
+  { id: "mma", group: "body", name: "MMA", goal: "A plan for one fight", red: "you", steps: [
+    { id: "ranges", name: "Four distances", ask: "Which sport is it right now?", tool: "Range Diagram" },
+    { id: "skills", name: "Two fighters", ask: "Who is better at what?", tool: "Skill Radar" },
+    { id: "plan", name: "If, then", ask: "What do you do when they do this?", tool: "If-Then Plan" },
+    { id: "rounds", name: "Energy", ask: "Who gets tired first?" },
+    { id: "win", name: "The win", ask: "Finished. It was decided on paper first." }] },
+  { id: "diet", group: "body", name: "Diet", goal: "A week of good food", red: "the vegetables", steps: [
+    { id: "plate", name: "The plate", ask: "What goes on it, and how much?", tool: "Plate Diagram", credit: "Follow the red. It is the vegetables in every picture. Based on the Healthy Eating Plate from Harvard T.H. Chan School of Public Health." },
+    { id: "week", name: "Week plan", ask: "What is for dinner?", tool: "Weekly Meal Grid" },
+    { id: "shop", name: "Shop route", ask: "What do you walk past first?" },
+    { id: "compare", name: "Sugar bars", ask: "Where does the sugar hide?", credit: "Typical amounts. Check the label." },
+    { id: "meal", name: "Dinner", ask: "Finished. Half the plate is vegetables." }] },
+  { id: "weight", group: "body", name: "Weight loss", goal: "Slowly, safely, and it stays off", red: "the long line", steps: [
+    { id: "reason", name: "Five whys", ask: "What do you really want?", tool: "Why Ladder", credit: "Talk to a doctor first if you are under 18, pregnant, ill, or have had trouble with eating." },
+    { id: "trend", name: "The long line", ask: "Which number can you trust?", tool: "Trend Line", credit: "Example data. The CDC says people who lose about 1 to 2 pounds (0.5 to 1 kg) a week are more likely to keep it off than people who lose it faster." },
+    { id: "habits", name: "Habit grid", ask: "What do you do most days?", tool: "Habit Grid" },
+    { id: "pause", name: "The flat part", ask: "Did it stop working?" },
+    { id: "hill", name: "Up the hill", ask: "Finished. You came for this, not for a number." }] },
+  { id: "looks", group: "body", name: "Looksmaxing", goal: "Look your best, safely", red: "the jacket", steps: [
+    { id: "sort", name: "Worth it?", ask: "What helps, and what hurts?", tool: "Effort-and-Risk Map", credit: "Follow the red. It is the jacket in every picture. Doctors warn: hitting your face can break bones and damage nerves. It does not shape them." },
+    { id: "fit", name: "The fit", ask: "Where should it end?", tool: "Fit Comparison" },
+    { id: "day", name: "Daily care", ask: "What is enough?" },
+    { id: "outfits", name: "Outfit grid", ask: "How many looks from how little?", tool: "Outfit Matrix" },
+    { id: "mirror", name: "The mirror", ask: "Finished. Still you.", credit: "If how you look worries you every day, tell someone you trust or a doctor. That can get better." }] },
+  { id: "philosophy", group: "life", name: "Philosophy", goal: "Would you pull the lever?", red: "the lever", steps: [
+    { id: "problem", name: "The story", ask: "What would you do?", tool: "Thought Experiment" },
+    { id: "args", name: "Argument map", ask: "What is the best answer to that?", tool: "Argument Map" },
+    { id: "lenses", name: "Three views", ask: "What are you really judging by?" },
+    { id: "twist", name: "The twist", ask: "Why does this one feel different?", tool: "Paired Cases" },
+    { id: "night", name: "Your turn", ask: "Finished. Nobody agrees, but now you know why." }] },
+  { id: "crisis", group: "life", name: "Existential crisis", goal: "When nothing seems to matter", red: "one small light", steps: [
+    { id: "iceberg", name: "Iceberg", ask: "What is under \"I'm tired\"?", tool: "Iceberg Diagram", credit: "Follow the red. It is one small light in every picture. If you think about hurting yourself, tell someone today. Free helplines for your country: <a href=\"https://findahelpline.com\" rel=\"noopener\">findahelpline.com</a>" },
+    { id: "circles", name: "Three circles", ask: "What is in your hands?", tool: "Circles of Control" },
+    { id: "line", name: "Life line", ask: "Where have you been before?", tool: "Life Line" },
+    { id: "matters", name: "What feels warm", ask: "What still matters a little?" },
+    { id: "step", name: "Smallest step", ask: "What can you do today?", tool: "Smallest-Step Ladder" },
+    { id: "dawn", name: "Not alone", ask: "Finished for today. Take someone with you.", credit: "If you think about hurting yourself, tell someone today. Free helplines for your country: <a href=\"https://findahelpline.com\" rel=\"noopener\">findahelpline.com</a>" }] },
+  { id: "counter", group: "life", name: "Countercultures", goal: "How punk spread", red: "the safety pin", steps: [
+    { id: "against", name: "Two columns", ask: "What does it say no to?", tool: "Opposites Table" },
+    { id: "family", name: "Family tree", ask: "Who came before?", tool: "Family Tree of Styles" },
+    { id: "spread", name: "Growing circles", ask: "How does it get out?" },
+    { id: "zine", name: "Make a zine", ask: "How do you start your own?", tool: "Folding Diagram" },
+    { id: "wall", name: "The street", ask: "Finished. One pin says all of it." }] },
+  { id: "hospital", group: "life", name: "Hospital", goal: "A broken wrist", red: "the patient", steps: [
+    { id: "path", name: "Your way through", ask: "Where do you go next?", tool: "Patient Path" },
+    { id: "triage", name: "Who goes first", ask: "Why are you still waiting?", tool: "Triage Scale", credit: "Simplified from the five-level scales hospitals use. In an emergency, call your local emergency number." },
+    { id: "xray", name: "X-ray", ask: "What does the doctor see?" },
+    { id: "waiting", name: "The clock", ask: "Where did three hours go?", tool: "Value Stream Strip", credit: "Example times." },
+    { id: "home", name: "Going home", ask: "Finished. Six weeks, and it comes off." }] },
+  { id: "bigcity", group: "life", name: "Big city", goal: "How millions get around", red: "the tram", steps: [
+    { id: "metro", name: "Line map", ask: "How do you get there?", tool: "Transit Map" },
+    { id: "space", name: "One lane", ask: "How many people fit?", credit: "Highest values from the NACTO Transit Street Design Guide: people per hour at the busiest time." },
+    { id: "density", name: "Three shapes", ask: "Where do the homes go?", tool: "Density Comparison" },
+    { id: "reach", name: "Half an hour", ask: "What can you reach?", tool: "Travel-Time Map" },
+    { id: "skyline", name: "Night tram", ask: "Finished. The whole city is close." }] },
+  { id: "smallcity", group: "life", name: "Small town", goal: "A square full of people", red: "the square", steps: [
+    { id: "walk", name: "Walking circle", ask: "What is five minutes away?", tool: "Figure-Ground Map" },
+    { id: "money", name: "Local money", ask: "Where does $100 go?" },
+    { id: "hours", name: "Empty hours", ask: "When is nobody there?", tool: "Hour Grid" },
+    { id: "change", name: "Now and after", ask: "What could it be?", tool: "Before-and-After Plan" },
+    { id: "market", name: "Market day", ask: "Finished. Everyone is here." }] }
 ];

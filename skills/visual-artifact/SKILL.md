@@ -1,6 +1,6 @@
 ---
 name: visual-artifact
-description: Chooses and creates visual thinking artifacts such as moodboards, storyboards, user journey maps, enemy matrices, level maps, difficulty curves, SWOT grids, skill trees, shot lists, brand sheets, roadmaps and architecture diagrams, using a catalog of 391 production-grade types. Use whenever the user wants a chart, sheet, board, map, matrix, canvas or diagram that defines, compares, sequences or communicates an idea, asks which artifact or diagram fits a problem, or wants an idea laid out visually, even if they never say "artifact". For a whole project's ordered set of artifacts, use project-blueprint instead.
+description: Chooses and creates visual thinking artifacts such as moodboards, storyboards, user journey maps, enemy matrices, level maps, difficulty curves, SWOT grids, skill trees, shot lists, brand sheets, roadmaps and architecture diagrams, using a catalog of 450 production-grade types. Use whenever the user wants a chart, sheet, board, map, matrix, canvas or diagram that defines, compares, sequences or communicates an idea, asks which artifact or diagram fits a problem, or wants an idea laid out visually, even if they never say "artifact". For a whole project's ordered set of artifacts, use project-blueprint instead.
 ---
 
 # Visual artifact
