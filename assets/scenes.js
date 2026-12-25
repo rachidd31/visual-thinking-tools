@@ -344,8 +344,15 @@
   };
 
   const all = { software, game, animation, film, brand, music };
-  window.SCENES = {
-    picture: (p, s, t) => svg(all[p.id][s.id](t), `${s.name}: ${s.alt || s.ask}`),
-    moving: { animation: { timing: 2000, final: 2000 } }
+  const moving = { animation: { timing: 2000, final: 2000 } };
+  // A solid standing figure for the finished scenes, feet at y, h tall. The angles work as in "man".
+  const fig = (x, y, h, a, color, lean = 0) => {
+    const q = h / 7.8, hip = [x, y - 3.1 * q], sh = [x + lean, y - 5.7 * q], k = (o, i) => { const e = pt(o, 1.55 * q, a[i]); return [o, e, pt(e, 1.55 * q, a[i + 1])]; };
+    return `<g fill="none" stroke="${color}" stroke-width="${n(q * .85)}" stroke-linecap="round" stroke-linejoin="round"><path d="${[k(sh, 0), k(sh, 2), k(hip, 4), k(hip, 6), [sh, hip]].map(l => "M" + l.map(z => n(z[0]) + " " + n(z[1])).join("L")).join("")}"/></g><circle cx="${n(sh[0] + lean * .3)}" cy="${n(sh[1] - 1.35 * q)}" r="${n(q * .85)}" fill="${color}"/>`;
   };
+  // A full sky (or wall) that fades from one color to another.
+  const grad = (id, a, b) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="800" height="500" fill="url(#${id})"/>`;
+  // Shared with scenes-learn.js and scenes-plan.js, which add their own paths to "all".
+  window.VT = { n, P, L, R, C, W, T, box, arrow, man, fig, smooth, cloud, grad, all, moving };
+  window.SCENES = { picture: (p, s, t) => svg(all[p.id][s.id](t), `${s.name}: ${s.alt || s.ask}`), moving };
 })();

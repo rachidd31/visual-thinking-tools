@@ -90,7 +90,7 @@
             "game-levels",
             "game-narrative",
             "game-economy",
-            "game-testing"
+            "game-testing", "learning", "everyday"
           ]
         },
         "s": {
@@ -149,7 +149,7 @@
         },
         "f": {
           "type": "string",
-          "description": "Form of the artifact. Decides which drawing stands for it. If missing, the site guesses from the name.",
+          "description": "Form of the artifact. A hint for tools and AI skills that draw it.",
           "enum": [
             "matrix",
             "table",

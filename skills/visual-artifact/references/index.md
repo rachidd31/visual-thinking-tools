@@ -2,7 +2,7 @@
 
 # Artifact index
 
-360 artifacts. Full entries are in the file named under each category.
+391 artifacts. Full entries are in the file named under each category.
 
 ## Software & Dev
 
@@ -43,6 +43,47 @@ File: [uiux.md](uiux.md)
 - Onboarding Flow Diagram (Execution)
 - User Journey Map (Narrative)
 - Design System/Component Library (Communication)
+
+## Learning & Science
+
+File: [learning.md](learning.md)
+
+- Problem Sketch (Definition)
+- Area Model (Exploration)
+- Visual Proof (Validation)
+- Labeled Diagram (Research)
+- Cycle Diagram (Structure)
+- Line Chart (Validation)
+- Observation Diary (Research)
+- Physical Model (Exploration)
+- Side-by-Side View (Communication)
+- Cause-and-Effect Chain (Structure)
+- Scale Comparison (Communication)
+- Hypothesis Tree (Ideation)
+- Dot Map (Exploration)
+- Nearest-Point Map (Validation)
+- Bar Chart (Validation)
+- Mind Map (Ideation)
+- Outline Tree (Structure)
+- Color-Coded Draft (Validation)
+
+## Places & Everyday Plans
+
+File: [everyday.md](everyday.md)
+
+- Site Plan (Research)
+- Bubble Diagram (Exploration)
+- Floor Plan (Construction)
+- Exploded View (Construction)
+- Dimensioned Drawing (Construction)
+- Ingredient Layout (Definition)
+- Backward Timeline (Structure)
+- Layer Diagram (Construction)
+- Priority Matrix (2x2) (Selection)
+- Route Map (Structure)
+- Day Plan (Execution)
+- Formation Board (Structure)
+- Tactics Board (Definition)
 
 ## Research & Ideation
 

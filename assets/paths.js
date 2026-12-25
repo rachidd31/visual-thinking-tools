@@ -1,7 +1,12 @@
-// The six paths. Each step is one picture and the one question it answers.
+// Every path, in three groups. Each step is one picture and the one question it answers.
 // "tool" is the matching entry in catalog.js, so the list of all tools can show the same picture.
+window.GROUPS = [
+  { id: "make", name: "Make", line: "From first idea to finished work." },
+  { id: "learn", name: "Learn", line: "From a question to an answer you can see." },
+  { id: "plan", name: "Plan", line: "From a wish to the real thing." }
+];
 window.PATHS = [
-  { id: "software", name: "Software", goal: "A coffee app", red: "the order", steps: [
+  { id: "software", group: "make", name: "Software", goal: "A coffee app", red: "the order", steps: [
     { id: "storymap", name: "Story map", ask: "What do people need to do?", tool: "User Story Map" },
     { id: "flow", name: "User flow", ask: "Which steps do they take?", tool: "User Flow Diagram" },
     { id: "wireframe", name: "Wireframe", ask: "What is on each screen?", tool: "Wireframe (Low-Fidelity)" },
@@ -12,7 +17,7 @@ window.PATHS = [
     { id: "architecture", name: "Architecture", ask: "What runs where?", tool: "System Architecture Diagram" },
     { id: "kanban", name: "Task board", ask: "Where are we right now?", tool: "Sprint Board/Kanban Board" },
     { id: "live", name: "The app", ask: "Finished. The order arrives." }] },
-  { id: "game", name: "Game", goal: "A lighthouse game", red: "the lamp", steps: [
+  { id: "game", group: "make", name: "Game", goal: "A lighthouse game", red: "the lamp", steps: [
     { id: "loop", name: "Core loop", ask: "What does the player do again and again?", tool: "Core Gameplay Loop Diagram" },
     { id: "enemies", name: "Counter matrix", ask: "What beats each enemy?", tool: "Ability Counter Matrix" },
     { id: "brain", name: "Enemy states", ask: "How does an enemy think?", tool: "Enemy State Machine" },
@@ -21,7 +26,7 @@ window.PATHS = [
     { id: "tree", name: "Skill tree", ask: "How does the player grow?", tool: "Skill Tree/Progression Chart" },
     { id: "hud", name: "Screen layout", ask: "What does the player see?", tool: "UI/HUD Wireframe" },
     { id: "play", name: "The game", ask: "Finished. The lamp holds the night back." }] },
-  { id: "animation", name: "Animation", goal: "One rooftop jump", red: "the scarf", steps: [
+  { id: "animation", group: "make", name: "Animation", goal: "One rooftop jump", red: "the scarf", steps: [
     { id: "thumbs", name: "Thumbnails", ask: "Which idea is strongest?", tool: "Thumbnail Sketch Sheet",
       film: { src: "assets/anime/howl045.jpg", name: "Howl's Moving Castle", why: "One clear shape against the sky.", credit: "© 2004 Diana Wynne Jones/Hayao Miyazaki/Studio Ghibli, NDDMT" } },
     { id: "model", name: "Model sheet", ask: "What does she look like from every side?", tool: "Character Turnaround (360°)",
@@ -38,14 +43,14 @@ window.PATHS = [
       film: { src: "assets/anime/majo011.jpg", name: "Kiki's Delivery Service", why: "Slow movement feels like gliding.", credit: "© 1989 Eiko Kadono/Hayao Miyazaki/Studio Ghibli, N" } },
     { id: "final", name: "The shot", ask: "Finished. She jumps.", play: true,
       film: { src: "assets/anime/howl004.jpg", name: "Howl's Moving Castle", why: "A walk above the rooftops.", credit: "© 2004 Diana Wynne Jones/Hayao Miyazaki/Studio Ghibli, NDDMT" } }] },
-  { id: "film", name: "Film", goal: "A Trip to the Moon, 1902", red: "the rocket", steps: [
+  { id: "film", group: "make", name: "Film", goal: "A Trip to the Moon, 1902", red: "the rocket", steps: [
     { id: "rough", name: "Rough sketch", ask: "What is the one picture people will remember?", tool: "Comp Sketch" },
     { id: "sketch", name: "Key art", ask: "How should it feel?", tool: "Visual Target/Key Art" },
     { id: "arc", name: "Story arc", ask: "When does the tension rise?", tool: "Plot Structure Diagram" },
     { id: "set", name: "Set", ask: "How big is it, and where do people stand?" },
     { id: "board", name: "Shot sequence", ask: "What happens, and in what order?" },
     { id: "final", name: "The film", ask: "Finished. This print was colored by hand." }] },
-  { id: "brand", name: "Brand", goal: "A kite shop", red: "the kite", steps: [
+  { id: "brand", group: "make", name: "Brand", goal: "A kite shop", red: "the kite", steps: [
     { id: "board", name: "Moodboard", ask: "How should it feel?", tool: "Brand Moodboard" },
     { id: "map", name: "Positioning map", ask: "Where is there space for us?", tool: "Competitive Positioning Map (2x2)" },
     { id: "marks", name: "Logo sketches", ask: "Which shape says it fastest?" },
@@ -53,12 +58,87 @@ window.PATHS = [
     { id: "system", name: "Color and type", ask: "What stays the same everywhere?", tool: "Color System Sheet" },
     { id: "kit", name: "In use", ask: "Does it work on everything?", tool: "Application Mockup Suite" },
     { id: "shop", name: "The shop", ask: "Finished. You can spot it from the beach." }] },
-  { id: "music", name: "Music", goal: "Ode to Joy, for a small band", red: "the tune", steps: [
+  { id: "music", group: "make", name: "Music", goal: "Ode to Joy, for a small band", red: "the tune", steps: [
     { id: "melody", name: "Melody", ask: "What will people hum?", tool: "Leitmotif Chart", sound: ["melody"], bars: 8 },
     { id: "score", name: "Sheet music", ask: "How do you write it down?", tool: "Score Sketch/Sheet Music Draft", sound: ["melody"], bars: 8 },
     { id: "chords", name: "Chords", ask: "What holds the tune up?", sound: ["melody", "chords"], bars: 8 },
     { id: "map", name: "Song map", ask: "When does the tune come back?", tool: "Song Structure Map", sound: ["melody", "bass", "chords", "drums"], bars: 16, joins: true },
     { id: "tracks", name: "Arrangement", ask: "Who plays, and when?", tool: "Music Bed Breakdown", sound: ["melody", "bass", "chords", "drums"], bars: 16, joins: true },
     { id: "mix", name: "Mix", ask: "Where does each sound sit?", tool: "Stem Mix Chart", sound: ["melody", "bass", "chords", "drums"], bars: 8 },
-    { id: "concert", name: "The concert", ask: "Finished. Press Listen.", sound: ["melody", "bass", "chords", "drums"], bars: 16, joins: true }] }
+    { id: "concert", name: "The concert", ask: "Finished. Press Listen.", sound: ["melody", "bass", "chords", "drums"], bars: 16, joins: true }] },
+  { id: "math", group: "learn", name: "Math", goal: "Why a² + b² = c²", red: "the longest side", steps: [
+    { id: "problem", name: "Real problem", ask: "How long must the ladder be?", tool: "Problem Sketch" },
+    { id: "sketch", name: "Simple drawing", ask: "What can we leave out?" },
+    { id: "squares", name: "Three squares", ask: "Do the two small ones fill the big one?", tool: "Area Model" },
+    { id: "proof", name: "Moving proof", ask: "Why is it always true?", tool: "Visual Proof", play: true },
+    { id: "use", name: "Use it", ask: "Finished. The shortcut saves you 20 meters." }] },
+  { id: "biology", group: "learn", name: "Biology", goal: "How your heart works", red: "the blood", steps: [
+    { id: "place", name: "Where it is", ask: "Where is it, and how big?" },
+    { id: "parts", name: "Labeled diagram", ask: "What are the parts called?", tool: "Labeled Diagram" },
+    { id: "loop", name: "Cycle diagram", ask: "Where does the blood go?", tool: "Cycle Diagram" },
+    { id: "beat", name: "Moving model", ask: "What happens in one beat?", play: true },
+    { id: "pulse", name: "Pulse chart", ask: "What changes when you run?", tool: "Line Chart", credit: "Example numbers for a healthy adult." },
+    { id: "run", name: "Your heart", ask: "Finished. Now you know what you feel when you run." }] },
+  { id: "space", group: "learn", name: "Space", goal: "Why the Moon changes shape", red: "you, looking up", steps: [
+    { id: "diary", name: "Sky diary", ask: "What do you see, night after night?", tool: "Observation Diary" },
+    { id: "model", name: "Model at home", ask: "Can you build it with a lamp and an orange?", tool: "Physical Model" },
+    { id: "orbit", name: "View from above", ask: "Which half of the Moon is lit?" },
+    { id: "both", name: "Two views at once", ask: "How does one explain the other?", tool: "Side-by-Side View", play: true },
+    { id: "calendar", name: "Moon calendar", ask: "When is the next full moon?" },
+    { id: "look", name: "Look up", ask: "Finished. Tonight you can say where the Sun is." }] },
+  { id: "history", group: "learn", name: "History", goal: "Landing on the Moon, 1969", red: "the spacecraft", steps: [
+    { id: "timeline", name: "Timeline", ask: "What happened, and when?", tool: "Timeline Infographic" },
+    { id: "causes", name: "Cause and effect", ask: "Why did it happen?", tool: "Cause-and-Effect Chain" },
+    { id: "rocket", name: "Size comparison", ask: "How big was it, and what was inside?", tool: "Scale Comparison" },
+    { id: "route", name: "Flight path", ask: "How do you get there and back?" },
+    { id: "photo", name: "The photo", ask: "Finished. Look in the visor: there is the spacecraft.", credit: "Buzz Aldrin on the Moon, 20 July 1969. Photo: Neil Armstrong, NASA. Public domain." }] },
+  { id: "data", group: "learn", name: "Data", goal: "The map that stopped a disease, 1854", red: "the Broad Street pump", steps: [
+    { id: "ideas", name: "Two ideas", ask: "If this were true, what would we see?", tool: "Hypothesis Tree" },
+    { id: "dots", name: "Dot map", ask: "Where did people die?", tool: "Dot Map", credit: "Real data: all 578 deaths on John Snow's map of Soho, London, digitized by Rusty Dodson and Waldo Tobler." },
+    { id: "zone", name: "Nearest pump", ask: "Who lived closest to this pump?", tool: "Nearest-Point Map" },
+    { id: "bars", name: "Bar chart", ask: "How big is the difference?", tool: "Bar Chart" },
+    { id: "original", name: "The real map", ask: "What did John Snow draw?", credit: "John Snow, 1854. Each black bar is a death. Public domain." },
+    { id: "handle", name: "The handle comes off", ask: "Finished. On 8 September 1854 they closed the pump." }] },
+  { id: "writing", group: "learn", name: "Writing", goal: "An essay about sleep", red: "the main idea", steps: [
+    { id: "dump", name: "Sticky notes", ask: "What do you already have in your head?" },
+    { id: "map", name: "Mind map", ask: "What belongs together?", tool: "Mind Map" },
+    { id: "outline", name: "Outline", ask: "What comes first, and what proves it?", tool: "Outline Tree" },
+    { id: "draft", name: "Color-coded draft", ask: "Does every sentence have a job?", tool: "Color-Coded Draft" },
+    { id: "page", name: "The article", ask: "Finished. One idea, easy to remember." }] },
+  { id: "architecture", group: "plan", name: "Architecture", goal: "A tiny house", red: "the front door", steps: [
+    { id: "site", name: "Site plan", ask: "Where are the sun and the street?", tool: "Site Plan" },
+    { id: "bubbles", name: "Bubble diagram", ask: "Which rooms want to be neighbors?", tool: "Bubble Diagram" },
+    { id: "plan", name: "Floor plan", ask: "Does everything fit?", tool: "Floor Plan" },
+    { id: "section", name: "Section", ask: "What if you cut it in half?", tool: "Section Cut/Cross-Section Diagram" },
+    { id: "house", name: "The house", ask: "Finished. Come in." }] },
+  { id: "product", group: "plan", name: "Product", goal: "A desk lamp", red: "the shade", steps: [
+    { id: "sketches", name: "Idea sketches", ask: "Which one solves the problem?" },
+    { id: "reach", name: "Person and product", ask: "Does it fit the person?" },
+    { id: "exploded", name: "Exploded view", ask: "Which parts, and in what order?", tool: "Exploded View" },
+    { id: "drawing", name: "Technical drawing", ask: "How big is each part?", tool: "Dimensioned Drawing" },
+    { id: "desk", name: "The lamp", ask: "Finished. Light on the page, not in your eyes." }] },
+  { id: "business", group: "plan", name: "Business", goal: "A small bakery", red: "the customer", steps: [
+    { id: "canvas", name: "Business canvas", ask: "How does the whole thing work?", tool: "Business Model Canvas" },
+    { id: "journey", name: "Customer journey", ask: "Where does it feel bad?", tool: "User Journey Map" },
+    { id: "breakeven", name: "Break-even chart", ask: "How many loaves pay for the day?", tool: "Break-Even Analysis Chart" },
+    { id: "plan", name: "Eight-week plan", ask: "What has to happen first?", tool: "Gantt Chart" },
+    { id: "shop", name: "Opening day", ask: "Finished. The first customer is happy." }] },
+  { id: "cooking", group: "plan", name: "Cooking", goal: "Pizza on Friday", red: "the tomato sauce", steps: [
+    { id: "ingredients", name: "Ingredients", ask: "What do you need on the table?", tool: "Ingredient Layout" },
+    { id: "flow", name: "Recipe flow", ask: "What can happen at the same time?", tool: "Flowchart" },
+    { id: "clock", name: "Backward timeline", ask: "When do you start to eat at seven?", tool: "Backward Timeline" },
+    { id: "layers", name: "Layers", ask: "What goes on top of what?", tool: "Layer Diagram" },
+    { id: "pizza", name: "The pizza", ask: "Finished. Eat it hot." }] },
+  { id: "travel", group: "plan", name: "Travel", goal: "One day in Kyoto", red: "the route", steps: [
+    { id: "choose", name: "Choosing map", ask: "What is worth it, and close enough?", tool: "Priority Matrix (2x2)" },
+    { id: "map", name: "Route map", ask: "In what order do you go?", tool: "Route Map" },
+    { id: "day", name: "Day plan", ask: "Is there time to rest?", tool: "Day Plan" },
+    { id: "budget", name: "Budget bar", ask: "Where does the money go?", tool: "Budget Allocation Chart", credit: "Example prices. Check them before you go." },
+    { id: "gates", name: "You are there", ask: "Finished. The route runs through the red gates." }] },
+  { id: "sport", group: "plan", name: "Sport", goal: "One soccer goal", red: "the ball", steps: [
+    { id: "shape", name: "Formation", ask: "Where does everyone stand?", tool: "Formation Board" },
+    { id: "network", name: "Pass map", ask: "Who passes to whom?", tool: "Network/Node Graph" },
+    { id: "play", name: "Tactics board", ask: "Who runs, and where does the ball go?", tool: "Tactics Board" },
+    { id: "move", name: "Moving play", ask: "Does the timing work?", play: true },
+    { id: "goal", name: "The goal", ask: "Finished. It went exactly as drawn." }] }
 ];

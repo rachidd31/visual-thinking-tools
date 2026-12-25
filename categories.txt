@@ -1,4 +1,4 @@
-Here's the complete category → subcategory (stage) hierarchy, mapping all 360 titles to their production stage (`s` field: Research, Ideation, Exploration, Selection, Definition, Structure, Narrative, Construction, Execution, Validation, Communication).
+Here's the complete category → subcategory (stage) hierarchy, mapping all 391 titles to their production stage (`s` field: Research, Ideation, Exploration, Selection, Definition, Structure, Narrative, Construction, Execution, Validation, Communication).
 
 ## 1. research
 - **Research**: Reference Sheet, Ethnographic Field Notes, Site Survey Photography, Precedent Study, Teardown/Benchmarking Analysis, Cultural Context Map, Trend Report
@@ -203,8 +203,26 @@ Here's the complete category → subcategory (stage) hierarchy, mapping all 360 
 - **Execution**: Asset Production Tracker
 - **Validation**: Time-to-Kill Chart, Enemy Scaling Chart, Win-Rate & Pick-Rate Chart, Playtest Plan, Playtest Questionnaire, Playtest Feedback Matrix, Telemetry Dashboard, Retention & Churn Funnel, Death Heatmap
 
+## 29. learning
+- **Research**: Labeled Diagram, Observation Diary
+- **Ideation**: Hypothesis Tree, Mind Map
+- **Exploration**: Area Model, Physical Model, Dot Map
+- **Definition**: Problem Sketch
+- **Structure**: Cycle Diagram, Cause-and-Effect Chain, Outline Tree
+- **Validation**: Visual Proof, Line Chart, Nearest-Point Map, Bar Chart, Color-Coded Draft
+- **Communication**: Side-by-Side View, Scale Comparison
+
+## 30. everyday
+- **Research**: Site Plan
+- **Exploration**: Bubble Diagram
+- **Selection**: Priority Matrix (2x2)
+- **Definition**: Ingredient Layout, Tactics Board
+- **Structure**: Backward Timeline, Route Map, Formation Board
+- **Construction**: Floor Plan, Exploded View, Dimensioned Drawing, Layer Diagram
+- **Execution**: Day Plan
+
 ---
 
-**Totals**: 28 categories · 360 artifacts · all 11 stages represented in every category where applicable.
+**Totals**: 30 categories · 391 artifacts · all 11 stages represented in every category where applicable.
 
 Want this exported as a structured JSON/JS skeleton (category → stage → array of title stubs) so it's ready to receive the full field data next, or should I start generating complete objects now?

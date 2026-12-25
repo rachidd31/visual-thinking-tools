@@ -11,6 +11,13 @@ window.CATALOG = {
       }
     },
     {
+      "name": "Learning and daily life",
+      "categories": {
+        "learning": "Learning & Science",
+        "everyday": "Places & Everyday Plans"
+      }
+    },
+    {
       "name": "Look and draw",
       "categories": {
         "research": "Research & Ideation",
@@ -4040,6 +4047,347 @@ window.CATALOG = {
       "o": "Status table with totals by type and stage.",
       "st": "One row per asset; columns for type, owner, stage (concept, model, texture, in game), estimate, actual, and blocker.",
       "ex": "Props take 1.5 days each against an estimate of 1, so 40 remaining props need 60 days instead of 40."
+    },
+    {
+      "n": "Problem Sketch",
+      "c": "learning",
+      "s": "Definition",
+      "f": "plan",
+      "p": "A quick drawing of a real situation with the known sizes written on it and a question mark on the unknown one. It turns a word problem into something you can see.",
+      "i": "The situation in words, the known numbers and the one unknown.",
+      "o": "One labeled drawing with a single question mark.",
+      "st": "Simple side view, sizes on arrows, the unknown in a strong color.",
+      "ex": "A ladder against a wall: 4 m up, 3 m out, and a question mark on the ladder."
+    },
+    {
+      "n": "Area Model",
+      "c": "learning",
+      "s": "Exploration",
+      "f": "plan",
+      "p": "Numbers drawn as squares or rectangles so their sizes can be compared or multiplied by eye.",
+      "i": "Two or more numbers and the relation between them.",
+      "o": "Gridded shapes whose unit squares can be counted.",
+      "st": "Shapes that share a side, one grid size, totals written beside them.",
+      "ex": "Squares of 9, 16 and 25 units on the sides of a 3-4-5 triangle."
+    },
+    {
+      "n": "Visual Proof",
+      "c": "learning",
+      "s": "Validation",
+      "f": "panels",
+      "p": "A picture, or a short series, that shows why a rule is always true by moving pieces without changing their size.",
+      "i": "The rule to prove and the shapes it is about.",
+      "o": "A before and after with the same pieces.",
+      "st": "Two arrangements in the same frame, the unchanged part in one color.",
+      "ex": "Four equal triangles slide inside a square, and the space for c² becomes a² and b²."
+    },
+    {
+      "n": "Labeled Diagram",
+      "c": "learning",
+      "s": "Research",
+      "f": "section",
+      "p": "A simplified drawing of a thing with its parts named by lines. It gives everyone the same words before the harder questions start.",
+      "i": "The object, and the five to eight parts that matter.",
+      "o": "One drawing with a short name on each part.",
+      "st": "Object in the center, straight label lines that never cross, names on both sides.",
+      "ex": "A heart with its four chambers and one valve named."
+    },
+    {
+      "n": "Cycle Diagram",
+      "c": "learning",
+      "s": "Structure",
+      "f": "cycle",
+      "p": "A loop that shows steps which lead back to the start. It answers where something goes next, and what changes on the way.",
+      "i": "The steps in order and what happens between them.",
+      "o": "A closed loop with arrows and stations.",
+      "st": "Three to six stations around a ring, arrows in one direction, changes written on the arrows.",
+      "ex": "Blood goes from the body to the right side of the heart, the lungs, the left side and back."
+    },
+    {
+      "n": "Line Chart",
+      "c": "learning",
+      "s": "Validation",
+      "f": "curve",
+      "p": "A line that shows how one measure changes over time. It makes rises, peaks and recoveries visible.",
+      "i": "Pairs of time and value, with units.",
+      "o": "One line with labeled axes and marked phases.",
+      "st": "Time across, value up, shaded bands for phases, one marked point.",
+      "ex": "A pulse of 70 climbs to 150 during a run and falls back within four minutes."
+    },
+    {
+      "n": "Observation Diary",
+      "c": "learning",
+      "s": "Research",
+      "f": "panels",
+      "p": "The same thing drawn again and again at set times. Small daily drawings reveal a pattern that one look cannot.",
+      "i": "A subject that changes slowly and a fixed time to look.",
+      "o": "A row of small dated drawings.",
+      "st": "Equal frames in order, same view and scale, a date under each.",
+      "ex": "The Moon drawn on six nights of one month, from thin crescent to full and back."
+    },
+    {
+      "n": "Physical Model",
+      "c": "learning",
+      "s": "Exploration",
+      "f": "plan",
+      "p": "A real situation rebuilt with things at home, with a note of what stands for what. You learn by moving it.",
+      "i": "Everyday objects and a list of what each one stands for.",
+      "o": "A working setup plus a drawing of it.",
+      "st": "Simple sketch, each object labeled with its role, an arrow for the movement.",
+      "ex": "A lamp is the Sun, an orange is the Moon and your head is Earth."
+    },
+    {
+      "n": "Side-by-Side View",
+      "c": "learning",
+      "s": "Communication",
+      "f": "panels",
+      "p": "Two views of the same moment next to each other, so one explains the other.",
+      "i": "Two viewpoints and the moment they share.",
+      "o": "Two linked pictures that change together.",
+      "st": "Equal halves, the same colors in both, one line that joins the viewpoints.",
+      "ex": "The Moon's orbit from above on the left, and what a person on Earth sees on the right."
+    },
+    {
+      "n": "Cause-and-Effect Chain",
+      "c": "learning",
+      "s": "Structure",
+      "f": "flow",
+      "p": "Events joined by arrows that mean \"this led to that\". It separates reasons from things that only came earlier.",
+      "i": "The outcome, and the events that made it more likely.",
+      "o": "A short chain or two that end in one result.",
+      "st": "Earliest at the left, one box per event with its year, the result in a strong color.",
+      "ex": "A satellite in 1957 leads to NASA in 1958; two chains end in Apollo 11."
+    },
+    {
+      "n": "Scale Comparison",
+      "c": "learning",
+      "s": "Communication",
+      "f": "bars",
+      "p": "An unknown size drawn next to one people already know, at the same scale.",
+      "i": "The size to explain and a familiar object with its size.",
+      "o": "Two objects on one ground line.",
+      "st": "Same scale, same baseline, sizes written underneath.",
+      "ex": "The Saturn V at 111 m beside the Statue of Liberty at 93 m."
+    },
+    {
+      "n": "Hypothesis Tree",
+      "c": "learning",
+      "s": "Ideation",
+      "f": "tree",
+      "p": "A question split into possible answers, each with what you would see if it were true. It tells you which evidence to collect.",
+      "i": "One question and two to four possible answers.",
+      "o": "A branch for each answer, with its prediction.",
+      "st": "Question on top, answers below, a small picture of the expected evidence under each.",
+      "ex": "Bad air would spread deaths out; bad water would gather them around one pump."
+    },
+    {
+      "n": "Dot Map",
+      "c": "learning",
+      "s": "Exploration",
+      "f": "map",
+      "p": "One dot on a map for every event. Clusters appear that a table hides.",
+      "i": "A list of events with places, and a base map.",
+      "o": "A map with equal dots and a key.",
+      "st": "Quiet streets, strong dots, possible causes marked in another color.",
+      "ex": "All 578 cholera deaths in Soho in 1854, with the water pumps."
+    },
+    {
+      "n": "Nearest-Point Map",
+      "c": "learning",
+      "s": "Validation",
+      "f": "map",
+      "p": "A map divided so that every place belongs to its closest point. It turns \"near\" into a line you can check.",
+      "i": "The points, and the events to test against them.",
+      "o": "Zones with the events inside and outside marked differently.",
+      "st": "One outlined zone per point, or only the zone in question.",
+      "ex": "Most cholera deaths fall inside the zone of the Broad Street pump."
+    },
+    {
+      "n": "Bar Chart",
+      "c": "learning",
+      "s": "Validation",
+      "f": "bars",
+      "p": "Bars on one baseline that compare amounts. The eye reads length faster than numbers.",
+      "i": "Named groups and one number for each.",
+      "o": "Sorted bars with their values.",
+      "st": "Longest first, a label at the start and the value at the end, one bar in a strong color.",
+      "ex": "Deaths closest to each pump: 359 for Broad Street, 64 for the next."
+    },
+    {
+      "n": "Mind Map",
+      "c": "learning",
+      "s": "Ideation",
+      "f": "network",
+      "p": "Ideas that branch out from one center, grouped by branch. It shows what belongs together and what is missing.",
+      "i": "One topic and loose notes about it.",
+      "o": "A center, main branches and short twigs.",
+      "st": "Topic in the middle, three to six thick branches, one or two words on each twig.",
+      "ex": "Sleep in the center, with memory, mood, body and habits around it."
+    },
+    {
+      "n": "Outline Tree",
+      "c": "learning",
+      "s": "Structure",
+      "f": "tree",
+      "p": "The order of an argument as a tree: the claim, its reasons and the proof for each.",
+      "i": "The main idea and grouped notes.",
+      "o": "One claim, two to four reasons and the points below them.",
+      "st": "Claim on top, reasons in a row, points in reading order below.",
+      "ex": "Sleep fixes the brain: it saves memory, calms mood and heals the body."
+    },
+    {
+      "n": "Color-Coded Draft",
+      "c": "learning",
+      "s": "Validation",
+      "f": "document",
+      "p": "A finished draft with every sentence colored by its job. Pages without proof, or without a point, show at once.",
+      "i": "A full draft and three or four sentence jobs.",
+      "o": "The same text, marked in color, with a key.",
+      "st": "Page of lines, one color per job, the main idea in the strongest one.",
+      "ex": "A second paragraph with no proof color at all, so a fact is added."
+    },
+    {
+      "n": "Site Plan",
+      "c": "everyday",
+      "s": "Research",
+      "f": "map",
+      "p": "A view from above of a place before anything is built, with sun, street, trees and paths.",
+      "i": "The plot, the direction of north and what already stands there.",
+      "o": "One plan with the sun's path and the way in.",
+      "st": "Building outline in the center, sun path as an arc, street and trees around it.",
+      "ex": "A tiny house with its door to the street and its big windows to the south."
+    },
+    {
+      "n": "Bubble Diagram",
+      "c": "everyday",
+      "s": "Exploration",
+      "f": "network",
+      "p": "Rooms as circles, joined by lines when they should be neighbors. It settles relations before shapes.",
+      "i": "A list of rooms and who needs to be near what.",
+      "o": "Sized circles with thick and thin links.",
+      "st": "Bigger circle for a bigger room, thicker line for a closer link.",
+      "ex": "A living room in the center, joined to the kitchen, bedroom and front door."
+    },
+    {
+      "n": "Floor Plan",
+      "c": "everyday",
+      "s": "Construction",
+      "f": "plan",
+      "p": "The inside of a building seen from above, with walls, doors and furniture to scale.",
+      "i": "Rooms, sizes and the furniture that must fit.",
+      "o": "A scaled plan with openings and sizes.",
+      "st": "Thick walls, thin furniture, door swings and overall sizes.",
+      "ex": "A house of 6 by 3.7 meters where a bed, a table and a bath all fit."
+    },
+    {
+      "n": "Exploded View",
+      "c": "everyday",
+      "s": "Construction",
+      "f": "section",
+      "p": "The parts of an object pulled apart along one line, in the order they fit together.",
+      "i": "The finished object and its parts list.",
+      "o": "Every part in place order, with names.",
+      "st": "One center line, parts spaced evenly, names in a column.",
+      "ex": "A desk lamp from shade and bulb down to its heavy base."
+    },
+    {
+      "n": "Dimensioned Drawing",
+      "c": "everyday",
+      "s": "Construction",
+      "f": "plan",
+      "p": "Flat views of an object with every size a maker needs.",
+      "i": "A chosen design and measured sizes.",
+      "o": "Side and top views with sizes on arrows.",
+      "st": "Thin outlines, sizes outside the shape, the same scale in every view.",
+      "ex": "A lamp 45 cm high with a base of 16 cm."
+    },
+    {
+      "n": "Ingredient Layout",
+      "c": "everyday",
+      "s": "Definition",
+      "f": "board",
+      "p": "Everything a job needs, laid out in a grid with amounts, so nothing is missing halfway through.",
+      "i": "The recipe or job and how many it is for.",
+      "o": "One picture per item with its amount.",
+      "st": "Even grid, one item per cell, name and amount below.",
+      "ex": "Eight ingredients for pizza, from 500 g of flour to a handful of basil."
+    },
+    {
+      "n": "Backward Timeline",
+      "c": "everyday",
+      "s": "Structure",
+      "f": "timeline",
+      "p": "A plan that starts from the moment it must be ready and works back to when to begin.",
+      "i": "The end time and how long each part takes.",
+      "o": "Bars on a clock that all end in time.",
+      "st": "Time across, one row per job, the deadline as a marked point at the right.",
+      "ex": "To eat at 19:00 the dough starts at 17:00 and the sauce at 17:50."
+    },
+    {
+      "n": "Layer Diagram",
+      "c": "everyday",
+      "s": "Construction",
+      "f": "layers",
+      "p": "Layers floating above each other in the order they go on.",
+      "i": "The layers and their order.",
+      "o": "A stack with a name and one tip per layer.",
+      "st": "Same viewpoint for each layer, even gaps, notes at the side.",
+      "ex": "Dough, sauce, mozzarella and, after the oven, basil."
+    },
+    {
+      "n": "Priority Matrix (2x2)",
+      "c": "everyday",
+      "s": "Selection",
+      "f": "quad",
+      "p": "Options placed by two questions that matter, so the best corner fills itself.",
+      "i": "A list of options and two questions.",
+      "o": "Four corners with every option placed.",
+      "st": "One question per axis, the good corner shaded.",
+      "ex": "Places to visit, by how much you want to see them and how close they are."
+    },
+    {
+      "n": "Route Map",
+      "c": "everyday",
+      "s": "Structure",
+      "f": "map",
+      "p": "Stops in true positions, numbered and joined in the order you visit them. Detours become obvious.",
+      "i": "Chosen places and a map.",
+      "o": "A numbered loop with a scale and north.",
+      "st": "Few landmarks, one strong line, numbers at the stops.",
+      "ex": "Station, red gates, hill temple and market in one loop through Kyoto."
+    },
+    {
+      "n": "Day Plan",
+      "c": "everyday",
+      "s": "Execution",
+      "f": "timeline",
+      "p": "One day as blocks of time, with the travel between them and the empty space visible.",
+      "i": "Places, opening hours and travel times.",
+      "o": "A column of blocks from morning to evening.",
+      "st": "Hours down the side, block height equal to time, travel in the gaps.",
+      "ex": "Three visits and a free river walk between 7:30 and 18:00."
+    },
+    {
+      "n": "Formation Board",
+      "c": "everyday",
+      "s": "Structure",
+      "f": "plan",
+      "p": "Where each person stands before the action starts, seen from above.",
+      "i": "The team, the space and each role.",
+      "o": "A field or room with numbered markers.",
+      "st": "View from above, one marker per person, lines that join each row.",
+      "ex": "A soccer team in a 4-3-3."
+    },
+    {
+      "n": "Tactics Board",
+      "c": "everyday",
+      "s": "Definition",
+      "f": "flow",
+      "p": "One planned move drawn on the field: solid lines for the ball, dashed lines for runs.",
+      "i": "The formation, the opponents and the move.",
+      "o": "One field with arrows and a key.",
+      "st": "Our players filled, theirs open, two line styles at most.",
+      "ex": "Number 6 passes wide to number 7, who crosses for number 9 to score."
     }
   ]
 };
