@@ -12,20 +12,20 @@
 
 A good project moves forward one picture at a time. A developer draws a class diagram, then a sequence diagram. An animator draws thumbnails, a storyboard, then key poses. Each picture answers one question, and everyone can see where the work is now.
 
-The site shows 18 of these paths in three groups. Each one follows a single small project from start to finish, and something red leads you through it:
+The site shows 40 of these paths in six groups. Each one follows a single small project from start to finish, and something red leads you through it:
 
-| Make | Learn | Plan |
-| :--- | :--- | :--- |
-| Software: a coffee app | Math: why a² + b² = c² | Architecture: a tiny house |
-| Game: a lighthouse game | Biology: how your heart works | Product: a desk lamp |
-| Animation: one rooftop jump, beside stills from famous anime | Space: why the Moon changes shape | Business: a small bakery |
-| Film: *A Trip to the Moon* (1902), with the real sketches and frames | History: landing on the Moon, 1969 | Cooking: pizza on Friday |
-| Brand: a kite shop | Data: the map that stopped a disease, 1854 | Travel: one day in Kyoto |
-| Music: *Ode to Joy*. Press Listen to hear each picture | Writing: an essay about sleep | Sport: one soccer goal |
+| Group | Paths |
+| :--- | :--- |
+| Make | **Software**: A coffee app; **Game**: A lighthouse game; **Animation**: One rooftop jump; **Film**: A Trip to the Moon, 1902; **Brand**: A kite shop; **Music**: Ode to Joy, for a small band; **Architecture**: A tiny house; **Product**: A desk lamp; **Cooking**: Pizza on Friday |
+| AI | **LLM**: How it writes the next word; **AI agent**: Book a table for six; **Agent stack**: What an agent is built from |
+| Learn | **Math**: Why a² + b² = c²; **Biology**: How your heart works; **Space**: Why the Moon changes shape; **History**: Landing on the Moon, 1969; **Data**: The map that stopped a disease, 1854; **Writing**: An essay about sleep; **Reading**: Read faster, and still understand; **University**: Three years to a robot |
+| Work | **Business**: A small bakery; **Accounting**: Did the T-shirts make money?; **Legal**: A rental contract you understand; **Online shop**: A shop that sells mugs; **YouTuber**: One ten-minute video; **Streamer**: Your first live evening |
+| Body | **Sport**: One soccer goal; **Boxing**: The jab and the cross; **Jiu-jitsu**: Escape from the bottom; **MMA**: A plan for one fight; **Diet**: A week of good food; **Weight loss**: Slowly, safely, and it stays off; **Looksmaxing**: Look your best, safely |
+| Life | **Travel**: One day in Kyoto; **Philosophy**: Would you pull the lever?; **Existential crisis**: When nothing seems to matter; **Countercultures**: How punk spread; **Hospital**: A broken wrist; **Big city**: How millions get around; **Small town**: A square full of people |
 
 Every picture is a finished example with real content, never a placeholder. Move with the buttons, the arrow keys or a swipe.
 
-**All tools** lists the full catalog of 391. A tool with a finished example shows it. The others show words only. There you can search, save tools as a checklist, copy a prompt for an AI assistant, and add your own.
+**All tools** lists the full catalog of 450. A tool with a finished example shows it. The others show words only. There you can search, save tools as a checklist, copy a prompt for an AI assistant, and add your own.
 
 ---
 
@@ -68,12 +68,15 @@ The reference files inside the skills are generated from `assets/catalog.js`. Af
 ```
 visual-thinking-tools/
 ├── index.html                # The paths (GitHub Pages entry point)
-├── tools.html                # All 391 tools
+├── tools.html                # All 450 tools
 ├── assets/
 │   ├── paths.js              # The steps of each path
 │   ├── scenes.js             # Draws every picture and the playable shot
-│   ├── scenes-learn.js       # Pictures for the Learn paths
-│   ├── scenes-plan.js        # Pictures for the Plan paths
+│   ├── scenes-learn.js       # Pictures for math, biology, space, history, data and writing
+│   ├── scenes-plan.js        # Pictures for architecture, product, business, cooking, travel and sport
+│   ├── scenes-work.js        # Pictures for accounting, legal, online shop, video and streaming
+│   ├── scenes-body.js        # Pictures for training, food and looks
+│   ├── scenes-ideas.js       # Pictures for AI, reading, university, big questions and cities
 │   ├── cholera.js            # Real map data from London, 1854
 │   ├── sound.js              # The song: the music pictures and the Listen button share it
 │   ├── reader.js, reader.css # The page that shows one picture at a time
@@ -88,7 +91,7 @@ visual-thinking-tools/
 ├── .claude-plugin/           # Claude Code plugin and marketplace manifests
 ├── .antigravity-plugin/      # Google Antigravity plugin manifest
 ├── schema.json               # JSON Schema (Draft 2020-12) for the catalog
-├── categories.txt            # The 391 artifacts by category and stage
+├── categories.txt            # The 450 artifacts by category and stage
 └── genData.txt               # Prompt for generating new entries
 ```
 
@@ -100,6 +103,17 @@ visual-thinking-tools/
 * **`assets/history/`**: Buzz Aldrin on the Moon (Neil Armstrong, NASA, 1969) and John Snow's cholera map (1854), both public domain, from Wikimedia Commons.
 * **`assets/cholera.js`**: deaths, pumps and streets from Snow's map, digitized by Rusty Dodson and Waldo Tobler, from the `Snow` data in the R package [HistData](https://cran.r-project.org/package=HistData).
 * **`assets/anime/`**: stills © Studio Ghibli and the rights holders named under each picture. The studio offers them on [its website](https://www.ghibli.jp/works/) for free use "within common sense". They are only resized. The MIT license of this repository does not cover them, so check the studio's terms before you reuse them, above all for anything commercial.
+
+## Sources and care
+
+* **Reading**: Rayner and others, [So Much to Read, So Little Time](https://www.psychologicalscience.org/publications/speed_reading.html), 2016.
+* **Diet**: [Healthy Eating Plate](https://nutritionsource.hsph.harvard.edu/healthy-eating-plate/), Harvard T.H. Chan School of Public Health.
+* **Weight loss**: [Steps for Losing Weight](https://www.cdc.gov/healthy-weight-growth/losing-weight), CDC.
+* **Looksmaxing**: [warnings from the American Academy of Dermatology](https://www.aad.org/member/clinical-quality/clinical-care/emerging-diseases/viral-trends/looksmaxxing).
+* **Big city**: [Transit Street Design Guide](https://nacto.org/publication/transit-street-design-guide/introduction/why-transit-streets-matter/designing-to-move-people/), NACTO.
+* **AI agent**: [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), Anthropic.
+
+Health, legal and money paths are examples for learning, not advice for your case. The existential crisis path links to free helplines at [findahelpline.com](https://findahelpline.com).
 
 ---
 
@@ -128,6 +142,8 @@ visual-thinking-tools/
 | **Sound & Music** | Sound Palette, Foley Cue Sheet, Temp Track Playlist, Leitmotif Chart | Exploration, Definition, Construction |
 | **Learning & Science** | Mind Map, Labeled Diagram, Visual Proof, Dot Map, Cause-and-Effect Chain | Research, Exploration, Validation |
 | **Places & Everyday Plans** | Floor Plan, Exploded View, Route Map, Backward Timeline, Tactics Board | Structure, Construction |
+| **Body & Training** | Stance Diagram, Position Ladder, Skill Radar, Plate Diagram, Trend Line | Definition, Structure, Validation |
+| **AI & Agents** | Agent Loop, Agent Stack Diagram, Context Budget, Permission Table | Structure, Definition, Validation |
 
 ---
 

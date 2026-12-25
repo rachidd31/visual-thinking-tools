@@ -118,3 +118,219 @@
 - **Output:** One field with arrows and a key.
 - **Structure:** Our players filled, theirs open, two line styles at most.
 - **Example:** Number 6 passes wide to number 7, who crosses for number 9 to score.
+
+## T-Account
+
+- **Stage:** Structure
+- **Purpose:** Money in on the left and money out on the right of a big T, with the totals below.
+- **Inputs:** A list of payments.
+- **Output:** Two columns and the balance.
+- **Structure:** A bold T, amounts lined up on the right, totals on one line.
+- **Example:** $1,100 in and $640 out leave $460 in the box.
+
+## Balance Sheet Picture
+
+- **Stage:** Validation
+- **Purpose:** Two stacks of equal height: what a business has, and whose money it is.
+- **Inputs:** Assets, debts and owner's money.
+- **Output:** Two stacks that reach the same height.
+- **Structure:** Block height equal to amount, both stacks on one beam.
+- **Example:** $800 in cash, shirts and unpaid bills equals $500 of own money plus $300 profit.
+
+## Color-Coded Contract
+
+- **Stage:** Research
+- **Purpose:** A contract with each kind of clause in its own color, so the lines about you stand out.
+- **Inputs:** The contract and four or five questions.
+- **Output:** A marked page and a key.
+- **Structure:** Page on the left, key with plain questions on the right.
+- **Example:** Rent, repairs, deposit and leaving in four colors.
+
+## Video Beat Bar
+
+- **Stage:** Narrative
+- **Purpose:** A video as one bar, divided into what happens in which minutes.
+- **Inputs:** The idea, the length and the main moment.
+- **Output:** A divided bar with a short note per part.
+- **Structure:** Minutes across, the promise at the start and its payoff marked.
+- **Example:** The boat tips in second five and sails in minute seven.
+
+## Camera Plan
+
+- **Stage:** Definition
+- **Purpose:** The place seen from above with every camera and what it sees.
+- **Inputs:** The action, the place and the cameras you have.
+- **Output:** A plan with numbered cameras.
+- **Structure:** View cones, numbers, one line per shot.
+- **Example:** Three cameras around a lake for a test that works only once.
+
+## Audience Retention Curve
+
+- **Stage:** Validation
+- **Purpose:** How many viewers are still watching at each minute.
+- **Inputs:** Viewer numbers over the length of a video.
+- **Output:** A falling line with its peaks explained.
+- **Structure:** Minutes across, percent up, a mark at the key moment.
+- **Example:** The line rises when the boat hits the water.
+
+## Stream Layout
+
+- **Stage:** Definition
+- **Purpose:** What viewers of a live stream see, and where each part sits.
+- **Inputs:** The game or work, the camera, the chat and one goal.
+- **Output:** One screen with every area named.
+- **Structure:** The main thing in the middle, small areas at the corners.
+- **Example:** Game in the center, chat at the right, face at the lower left.
+
+## Run of Show
+
+- **Stage:** Execution
+- **Purpose:** A live event as a line of blocks, with breaks planned.
+- **Inputs:** Start, end, parts and breaks.
+- **Output:** A timed row of blocks.
+- **Structure:** Clock times below, wide blocks for the show, narrow ones for breaks.
+- **Example:** Three hours of streaming with two short breaks.
+
+## Effort-and-Risk Map
+
+- **Stage:** Selection
+- **Purpose:** Options sorted by how much they change and how risky they are.
+- **Inputs:** A list of options and what is known about them.
+- **Output:** Four corners, with a clear place for "never".
+- **Structure:** Safe on the left, big effect on top, the forbidden corner outlined.
+- **Example:** Sleep and clothes that fit against pills from strangers.
+
+## Fit Comparison
+
+- **Stage:** Selection
+- **Purpose:** The same piece too small, right and too big, with the points to check.
+- **Inputs:** A garment or tool and the marks of a good fit.
+- **Output:** Three figures in a row.
+- **Structure:** Same pose, only the size changes, labels on the middle one.
+- **Example:** A jacket whose seam ends where the shoulder ends.
+
+## Outfit Matrix
+
+- **Stage:** Selection
+- **Purpose:** Tops across, bottoms down and every combination drawn in the grid.
+- **Inputs:** A few pieces that go together.
+- **Output:** A grid of complete outfits.
+- **Structure:** One row per bottom, one column per top, the shared piece in one color.
+- **Example:** One jacket, three shirts and three pairs of trousers make nine looks.
+
+## Iceberg Diagram
+
+- **Stage:** Research
+- **Purpose:** What everyone sees above the water, and what lies under it.
+- **Inputs:** The visible sign and the causes or feelings below.
+- **Output:** One iceberg with a waterline.
+- **Structure:** Small tip, large body, short lines of text in both.
+- **Example:** "I'm just tired" above, "What is all this for?" below.
+
+## Circles of Control
+
+- **Stage:** Selection
+- **Purpose:** Three circles inside each other: can't change, can influence, can do today.
+- **Inputs:** A list of worries.
+- **Output:** Worries sorted into three rings.
+- **Structure:** The smallest ring in the center, marked most strongly.
+- **Example:** The past outside, friends in the middle, a walk today in the center.
+
+## Life Line
+
+- **Stage:** Research
+- **Purpose:** Your life drawn as one line of highs and lows.
+- **Inputs:** The moments you remember most.
+- **Output:** A line with a few named points.
+- **Structure:** Time across, how it felt up, today marked.
+- **Example:** Two high points that both had people and music in them.
+
+## Smallest-Step Ladder
+
+- **Stage:** Execution
+- **Purpose:** A big wish turned into steps by year, month, week and today.
+- **Inputs:** One wish and what comes before it.
+- **Output:** Four steps with today at the bottom.
+- **Structure:** The first step outlined and lit, the later ones quiet.
+- **Example:** Walk to the river today, teach a kid the guitar this year.
+
+## Patient Path
+
+- **Stage:** Research
+- **Purpose:** The way a person takes through a building, stop by stop.
+- **Inputs:** A floor plan and the order of stops.
+- **Output:** A plan with one numbered line.
+- **Structure:** Quiet rooms, one strong dotted line, numbers at the stops.
+- **Example:** From the front desk to the cast room in six stops.
+
+## Triage Scale
+
+- **Stage:** Selection
+- **Purpose:** Who needs help first, in levels from now to later.
+- **Inputs:** Levels and an example for each.
+- **Output:** Five bars from most to least urgent.
+- **Structure:** Most urgent on top, one plain example per level.
+- **Example:** Not breathing is level 1, a small cut is level 5.
+
+## Value Stream Strip
+
+- **Stage:** Validation
+- **Purpose:** A visit or process as one strip of time, split into waiting and real work.
+- **Inputs:** Each step with its minutes.
+- **Output:** One strip and two totals.
+- **Structure:** Same scale for all, pale for waiting, strong for work.
+- **Example:** 105 minutes of waiting and 65 of care.
+
+## Transit Map
+
+- **Stage:** Communication
+- **Purpose:** Lines and stops with straightened routes, so connections are clear.
+- **Inputs:** Lines, stops and where they meet.
+- **Output:** A simplified map with colored lines.
+- **Structure:** Only level, upright and 45-degree lines, one large ring for the main stop.
+- **Example:** Four lines that meet at Central.
+
+## Density Comparison
+
+- **Stage:** Exploration
+- **Purpose:** The same number of homes in different shapes on the same land.
+- **Inputs:** A number of homes and a plot size.
+- **Output:** Three plots side by side.
+- **Structure:** Equal plots, equal number, only the building shape changes.
+- **Example:** 75 homes as a tower, as five-floor blocks and as small houses.
+
+## Travel-Time Map
+
+- **Stage:** Exploration
+- **Purpose:** Everywhere you can reach from one point in a fixed time, one area per way of travel.
+- **Inputs:** A start point, a time limit and speeds.
+- **Output:** Nested areas around one point.
+- **Structure:** You in the center, a pale area for the fastest, darker for the slowest.
+- **Example:** Half an hour on foot, by bike and by tram.
+
+## Figure-Ground Map
+
+- **Stage:** Research
+- **Purpose:** Only buildings, in solid black, so the shape of the open space appears.
+- **Inputs:** Building outlines of a town.
+- **Output:** A black-and-white plan with a walking circle.
+- **Structure:** Solid buildings, empty streets, the main space in color.
+- **Example:** A town square and all that is five minutes away.
+
+## Hour Grid
+
+- **Stage:** Validation
+- **Purpose:** How full a place is at each hour, before and after each change.
+- **Inputs:** Counts by hour.
+- **Output:** A grid with stronger color for more people.
+- **Structure:** Hours across, versions down, one color from pale to full.
+- **Example:** Lights and tables fill a square after dark.
+
+## Before-and-After Plan
+
+- **Stage:** Communication
+- **Purpose:** The same place from above, now and as it could be.
+- **Inputs:** The place today and one proposed change.
+- **Output:** Two plans at the same scale.
+- **Structure:** Same frame and size, only the changed part in color.
+- **Example:** 18 parked cars become 20 seats, four trees and a fountain.

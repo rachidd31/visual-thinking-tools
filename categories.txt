@@ -1,4 +1,4 @@
-Here's the complete category → subcategory (stage) hierarchy, mapping all 391 titles to their production stage (`s` field: Research, Ideation, Exploration, Selection, Definition, Structure, Narrative, Construction, Execution, Validation, Communication).
+Here's the complete category → subcategory (stage) hierarchy, mapping all 450 titles to their production stage (`s` field: Research, Ideation, Exploration, Selection, Definition, Structure, Narrative, Construction, Execution, Validation, Communication).
 
 ## 1. research
 - **Research**: Reference Sheet, Ethnographic Field Notes, Site Survey Photography, Precedent Study, Teardown/Benchmarking Analysis, Cultural Context Map, Trend Report
@@ -204,25 +204,47 @@ Here's the complete category → subcategory (stage) hierarchy, mapping all 391 
 - **Validation**: Time-to-Kill Chart, Enemy Scaling Chart, Win-Rate & Pick-Rate Chart, Playtest Plan, Playtest Questionnaire, Playtest Feedback Matrix, Telemetry Dashboard, Retention & Churn Funnel, Death Heatmap
 
 ## 29. learning
-- **Research**: Labeled Diagram, Observation Diary
+- **Research**: Labeled Diagram, Observation Diary, Eye Path, Opposites Table, Family Tree of Styles
 - **Ideation**: Hypothesis Tree, Mind Map
 - **Exploration**: Area Model, Physical Model, Dot Map
-- **Definition**: Problem Sketch
-- **Structure**: Cycle Diagram, Cause-and-Effect Chain, Outline Tree
-- **Validation**: Visual Proof, Line Chart, Nearest-Point Map, Bar Chart, Color-Coded Draft
-- **Communication**: Side-by-Side View, Scale Comparison
+- **Selection**: Trade-off Curve
+- **Definition**: Problem Sketch, Thought Experiment
+- **Structure**: Cycle Diagram, Cause-and-Effect Chain, Outline Tree, Prerequisite Tree, Argument Map
+- **Construction**: Folding Diagram
+- **Execution**: Weekly Timetable
+- **Validation**: Visual Proof, Line Chart, Nearest-Point Map, Bar Chart, Color-Coded Draft, Review Curve, Paired Cases
+- **Communication**: Side-by-Side View, Scale Comparison, Analogy Drawing
 
 ## 30. everyday
-- **Research**: Site Plan
-- **Exploration**: Bubble Diagram
-- **Selection**: Priority Matrix (2x2)
-- **Definition**: Ingredient Layout, Tactics Board
-- **Structure**: Backward Timeline, Route Map, Formation Board
+- **Research**: Site Plan, Color-Coded Contract, Iceberg Diagram, Life Line, Patient Path, Figure-Ground Map
+- **Exploration**: Bubble Diagram, Density Comparison, Travel-Time Map
+- **Selection**: Priority Matrix (2x2), Effort-and-Risk Map, Fit Comparison, Outfit Matrix, Circles of Control, Triage Scale
+- **Definition**: Ingredient Layout, Tactics Board, Camera Plan, Stream Layout
+- **Structure**: Backward Timeline, Route Map, Formation Board, T-Account
+- **Narrative**: Video Beat Bar
 - **Construction**: Floor Plan, Exploded View, Dimensioned Drawing, Layer Diagram
-- **Execution**: Day Plan
+- **Execution**: Day Plan, Run of Show, Smallest-Step Ladder
+- **Validation**: Balance Sheet Picture, Audience Retention Curve, Value Stream Strip, Hour Grid
+- **Communication**: Transit Map, Before-and-After Plan
+
+## 31. body
+- **Exploration**: Range Diagram
+- **Definition**: Stance Diagram, If-Then Plan, Plate Diagram, Why Ladder
+- **Structure**: Effort Chart, Position Ladder
+- **Construction**: Footwork Map, Step-by-Step Sequence
+- **Execution**: Weekly Meal Grid, Habit Grid
+- **Validation**: Skill Radar, Trend Line
+
+## 32. ai
+- **Research**: Token Strip
+- **Exploration**: Word Map
+- **Selection**: Context Budget
+- **Definition**: Permission Table
+- **Structure**: Agent Loop, Agent Stack Diagram
+- **Validation**: Attention Map, Probability Chart, Agent Trace, Before-and-After Score
 
 ---
 
-**Totals**: 30 categories · 391 artifacts · all 11 stages represented in every category where applicable.
+**Totals**: 32 categories · 450 artifacts · all 11 stages represented in every category where applicable.
 
 Want this exported as a structured JSON/JS skeleton (category → stage → array of title stubs) so it's ready to receive the full field data next, or should I start generating complete objects now?

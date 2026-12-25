@@ -163,3 +163,111 @@
 - **Output:** The same text, marked in color, with a key.
 - **Structure:** Page of lines, one color per job, the main idea in the strongest one.
 - **Example:** A second paragraph with no proof color at all, so a fact is added.
+
+## Eye Path
+
+- **Stage:** Research
+- **Purpose:** Where a reader's eyes stop and jump on a page.
+- **Inputs:** A page and the points where eyes rest.
+- **Output:** Dots and arcs above the text.
+- **Structure:** Text stays readable, small dots for stops, thin arcs for jumps.
+- **Example:** Eyes stop on most long words and skip many short ones.
+
+## Trade-off Curve
+
+- **Stage:** Selection
+- **Purpose:** A curve that shows what you lose when you get more of something else.
+- **Inputs:** Two measures that pull against each other.
+- **Output:** One curve with a good zone marked.
+- **Structure:** What you choose across, what it costs up, a band for the usual range.
+- **Example:** Understanding falls as reading speed passes the normal range.
+
+## Prerequisite Tree
+
+- **Stage:** Structure
+- **Purpose:** What must be learned before what, joined by arrows up to the goal.
+- **Inputs:** The goal and the list of courses or skills.
+- **Output:** Columns by year with arrows to the goal.
+- **Structure:** Goal at the right, one column per stage, few crossing arrows.
+- **Example:** Math and coding lead to control, and control to a robot.
+
+## Weekly Timetable
+
+- **Stage:** Execution
+- **Purpose:** A week as a grid of days and hours, with long blocks saved for the most important work.
+- **Inputs:** Fixed times, free times and one priority.
+- **Output:** A grid with colored blocks.
+- **Structure:** Days across, hours down, the priority in the strongest color.
+- **Example:** Two long robot blocks among the classes.
+
+## Review Curve
+
+- **Stage:** Validation
+- **Purpose:** How memory fades after learning, and how short reviews lift it again.
+- **Inputs:** The day of learning and the review days.
+- **Output:** A fading line and a line with repeated lifts.
+- **Structure:** Days across, memory up, reviews as vertical jumps.
+- **Example:** Reviews on days 1, 4 and 11 keep most of a lesson.
+
+## Analogy Drawing
+
+- **Stage:** Communication
+- **Purpose:** Something hard explained next to something everyone knows that works the same way.
+- **Inputs:** The hard idea and a familiar thing with the same logic.
+- **Output:** Two drawings with matching parts.
+- **Structure:** Same colors for matching parts, only the shared logic drawn.
+- **Example:** A person losing a hand and a foot falls like a table missing two legs.
+
+## Thought Experiment
+
+- **Stage:** Definition
+- **Purpose:** A simple imagined scene that forces one clear choice.
+- **Inputs:** A question and the smallest story that raises it.
+- **Output:** One scene with one decision.
+- **Structure:** Few figures, the choice marked in a strong color, no extra detail.
+- **Example:** A trolley, two tracks and a lever.
+
+## Argument Map
+
+- **Stage:** Structure
+- **Purpose:** Reasons for and against a claim, each with its best reply underneath.
+- **Inputs:** A claim, reasons and replies.
+- **Output:** Two columns of linked statements.
+- **Structure:** Claim on top, yes left, no right, replies joined with "but".
+- **Example:** Five lives are more than one, but can you just add up people?
+
+## Paired Cases
+
+- **Stage:** Validation
+- **Purpose:** Two cases that differ in only one thing, to find out what your judgment depends on.
+- **Inputs:** Two situations with the same result.
+- **Output:** Two drawings side by side.
+- **Structure:** Same scale and style, only the one difference changes.
+- **Example:** Pulling a lever and pushing a person save the same five.
+
+## Opposites Table
+
+- **Stage:** Research
+- **Purpose:** What a group or style rejects, next to what it does instead.
+- **Inputs:** The usual way and the new way.
+- **Output:** Pairs in two columns.
+- **Structure:** One pair per row, short words, the same sign linking every row.
+- **Example:** Ten-minute solos against two-minute songs.
+
+## Family Tree of Styles
+
+- **Stage:** Research
+- **Purpose:** Styles or movements on a time axis, with lines to what came before.
+- **Inputs:** Movements with rough start and end dates.
+- **Output:** Bars on a timeline joined by lines.
+- **Structure:** Decades across, one bar per style, the subject in a strong color.
+- **Example:** Hippies lead to punk, and punk to goth and riot grrrl.
+
+## Folding Diagram
+
+- **Stage:** Construction
+- **Purpose:** How a flat sheet becomes an object, with folds and cuts marked.
+- **Inputs:** The sheet and the order of folds.
+- **Output:** A sheet with fold and cut lines and the result.
+- **Structure:** Dashed for folds, solid for cuts, the finished thing beside it.
+- **Example:** One sheet with one cut becomes an eight-page zine.
