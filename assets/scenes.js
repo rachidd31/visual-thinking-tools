@@ -224,16 +224,11 @@
     rough() { return img("rough", 0, 0, 800, 500) + mark(228, 192, 126, 104); },
     sketch() { return img("sketch", 0, 0, 800, 500) + mark(248, 162, 230, 172); },
     arc() {
-      const p = [["f1", 95, 380, "The plan"], ["f2", 235, 300, "Building it"], ["f3", 390, 190, "Fire!"], ["f4", 545, 80, "Hit"], ["f5", 705, 210, "Captured"]];
-      return P("M20 460H785", "b") + P("M95 380C170 370 170 310 235 300S330 230 390 190S480 80 545 80S640 190 705 210", "l", 'style="stroke-width:5"') + p.map(([n, x, y, t], i) => (i === 3 ? T(`<rect class="kf" x="${x - 72}" y="${y - 54}" width="144" height="108" rx="6"/>`) : "") + shot(n, x - 66, y - 48, 132, 96) + W(x, y + 76, t, { c: i === 3 ? "tr" : "t" })).join("") + W(400, 486, "Time", { s: 20, c: "tb" }) + W(24, 40, "Tension", { a: "start", s: 20, c: "tb" });
+      const p = [["b1", 95, 360, "The plan"], ["b3", 245, 230, "Fire!"], ["b4", 400, 76, "Hit"], ["explore", 550, 290, "Explore"], ["b6", 705, 120, "Escape"]];
+      return P("M20 460H785", "b") + P("M95 360C170 350 170 230 245 230S325 76 400 76S475 290 550 290S630 120 705 120", "l", 'style="stroke-width:5"') + p.map(([n, x, y, t], i) => (i === 2 ? T(`<rect class="kf" x="${x - 72}" y="${y - 54}" width="144" height="108" rx="6"/>`) : "") + shot(n, x - 66, y - 48, 132, 96) + W(x, y + 76, t, { c: i === 2 ? "tr" : "t" })).join("") + W(400, 486, "Time", { s: 20, c: "tb" }) + W(24, 40, "Tension", { a: "start", s: 20, c: "tb" });
     },
-    creature() { return shot("creature", 60, 30, 300, 396) + shot("creature-set", 400, 30, 350, 396) + W(210, 468, "On paper") + W(575, 468, "On set"); },
-    board() { return ["Build", "Load", "Fire", "Fly", "Hit", "Land"].map((t, i) => { const x = 26 + (i % 3) * 254, y = 20 + (i / 3 | 0) * 240; return (t === "Hit" ? T(`<rect class="kf" x="${x - 6}" y="${y - 6}" width="252" height="192" rx="6"/>`) : "") + shot("b" + (i + 1), x, y, 240, 180) + W(x + 2, y + 210, `${i + 1}. ${t}`, { a: "start", c: t === "Hit" ? "tr" : "t" }); }).join(""); },
+    board() { return ["The plan", "Load it", "Fire!", "Hit", "Captured", "Escape"].map((t, i) => { const x = 26 + (i % 3) * 254, y = 20 + (i / 3 | 0) * 240; return (t === "Hit" ? T(`<rect class="kf" x="${x - 6}" y="${y - 6}" width="252" height="192" rx="6"/>`) : "") + shot("b" + (i + 1), x, y, 240, 180) + W(x + 2, y + 210, `${i + 1}. ${t}`, { a: "start", c: t === "Hit" ? "tr" : "t" }); }).join(""); },
     set() { return img("set", 0, 0, 800, 500) + mark(368, 162, 240, 262); },
-    color() {
-      return shot("before", 30, 40, 350, 262) + shot("color", 420, 40, 350, 262) + W(205, 338, "Filmed") + W(595, 338, "Painted by hand") +
-        ["#24322d", "#4c6f66", "#8c7f52", "#d8c68a"].map((c, i) => `<rect x="${30 + i * 150}" y="378" width="140" height="92" rx="6" fill="${c}"/>`).join("") + T(`<rect class="kf" x="630" y="378" width="140" height="92" rx="6"/>`);
-    },
     final() { return img("color", 0, 0, 800, 500) + mark(110, 122, 262, 256); }
   };
 

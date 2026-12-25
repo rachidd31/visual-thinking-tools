@@ -41,6 +41,8 @@ window.PATHS = [
   { id: "film", name: "Film", goal: "A Trip to the Moon, 1902", red: "the rocket", steps: [
     { id: "rough", name: "Rough sketch", ask: "What is the one picture people will remember?", tool: "Comp Sketch" },
     { id: "sketch", name: "Key art", ask: "How should it feel?", tool: "Visual Target/Key Art" },
+    { id: "arc", name: "Story arc", ask: "When does the tension rise?", tool: "Plot Structure Diagram" },
     { id: "set", name: "Set", ask: "How big is it, and where do people stand?" },
+    { id: "board", name: "Shot sequence", ask: "What happens, and in what order?" },
     { id: "final", name: "The film", ask: "Finished. This print was colored by hand." }] }
 ];
