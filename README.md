@@ -12,7 +12,7 @@
 
 A good project moves forward one picture at a time. A developer draws a class diagram, then a sequence diagram. An animator draws thumbnails, a storyboard, then key poses. Each picture answers one question, and everyone can see where the work is now.
 
-The site shows four of these paths. Each one follows a single small project from start to finish:
+The site shows six of these paths. Each one follows a single small project from start to finish:
 
 | Path | Project | Follow the red |
 | :--- | :--- | :--- |
@@ -20,6 +20,8 @@ The site shows four of these paths. Each one follows a single small project from
 | Game | A lighthouse game | the lamp |
 | Animation | One rooftop jump, beside stills from famous anime | the scarf |
 | Film | *A Trip to the Moon* (1902), with the real sketches and frames | the rocket |
+| Brand | A kite shop | the kite |
+| Music | *Ode to Joy*, for a small band. Press Listen to hear each picture | the tune |
 
 Every picture is a finished example with real content, never a placeholder. Move with the buttons, the arrow keys or a swipe.
 
@@ -70,6 +72,7 @@ visual-thinking-tools/
 ├── assets/
 │   ├── paths.js              # The steps of each path
 │   ├── scenes.js             # Draws every picture and the playable shot
+│   ├── sound.js              # The song: the music pictures and the Listen button share it
 │   ├── reader.js, reader.css # The page that shows one picture at a time
 │   ├── catalog.js            # Data for all tools: the only copy you edit
 │   ├── app.js, style.css     # The list of all tools

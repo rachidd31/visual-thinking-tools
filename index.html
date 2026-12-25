@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visual Thinking Tools</title>
-<meta name="description" content="See the picture you need at each stage, from the first idea to the finished work, for software, games, animation and film.">
+<meta name="description" content="See the picture you need at each stage, from the first idea to the finished work, for software, games, animation, film, brands and music.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d2a44'/%3E%3Cpath d='M7 25C14 25 13 9 19 9s4 7 6 7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='19' cy='9' r='4' fill='%23e2364a'/%3E%3C/svg%3E">
 <script>
@@ -41,18 +41,19 @@
       <div class="go">
         <button class="btn line" id="prev">Back</button>
         <button class="btn solid" id="next"></button>
+        <button class="btn line playbtn" id="play" hidden></button>
       </div>
       <button class="film" id="film" aria-pressed="false" hidden></button>
     </div>
     <div class="stagebox" id="stagebox">
       <div id="picture"></div>
-      <button class="btn solid playbtn" id="play" hidden></button>
     </div>
   </div>
   <ol class="strip" id="strip"></ol>
 </main>
 
 <script src="assets/paths.js"></script>
+<script src="assets/sound.js"></script>
 <script src="assets/scenes.js"></script>
 <script src="assets/reader.js"></script>
 </body>
