@@ -1,0 +1,118 @@
+(() => {
+  "use strict";
+  const $ = s => document.querySelector(s), PATHS = window.PATHS;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  let path = null, at = 0, frame = 0, playing = false, showing = false;
+
+  const pic = (p, s, t) => SCENES.picture(p, s, t);
+  const link = (p, s) => `#${p.id}/${s.id}`;
+
+  function build() {
+    $("#goals").innerHTML = PATHS.map(p => `<a class="goal" href="${link(p, p.steps[0])}"><span class="shot">${pic(p, p.steps[p.steps.length - 1])}</span><strong>${p.name}</strong><small>${p.goal}</small></a>`).join("");
+    $("#tabs").innerHTML = PATHS.map(p => `<a href="${link(p, p.steps[0])}">${p.name}</a>`).join("");
+  }
+
+  function stop() { cancelAnimationFrame(frame); playing = false; }
+  function play() {
+    const s = path.steps[at], p = path, t0 = performance.now(), long = SCENES.moving[p.id][s.id], box = $("#picture").lastElementChild;
+    let last = -1;
+    playing = true; label();
+    const tick = now => {
+      if (!playing) return;
+      // Two screen frames per drawing, the way animation is usually shot.
+      const n = Math.floor(((now - t0) % (long + 500)) / long * 24);
+      if (n !== last) { last = n; box.innerHTML = new DOMParser().parseFromString(pic(p, s, Math.min(1, n / 23)), "text/html").body.firstChild.innerHTML; }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+  }
+  function label() { $("#play").textContent = playing ? "Pause" : "Play"; }
+
+  // The red part flies from the old picture to its place in the new one, so the eye never loses it.
+  function redBox(svg) {
+    const host = $("#picture").getBoundingClientRect(), b = svg?.querySelector(".thread > *")?.getBoundingClientRect();
+    return b && b.width ? { left: b.left - host.left, top: b.top - host.top, width: Math.max(b.width, 6), height: Math.max(b.height, 6) } : null;
+  }
+  function change(html, move) {
+    const host = $("#picture"), old = host.lastElementChild;
+    host.querySelectorAll(".flight").forEach(f => f.remove());
+    [...host.children].slice(0, -1).forEach(e => e.remove());
+    old?.getAnimations().forEach(a => a.finish());
+    host.insertAdjacentHTML("beforeend", html);
+    const now = host.lastElementChild;
+    if (!old || !move || calm.matches) { old?.remove(); return; }
+    const a = redBox(old), b = redBox(now), px = r => ({ left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", borderRadius: "8px" });
+    const ease = "cubic-bezier(.3,.75,.2,1)";
+    now.animate([{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1 }], { duration: 460, easing: "ease-out" });
+    old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, fill: "forwards" }).onfinish = () => old.remove();
+    if (a && b) {
+      const f = document.createElement("div"); f.className = "flight"; host.insertBefore(f, now); // the picture itself stays last
+      f.animate([{ ...px(a), opacity: .9 }, { ...px(b), opacity: .9, offset: .8 }, { ...px(b), opacity: 0 }], { duration: 520, easing: ease }).onfinish = () => f.remove();
+    }
+  }
+
+  function route(first) {
+    const [pid, sid] = location.hash.slice(1).split("/"), p = PATHS.find(x => x.id === pid);
+    stop();
+    $("#start").hidden = !!p; $("#path").hidden = !p; $("#tabs").hidden = !p;
+    if (!p) { path = null; document.title = "Visual Thinking Tools"; return; }
+    const same = path === p, i = Math.max(0, p.steps.findIndex(s => s.id === sid)), s = p.steps[i];
+    path = p; at = i;
+    change(pic(p, s, s.play ? .55 : undefined), same);
+    $("#name").textContent = s.name;
+    $("#ask").textContent = s.ask;
+    $("#credit").innerHTML = s.credit || (i === 0 ? `Follow the red. It is ${p.red} in every picture.` : "");
+    $("#prev").disabled = i === 0;
+    $("#next").textContent = i < p.steps.length - 1 ? `Next: ${p.steps[i + 1].name.toLowerCase()}` : "Pick another path";
+    $("#play").hidden = !s.play;
+    const f = $("#film"); f.hidden = !s.film; showing = false; f.setAttribute("aria-pressed", "false");
+    if (s.film) f.innerHTML = `<img src="${s.film.src}" width="1280" height="692" alt=""><span><b>In ${s.film.name}</b>${s.film.why}</span>`;
+    if (!same) $("#strip").innerHTML = p.steps.map(q => `<li><a href="${link(p, q)}"><span class="mini" aria-hidden="true">${pic(p, q)}</span><span>${q.name}</span></a></li>`).join("");
+    document.querySelectorAll("#strip li").forEach((li, n) => {
+      li.classList.toggle("done", n <= i);
+      const a = li.firstElementChild; n === i ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current");
+      if (n === i) { const st = $("#strip"); st.scrollTo({ left: li.offsetLeft - st.clientWidth / 2 + li.offsetWidth / 2, behavior: same && !calm.matches ? "smooth" : "auto" }); }
+    });
+    document.querySelectorAll("#tabs a").forEach((a, n) => PATHS[n] === p ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    document.title = `${s.name}, ${p.name} | Visual Thinking Tools`;
+    if (!first) { $("#name").focus({ preventScroll: true }); if (!same) scrollTo(0, 0); }
+    if (s.play) { label(); if (!calm.matches) setTimeout(() => { if (path === p && at === i && !playing && !showing) play(); }, same ? 560 : 100); }
+  }
+  // Swap the drawing for the same idea in a finished film, whole and unaltered, with its credit.
+  function toggleFilm() {
+    const s = path.steps[at];
+    stop(); showing = !showing;
+    $("#film").setAttribute("aria-pressed", showing);
+    $("#play").hidden = showing || !s.play;
+    change(showing ? `<figure class="still"><img src="${s.film.src}" alt="A still from ${s.film.name}"><figcaption>${s.film.credit}</figcaption></figure>` : SCENES.picture(path, s, s.play ? .55 : undefined), true);
+    if (s.play && !showing) { if (calm.matches) label(); else play(); }
+  }
+  function go(by) {
+    if (!path) return;
+    const s = path.steps[at + by];
+    if (s) location.hash = link(path, s);
+    else if (by > 0) location.hash = "";
+  }
+
+  function setTheme(t) {
+    document.documentElement.dataset.theme = t;
+    const b = $("#themeBtn"), dark = t === "dark";
+    b.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${dark ? '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>' : '<path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/>'}</svg>`;
+  }
+
+  setTheme(document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  build();
+  route(true);
+  addEventListener("hashchange", () => route(false));
+  $("#home").addEventListener("click", e => { e.preventDefault(); location.hash = ""; });
+  $("#next").addEventListener("click", () => go(1));
+  $("#prev").addEventListener("click", () => go(-1));
+  $("#film").addEventListener("click", toggleFilm);
+  $("#play").addEventListener("click", () => { if (playing) { stop(); label(); } else play(); });
+  $("#themeBtn").addEventListener("click", () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; setTheme(t); try { localStorage.setItem("vt-theme", t); } catch (e) {} });
+  addEventListener("keydown", e => { if (e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
+  let x0 = null;
+  $("#picture").addEventListener("pointerdown", e => { x0 = e.clientX; });
+  addEventListener("pointerup", e => { if (x0 !== null && Math.abs(e.clientX - x0) > 50) go(e.clientX < x0 ? 1 : -1); x0 = null; });
+})();

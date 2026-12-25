@@ -3,129 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Visual Thinking Toolkit</title>
-<meta name="description" content="360 diagrams, sheets and documents for planning games, films, products and campaigns. Find the one that answers your question.">
+<title>Visual Thinking Tools</title>
+<meta name="description" content="See the picture you need at each stage, from the first idea to the finished work, for software, games, animation and film.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d2a44'/%3E%3Cpath d='M7 25C14 25 13 9 19 9s4 7 6 7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='19' cy='9' r='4' fill='%23e2364a'/%3E%3C/svg%3E">
 <script>
-  // Set before first paint so a saved theme does not flash.
   try { const t = localStorage.getItem("vt-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  // Links made before the list of tools had its own page.
+  if (/^#(q|shape|stage|field|open|saved)=/.test(location.hash)) location.replace("tools.html" + location.hash);
 </script>
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/scenes.css">
+<link rel="stylesheet" href="assets/reader.css">
 </head>
-<body>
-<a class="skip" href="#results">Skip to artifacts</a>
-
+<body class="reader">
 <header class="bar">
-  <a class="brand" href="./" id="home">Visual Thinking Toolkit</a>
-  <div class="search">
-    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
-    <input id="q" type="search" placeholder="Search 360 artifacts" aria-label="Search artifacts" autocomplete="off" spellcheck="false">
-    <kbd aria-hidden="true">/</kbd>
-  </div>
-  <button class="btn" id="savedBtn" aria-pressed="false">Saved <span id="savedCount">0</span></button>
-  <button class="btn" id="addBtn">Add</button>
+  <a class="brand" href="#" id="home">Visual Thinking Tools</a>
+  <nav class="tabs" id="tabs" aria-label="Paths" hidden></nav>
+  <a class="btn" href="tools.html">All tools</a>
   <button class="btn icon" id="themeBtn" aria-label="Switch to dark theme"></button>
 </header>
 
-<main>
-  <section class="intro" id="intro">
-    <h1>Pick the drawing that answers your question</h1>
-    <p><span id="total">360</span> diagrams, sheets and documents for planning games, films, products and campaigns. In every drawing, red marks the part to look at first.</p>
-    <div class="questions" id="questions" role="group" aria-label="Filter by question"></div>
-  </section>
-
-  <section class="savedhead" id="savedHead" hidden>
-    <div>
-      <h1>Saved artifacts</h1>
-      <p>Grouped by stage, in the order you would usually make them.</p>
-    </div>
-    <button class="btn solid" id="copyPlan">Copy as checklist</button>
-  </section>
-
-  <div class="stages" id="stages" role="group" aria-label="Filter by project stage"></div>
-
-  <div class="layout">
-    <nav class="fields" id="fields" aria-label="Filter by field"></nav>
-    <section class="results" id="results" tabindex="-1" aria-label="Artifacts">
-      <div class="status">
-        <p id="status" role="status"></p>
-        <select id="fieldSelect" aria-label="Field"></select>
-        <button class="link" id="clearBtn" hidden>Clear filters</button>
-      </div>
-      <ul class="grid" id="grid"></ul>
-      <div class="empty" id="empty" hidden></div>
-    </section>
+<main id="start">
+  <div class="hello">
+    <h1>What are you making?</h1>
+    <p>Pick one. See every picture you need, from first idea to finished work.</p>
   </div>
+  <div class="goals" id="goals"></div>
 </main>
 
-<footer class="foot">
-  <div>
-    <h2>Use it in your coding agent</h2>
-    <p>The same catalog works as a plugin. Your agent picks the right artifact and makes it with your content, or plans which ones a whole project needs.</p>
+<main id="path" hidden>
+  <div class="now">
+    <div class="say">
+      <h1 id="name" tabindex="-1"></h1>
+      <p id="ask"></p>
+      <p class="credit" id="credit"></p>
+      <div class="go">
+        <button class="btn line" id="prev">Back</button>
+        <button class="btn solid" id="next"></button>
+      </div>
+      <button class="film" id="film" aria-pressed="false" hidden></button>
+    </div>
+    <div class="stagebox" id="stagebox">
+      <div id="picture"></div>
+      <button class="btn solid playbtn" id="play" hidden></button>
+    </div>
   </div>
-  <dl>
-    <div><dt>Claude Code</dt><dd><code>/plugin marketplace add rachidd31/visual-thinking-tools
-/plugin install visual-thinking@visual-thinking-tools</code></dd></div>
-    <div><dt>Antigravity</dt><dd><code>agy plugin install https://github.com/rachidd31/visual-thinking-tools</code></dd></div>
-    <div><dt>Other agents</dt><dd><code>npx skills add rachidd31/visual-thinking-tools</code></dd></div>
-  </dl>
-  <p class="legal"><a href="https://github.com/rachidd31/visual-thinking-tools">Source on GitHub</a>, MIT License</p>
-</footer>
+  <ol class="strip" id="strip"></ol>
+</main>
 
-<dialog class="detail" id="detail" aria-labelledby="dName">
-  <div class="dbar">
-    <button class="btn" id="dPrev">Previous</button>
-    <button class="btn" id="dNext">Next</button>
-    <span class="gap"></span>
-    <button class="btn" id="dEdit">Edit</button>
-    <button class="btn" id="dClose">Close</button>
-  </div>
-  <div class="dbody" id="dBody"></div>
-</dialog>
-
-<dialog class="editor" id="editor" aria-labelledby="eTitle">
-  <form id="eForm" novalidate>
-    <h2 id="eTitle">Add an artifact</h2>
-    <p class="hint" id="eHint"></p>
-    <div class="two">
-      <label>Name<input name="n" required maxlength="80"></label>
-      <label>What it looks like<select name="f"></select></label>
-      <label>Field<select name="c"></select></label>
-      <label>Stage<select name="s"></select></label>
-    </div>
-    <label>What it is for<textarea name="p" rows="3" required></textarea></label>
-    <div class="two">
-      <label>What you need first<textarea name="i" rows="3"></textarea></label>
-      <label>What you end up with<textarea name="o" rows="3"></textarea></label>
-      <label>How it is laid out<textarea name="st" rows="3"></textarea></label>
-      <label>Example<textarea name="ex" rows="3"></textarea></label>
-    </div>
-    <details>
-      <summary>Your own image and prompts</summary>
-      <label>Image address, shown instead of the drawing<input name="img" type="url" placeholder="https://"></label>
-      <label>Prompt for an AI assistant<textarea name="customLlmPrompt" rows="3"></textarea></label>
-      <label>Prompt for an image generator<textarea name="customImgPrompt" rows="3"></textarea></label>
-    </details>
-    <details id="eImport">
-      <summary>Import from JSON instead</summary>
-      <label>One artifact or a list, using the field names in schema.json<textarea id="eJson" rows="6" spellcheck="false" placeholder='{"n": "Mood Timeline", "c": "story", "s": "Narrative", "p": "What it is for"}'></textarea></label>
-      <button type="button" class="btn" id="eImportBtn">Import</button>
-    </details>
-    <p class="error" id="eError" role="alert"></p>
-    <div class="dbar">
-      <button type="button" class="btn danger" id="eRemove"></button>
-      <span class="gap"></span>
-      <button type="button" class="btn" id="eCancel">Cancel</button>
-      <button class="btn solid" id="eSave">Save</button>
-    </div>
-  </form>
-</dialog>
-
-<div class="toast" id="toast" role="status"></div>
-
-<script src="assets/catalog.js"></script>
-<script src="assets/drawings.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/paths.js"></script>
+<script src="assets/scenes.js"></script>
+<script src="assets/reader.js"></script>
 </body>
 </html>

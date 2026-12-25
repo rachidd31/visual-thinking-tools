@@ -4,6 +4,13 @@
 window.CATALOG = {
   "fields": [
     {
+      "name": "Software",
+      "categories": {
+        "software": "Software & Dev",
+        "uiux": "UI / UX"
+      }
+    },
+    {
       "name": "Look and draw",
       "categories": {
         "research": "Research & Ideation",
@@ -36,9 +43,7 @@ window.CATALOG = {
     {
       "name": "Product and brand",
       "categories": {
-        "uiux": "UI / UX",
         "brand": "Branding & Type",
-        "software": "Software & Dev",
         "infoviz": "Info Viz & Systems",
         "handoff": "Analysis & Handoff"
       }
