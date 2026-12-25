@@ -1,7 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
+<head>
 <meta charset="UTF-8">
-<title>Visual Thinking Toolkit</title>
-<meta http-equiv="refresh" content="0; url=./">
-<p>This page has moved to <a href="./">the toolkit</a>.</p>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All tools | Visual Thinking Tools</title>
+<meta name="description" content="360 diagrams, sheets and documents for planning games, films, products and campaigns. Find the one that answers your question.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d2a44'/%3E%3Cpath d='M7 25C14 25 13 9 19 9s4 7 6 7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='19' cy='9' r='4' fill='%23e2364a'/%3E%3C/svg%3E">
+<script>
+  // Set before first paint so a saved theme does not flash.
+  try { const t = localStorage.getItem("vt-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/scenes.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to tools</a>
+
+<header class="bar">
+  <a class="brand" href="./" id="home">Visual Thinking Tools</a>
+  <div class="search">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+    <input id="q" type="search" placeholder="Search 360 tools" aria-label="Search tools" autocomplete="off" spellcheck="false">
+    <kbd aria-hidden="true">/</kbd>
+  </div>
+  <button class="btn" id="savedBtn" aria-pressed="false">Saved <span id="savedCount">0</span></button>
+  <button class="btn" id="addBtn">Add</button>
+  <button class="btn icon" id="themeBtn" aria-label="Switch to dark theme"></button>
+</header>
+
+<main>
+  <section class="intro" id="intro">
+    <h1>All tools</h1>
+    <p>These have a finished example. Pick a field or search to reach all <span id="total">360</span>.</p>
+  </section>
+
+  <section class="savedhead" id="savedHead" hidden>
+    <div>
+      <h1>Saved tools</h1>
+      <p>Grouped by stage, in the order you would usually make them.</p>
+    </div>
+    <button class="btn solid" id="copyPlan">Copy as checklist</button>
+  </section>
+
+  <div class="layout">
+    <nav class="fields" id="fields" aria-label="Filter by field"></nav>
+    <section class="results" id="results" tabindex="-1" aria-label="Tools">
+      <div class="status">
+        <p id="status" role="status"></p>
+        <select id="fieldSelect" aria-label="Field"></select>
+        <button class="link" id="clearBtn" hidden>Clear filters</button>
+      </div>
+      <ul class="grid" id="grid"></ul>
+      <div class="empty" id="empty" hidden></div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div>
+    <h2>Use it in your coding agent</h2>
+    <p>The same catalog works as a plugin. Your agent picks the right picture and makes it with your content, or plans which ones a whole project needs.</p>
+  </div>
+  <dl>
+    <div><dt>Claude Code</dt><dd><code>/plugin marketplace add rachidd31/visual-thinking-tools
+/plugin install visual-thinking@visual-thinking-tools</code></dd></div>
+    <div><dt>Antigravity</dt><dd><code>agy plugin install https://github.com/rachidd31/visual-thinking-tools</code></dd></div>
+    <div><dt>Other agents</dt><dd><code>npx skills add rachidd31/visual-thinking-tools</code></dd></div>
+  </dl>
+  <p class="legal"><a href="https://github.com/rachidd31/visual-thinking-tools">Source on GitHub</a>, MIT License</p>
+</footer>
+
+<dialog class="detail" id="detail" aria-labelledby="dName">
+  <div class="dbar">
+    <button class="btn" id="dPrev">Previous</button>
+    <button class="btn" id="dNext">Next</button>
+    <span class="gap"></span>
+    <button class="btn" id="dEdit">Edit</button>
+    <button class="btn" id="dClose">Close</button>
+  </div>
+  <div class="dbody" id="dBody"></div>
+</dialog>
+
+<dialog class="editor" id="editor" aria-labelledby="eTitle">
+  <form id="eForm" novalidate>
+    <h2 id="eTitle">Add a tool</h2>
+    <p class="hint" id="eHint"></p>
+    <div class="two">
+      <label>Name<input name="n" required maxlength="80"></label>
+      <label>What it looks like<select name="f"></select></label>
+      <label>Field<select name="c"></select></label>
+      <label>Stage<select name="s"></select></label>
+    </div>
+    <label>What it is for<textarea name="p" rows="3" required></textarea></label>
+    <div class="two">
+      <label>What you need first<textarea name="i" rows="3"></textarea></label>
+      <label>What you end up with<textarea name="o" rows="3"></textarea></label>
+      <label>How it is laid out<textarea name="st" rows="3"></textarea></label>
+      <label>Example<textarea name="ex" rows="3"></textarea></label>
+    </div>
+    <details>
+      <summary>Your own image and prompts</summary>
+      <label>Image address, shown on the card<input name="img" type="url" placeholder="https://"></label>
+      <label>Prompt for an AI assistant<textarea name="customLlmPrompt" rows="3"></textarea></label>
+      <label>Prompt for an image generator<textarea name="customImgPrompt" rows="3"></textarea></label>
+    </details>
+    <details id="eImport">
+      <summary>Import from JSON instead</summary>
+      <label>One tool or a list, using the field names in schema.json<textarea id="eJson" rows="6" spellcheck="false" placeholder='{"n": "Mood Timeline", "c": "story", "s": "Narrative", "p": "What it is for"}'></textarea></label>
+      <button type="button" class="btn" id="eImportBtn">Import</button>
+    </details>
+    <p class="error" id="eError" role="alert"></p>
+    <div class="dbar">
+      <button type="button" class="btn danger" id="eRemove"></button>
+      <span class="gap"></span>
+      <button type="button" class="btn" id="eCancel">Cancel</button>
+      <button class="btn solid" id="eSave">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/catalog.js"></script>
+<script src="assets/paths.js"></script>
+<script src="assets/scenes.js"></script>
+<script src="assets/app.js"></script>
+</body>
 </html>

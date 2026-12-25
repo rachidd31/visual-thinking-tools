@@ -1,0 +1,17 @@
+@font-face { font-family: "Mona Sans"; src: url("fonts/mona-sans-latin.woff2") format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+.scene { display: block; width: 100%; height: auto; background: var(--sheet); font-family: "Mona Sans", system-ui, sans-serif; }
+.scene .l, .scene .b, .scene .k { fill: none; stroke: var(--graphite); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.scene .b { stroke: var(--blue); stroke-width: 2.5; }
+.scene .k { stroke: var(--red); stroke-width: 5; }
+.scene .s { fill: var(--sheet); stroke: var(--graphite); stroke-width: 3; stroke-linejoin: round; }
+.scene .sf { fill: var(--sheet); }
+.scene .f { fill: var(--wash); }
+.scene .g { fill: var(--graphite); }
+.scene .bf { fill: var(--blue); }
+.scene .r, .scene .kf { fill: var(--red); }
+.scene .wf { fill: #fff; }
+.scene .t { fill: var(--graphite); }
+.scene .tb { fill: var(--blue-ink); }
+.scene .tr { fill: var(--red-ink); }
+.scene .w { fill: var(--sheet); }
+.scene .thread .w, .scene .r + .w { fill: #fff; }

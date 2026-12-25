@@ -155,7 +155,8 @@
 
   function results() {
     const w = words();
-    if (!w.length) return cards.filter(c => passes(c));
+    const all = !state.field && !state.saved && !state.shape && !state.stage;
+    if (!w.length) { const l = cards.filter(c => passes(c) && (!all || pictured(c) || c.own)); return [...l.filter(pictured), ...l.filter(c => !pictured(c))]; }
     return cards.map(c => [c, passes(c) ? score(c, w) : 0]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
   }
   function tally(skip, get) {
@@ -177,23 +178,27 @@
     return e;
   }
   const BOOKMARK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14l-5-4-5 4z"/></svg>';
+  // Only finished examples are shown. A tool without one gets words, never a stand-in picture.
+  const EXAMPLES = new Map();
+  window.PATHS.forEach(p => p.steps.forEach(x => { if (x.tool) EXAMPLES.set(x.tool, { p, x }); }));
+  const webImage = card => /^https?:\/\//i.test(card.d.img || "");
+  const pictured = card => webImage(card) || EXAMPLES.has(card.key);
   function picture(card, cls) {
-    const url = card.d.img;
-    if (url && /^https?:\/\//i.test(url)) {
-      const box = el("span", { class: cls });
-      const img = el("img", { src: url, alt: "", loading: "lazy" });
-      img.addEventListener("error", () => { box.innerHTML = drawArtifact(card.d.f, card.key); });
+    if (!pictured(card)) return null;
+    const box = el("span", { class: cls }), ex = EXAMPLES.get(card.key);
+    if (webImage(card)) {
+      const img = el("img", { src: card.d.img, alt: "", loading: "lazy" });
+      img.addEventListener("error", () => { if (ex) box.innerHTML = SCENES.picture(ex.p, ex.x); else box.remove(); });
       box.append(img);
-      return box;
-    }
-    return el("span", { class: cls, html: drawArtifact(card.d.f, card.key) });
+    } else box.innerHTML = SCENES.picture(ex.p, ex.x);
+    return box;
   }
   function node(card) {
     if (card.node) return card.node;
     const open = el("button", { class: "open", onclick: () => show(card) }, picture(card, "pic"),
       el("span", { class: "name" }, card.d.n), el("span", { class: "meta" }, CATS[card.d.c]));
     const save = el("button", { class: "save", html: BOOKMARK, onclick: () => toggleSave(card) });
-    card.node = el("li", { class: "card" }, open, save);
+    card.node = el("li", { class: pictured(card) ? "card" : "card plain" }, open, save);
     card.saveBtn = save; card.openBtn = open;
     syncSave(card);
     return card.node;
@@ -246,17 +251,15 @@
     $("#savedCount").textContent = saved.size;
     $("#total").textContent = cards.length;
     const q = $("#q"); if (q.value !== state.q) q.value = state.q;
-    q.placeholder = `Search ${cards.length} artifacts`;
+    q.placeholder = `Search ${cards.length} tools`;
 
-    const shapes = tally("shape", c => questionOf(c.d.f).id), st = tally("stage", c => c.d.s), fl = tally("field", c => c.d.c);
-    document.querySelectorAll(".question").forEach(b => press(b, state.shape === b.dataset.v, shapes[b.dataset.v]));
-    document.querySelectorAll(".stage").forEach(b => press(b, state.stage === b.dataset.v, st[b.dataset.v]));
+    const fl = tally("field", c => c.d.c);
     document.querySelectorAll(".field").forEach(b => { press(b, state.field === b.dataset.v, fl[b.dataset.v]); b.lastChild.textContent = fl[b.dataset.v] || 0; });
     const sel = $("#fieldSelect");
     sel.querySelectorAll("option").forEach(o => { if (o.value) { o.textContent = `${CATS[o.value]} (${fl[o.value] || 0})`; o.disabled = !fl[o.value] && o.value !== state.field; } });
     sel.value = state.field;
 
-    $("#status").textContent = count ? `${count} ${count === 1 ? "artifact" : "artifacts"}` : "";
+    $("#status").textContent = count ? `${count} ${count === 1 ? "tool" : "tools"}` : "";
     $("#clearBtn").hidden = !filtered || !count;
 
     const empty = $("#empty");
@@ -266,8 +269,8 @@
       const none = state.saved && !filtered;
       empty.replaceChildren(
         el("h2", {}, none ? "Nothing saved yet" : state.q ? `Nothing matches “${state.q}” here` : "Nothing matches these filters"),
-        el("p", {}, none ? "Use the bookmark on any drawing to collect the artifacts for a project. They appear here in the order you would make them." : "Try fewer words, or clear the filters to see everything."),
-        el("button", { class: "btn solid", onclick: () => none ? set({ saved: false }) : clearFilters() }, none ? "Browse artifacts" : "Clear filters"));
+        el("p", {}, none ? "Use the bookmark on any tool to collect what you need for a project. They appear here in the order you would make them." : "Try fewer words, or clear the filters to see everything."),
+        el("button", { class: "btn solid", onclick: () => none ? set({ saved: false }) : clearFilters() }, none ? "Browse tools" : "Clear filters"));
     }
   }
   function press(b, on, n) { b.setAttribute("aria-pressed", on); b.disabled = !n && !on; }
@@ -317,7 +320,7 @@
       .sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
   }
 
-  function fillDetail(card, sketch) {
+  function fillDetail(card) {
     const d = card.d;
     const save = el("button", { class: "btn solid", onclick: () => { label(toggleSave(card)); } });
     const label = on => { save.textContent = on ? "Remove from saved" : "Save"; };
@@ -325,24 +328,25 @@
     const row = (t, v) => v ? el("div", {}, el("dt", {}, t), el("dd", {}, v)) : null;
     const prompt = (title, text) => el("details", { class: "prompt" }, el("summary", {}, title), el("pre", {}, text));
     $("#dBody").replaceChildren(
-      el("div", { class: "dpic" + (sketch ? " sketch" : "") }, picture(card, "paper"),
-        el("div", { class: "more" }, el("h3", {}, "Similar artifacts"), el("div", { class: "related" }, ...related(card).map(c =>
-          el("button", { onclick: () => step(c) }, picture(c, "pic"), c.d.n))))),
+      ...(pictured(card) ? [el("div", { class: "dpic" }, picture(card, "paper"))] : []),
       el("div", { class: "dtext", tabindex: "0", role: "region", "aria-label": "Description" },
         el("h2", { id: "dName", tabindex: "-1", autofocus: true }, d.n),
         el("p", { class: "meta" }, `${CATS[d.c]}, ${d.s.toLowerCase()} stage`),
         el("p", { class: "lead" }, d.p || ""),
         el("div", { class: "actions" }, save,
+          EXAMPLES.has(card.key) ? el("a", { class: "btn line", href: `./#${EXAMPLES.get(card.key).p.id}/${EXAMPLES.get(card.key).x.id}` }, "See its place in the path") : null,
           el("button", { class: "btn line", onclick: () => copy(assistantPrompt(d), "Prompt copied. Paste it into your AI assistant.") }, "Copy AI prompt"),
           el("button", { class: "btn line", onclick: () => copy(location.href, "Link copied") }, "Copy link")),
         el("dl", {}, row("What you need first", d.i), row("What you end up with", d.o), row("How it is laid out", d.st), row("Example", d.ex)),
+        el("p", { class: "similar" }, "Similar: ", ...related(card).flatMap((c, i) => [i ? ", " : "", el("button", { class: "link", onclick: () => step(c) }, c.d.n)])),
         prompt("Prompt for an AI assistant", assistantPrompt(d)),
         prompt("Prompt for an image generator", imagePrompt(d))));
+    $("#dBody").classList.toggle("words", !pictured(card));
     $("#dBody").scrollTop = 0;
     const at = shown.indexOf(card);
     $("#dPrev").disabled = at <= 0;
     $("#dNext").disabled = at < 0 || at >= shown.length - 1;
-    document.title = `${d.n} | Visual Thinking Toolkit`;
+    document.title = `${d.n} | Visual Thinking Tools`;
   }
 
   // The drawing you clicked grows into the open sheet, and shrinks back on close.
@@ -359,13 +363,13 @@
   const bigPic = () => detail.open ? detail.querySelector(".paper") : null;
 
   function openDetail(card) {
-    if (detail.open) { current = card; fillDetail(card, true); $("#dName").focus({ preventScroll: true }); return; }
-    morph(() => cardPic(card), bigPic, () => { current = card; fillDetail(card, false); detail.showModal(); });
+    if (detail.open) { current = card; fillDetail(card); $("#dName").focus({ preventScroll: true }); return; }
+    morph(() => cardPic(card), bigPic, () => { current = card; fillDetail(card); detail.showModal(); });
   }
   function closeDetail() {
     if (!detail.open) return;
     const card = current;
-    morph(bigPic, () => cardPic(card), () => { detail.close(); current = null; document.title = "Visual Thinking Toolkit"; card.node?.isConnected && card.openBtn.focus({ preventScroll: true }); });
+    morph(bigPic, () => cardPic(card), () => { detail.close(); current = null; document.title = "Visual Thinking Tools"; card.node?.isConnected && card.openBtn.focus({ preventScroll: true }); });
   }
   function show(card) { state.open = card.slug; writeHash(true); openDetail(card); }
   function step(card) { state.open = card.slug; writeHash(false); openDetail(card); }
@@ -379,13 +383,13 @@
   function edit(card) {
     editing = card;
     form.reset(); $("#eError").textContent = "";
-    $("#eTitle").textContent = card ? `Edit ${card.d.n}` : "Add an artifact";
+    $("#eTitle").textContent = card ? `Edit ${card.d.n}` : "Add a tool";
     $("#eHint").textContent = "Changes are kept in this browser only.";
     if (card) TEXT.forEach(k => { form.elements[k].value = card.d[k] || ""; });
     $("#eImport").hidden = !!card;
     const rm = $("#eRemove"), changed = card && !card.own && isEdited(card);
     rm.hidden = !(card && (card.own || changed));
-    rm.textContent = card?.own ? "Delete artifact" : "Restore original";
+    rm.textContent = card?.own ? "Delete tool" : "Restore original";
     form.querySelectorAll("details").forEach(d => { d.open = false; });
     editor.showModal();
   }
@@ -408,17 +412,17 @@
     e.preventDefault();
     const data = Object.fromEntries(TEXT.map(k => [k, form.elements[k].value.trim()])), err = $("#eError");
     const fail = (name, msg) => { err.textContent = msg; form.elements[name].focus(); };
-    if (!data.n) return fail("n", "Give the artifact a name.");
-    if (!data.p) return fail("p", "Say what the artifact is for.");
+    if (!data.n) return fail("n", "Give the tool a name.");
+    if (!data.p) return fail("p", "Say what the tool is for.");
     const same = findByName(data.n);
-    if (same && same !== editing) return fail("n", `There is already an artifact called ${same.d.n}. Choose another name.`);
+    if (same && same !== editing) return fail("n", `There is already a tool called ${same.d.n}. Choose another name.`);
     let card = editing;
     if (card) { if (!store(card, data)) return; }
     else if (!(card = addOwn(data))) return;
     editor.close();
     render(false);
-    if (detail.open) fillDetail(card, false); else show(card);
-    toast(editing ? "Changes saved" : "Artifact added");
+    if (detail.open) fillDetail(card); else show(card);
+    toast(editing ? "Changes saved" : "Tool added");
   });
 
   $("#eRemove").addEventListener("click", () => {
@@ -433,7 +437,7 @@
       cards = cards.filter(c => c !== card); byKey.delete(card.key); bySlug.delete(card.slug);
       saved.delete(card.key); write("vt-saved", [...saved]);
       leave();
-    } else { apply(card, {}); fillDetail(card, false); }
+    } else { apply(card, {}); fillDetail(card); }
     render(false);
     toast(card.own ? `${name} deleted` : "Original restored");
   });
@@ -447,7 +451,7 @@
     if (!list.length) { err.textContent = "The list is empty."; return; }
     const names = new Set();
     for (const [i, c] of list.entries()) {
-      const at = `Artifact ${i + 1}`;
+      const at = `Tool ${i + 1}`;
       if (!isObject(c) || typeof c.n !== "string" || !c.n.trim()) { err.textContent = `${at} needs a name in "n".`; return; }
       if (!CATS[c.c]) { err.textContent = `${at} (${c.n}) needs a field in "c". Use one of: ${Object.keys(CATS).join(", ")}.`; return; }
       if (!stages.includes(c.s)) { err.textContent = `${at} (${c.n}) needs a stage in "s". Use one of: ${stages.join(", ")}.`; return; }
@@ -496,9 +500,6 @@
 
   /* ---------- Start ---------- */
   function build() {
-    $("#questions").append(...QUESTIONS.map((q, i) => el("button", { class: "question", "data-v": q.id, style: `--n:${i}`, onclick: () => set({ shape: state.shape === q.id ? "" : q.id }) },
-      el("div", { html: drawArtifact(q.show, q.id) }), el("span", {}, q.q), el("small", {}, q.kind))));
-    $("#stages").append(...stages.map(s => el("button", { class: "stage", "data-v": s, onclick: () => set({ stage: state.stage === s ? "" : s }) }, s)));
     $("#fields").append(...fields.map(f => el("details", { open: f.categories[state.field] !== undefined || f === fields[0] }, el("summary", {}, f.name),
       ...Object.entries(f.categories).map(([k, n]) => el("button", { class: "field", "data-v": k, onclick: () => set({ field: state.field === k ? "" : k }) }, n, el("span", {}, ""))))));
     const groups = () => fields.map(f => el("optgroup", { label: f.name }, ...Object.entries(f.categories).map(([k, n]) => el("option", { value: k }, n))));
@@ -512,7 +513,6 @@
   readHash();
   build();
   setTheme(document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-  if (!calm.matches) { $("#questions").classList.add("sketch"); setTimeout(() => $("#questions").classList.remove("sketch"), 2000); }
   render(false);
   if (state.open) openDetail(bySlug.get(state.open));
 
@@ -521,7 +521,6 @@
   $("#fieldSelect").addEventListener("change", e => set({ field: e.target.value }));
   $("#clearBtn").addEventListener("click", clearFilters);
   $("#savedBtn").addEventListener("click", () => { set({ saved: !state.saved, q: "", shape: "", stage: "", field: "" }); scrollTo(0, 0); });
-  $("#home").addEventListener("click", e => { e.preventDefault(); set({ saved: false, q: "", shape: "", stage: "", field: "" }); scrollTo(0, 0); });
   $("#addBtn").addEventListener("click", () => edit(null));
   $("#copyPlan").addEventListener("click", () => copy(planText(), "Checklist copied"));
   $("#themeBtn").addEventListener("click", () => { const t = isDark() ? "light" : "dark"; setTheme(t); try { localStorage.setItem("vt-theme", t); } catch (e) {} });

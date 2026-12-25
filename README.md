@@ -1,6 +1,6 @@
-# 🎨 The Visual Thinking Toolkit
+# Visual Thinking Tools
 
-> **A curated index and prompt-engineering suite of 360 visual thinking artifacts used by designers, concept artists, animators, game developers, and filmmakers to explore, define, sequence, construct, validate, and communicate visual ideas.**
+> **See the picture you need at each stage, from the first idea to the finished work.**
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-4285F4?style=for-the-badge&logo=google-chrome)](https://rachidd31.github.io/visual-thinking-tools/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg?style=for-the-badge)](LICENSE)
@@ -8,30 +8,22 @@
 
 ---
 
-## 🧭 Overview
+## The idea
 
-In creative production—whether designing an indie game, storyboarding a feature film, building an enterprise design system, or art-directing a brand campaign—ideas must be crystallized into **tangible visual artifacts** before execution.
+A good project moves forward one picture at a time. A developer draws a class diagram, then a sequence diagram. An animator draws thumbnails, a storyboard, then key poses. Each picture answers one question, and everyone can see where the work is now.
 
-The **Visual Thinking Toolkit** establishes an authoritative taxonomy and interactive catalog of the visual models, diagrams, and production documents across 28 categories and 11 workflow stages.
+The site shows four of these paths. Each one follows a single small project from start to finish:
 
-Every artifact in the catalog is paired with:
-* **Production Specifications**: Required Inputs, Deliverable Outputs, Spatial Structure, and Real-World Examples.
-* **AI Visual Prompts**: Ready-to-use prompt templates for **Midjourney**, **Flux**, and **DALL·E 3**.
-* **AI Concept & LLM Prompts**: Structured brainstorming and specification prompts for **Claude 3.7**, **GPT-4o**, and **Gemini**.
+| Path | Project | Follow the red |
+| :--- | :--- | :--- |
+| Software | A coffee app | the order |
+| Game | A lighthouse game | the lamp |
+| Animation | One rooftop jump, beside stills from famous anime | the scarf |
+| Film | *A Trip to the Moon* (1902), with the real sketches and frames | the rocket |
 
----
+Every picture is a finished example with real content, never a placeholder. Move with the buttons, the arrow keys or a swipe.
 
-## ✨ Features
-
-* **A drawing for every artifact**: each card shows the form of the thing itself (a matrix, a curve, a floor plan). Red marks the part to look at first.
-* **Find by question**: start from what you need to see, such as "How do these compare?" or "What happens next?", then narrow by project stage and field.
-* **Ranked search** across names, purposes, outputs and examples. Press `/` to jump to it.
-* **Saved artifacts become a plan**: grouped by stage, and copied as a Markdown checklist in one click.
-* **Links to any view**: searches, filters and open artifacts are kept in the address.
-* **AI prompts**: one for an assistant and one for an image generator, built from each artifact's definition.
-* **Your own artifacts**: add, edit, or import from JSON. Everything stays in your browser.
-* **Light and dark themes**, keyboard navigation, and reduced motion support.
-* **No build step, no dependencies**: plain HTML, CSS and JavaScript that also runs by opening `index.html`.
+**All tools** lists the full catalog of 360. A tool with a finished example shows it. The others show words only. There you can search, save tools as a checklist, copy a prompt for an AI assistant, and add your own.
 
 ---
 
@@ -73,12 +65,16 @@ The reference files inside the skills are generated from `assets/catalog.js`. Af
 
 ```
 visual-thinking-tools/
-├── index.html                # The website (GitHub Pages entry point)
+├── index.html                # The paths (GitHub Pages entry point)
+├── tools.html                # All 360 tools
 ├── assets/
-│   ├── catalog.js            # All artifact data: the only copy you edit
-│   ├── drawings.js           # Draws each form as SVG
-│   ├── app.js                # Search, filters, saving, editing
-│   ├── style.css
+│   ├── paths.js              # The steps of each path
+│   ├── scenes.js             # Draws every picture and the playable shot
+│   ├── reader.js, reader.css # The page that shows one picture at a time
+│   ├── catalog.js            # Data for all tools: the only copy you edit
+│   ├── app.js, style.css     # The list of all tools
+│   ├── film/                 # Public-domain film pictures
+│   ├── anime/                # Studio Ghibli stills, see Picture credits
 │   └── fonts/                # Mona Sans (SIL Open Font License)
 ├── skills/                   # Agent skills: visual-artifact, project-blueprint
 ├── scripts/build-skills.mjs  # Regenerates the skills' catalog from assets/catalog.js
@@ -86,9 +82,15 @@ visual-thinking-tools/
 ├── .antigravity-plugin/      # Google Antigravity plugin manifest
 ├── schema.json               # JSON Schema (Draft 2020-12) for the catalog
 ├── categories.txt            # The 360 artifacts by category and stage
-├── genData.txt               # Prompt for generating new entries
-└── tools.html                # Redirects old links to index.html
+└── genData.txt               # Prompt for generating new entries
 ```
+
+---
+
+## Picture credits
+
+* **`assets/film/`**: pictures from *Le Voyage dans la Lune* (Georges Méliès, 1902), public domain, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Le_Voyage_dans_la_lune_(film)). Most are recolored for this site.
+* **`assets/anime/`**: stills © Studio Ghibli and the rights holders named under each picture. The studio offers them on [its website](https://www.ghibli.jp/works/) for free use "within common sense". They are only resized. The MIT license of this repository does not cover them, so check the studio's terms before you reuse them, above all for anything commercial.
 
 ---
 

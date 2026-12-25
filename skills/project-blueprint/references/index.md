@@ -4,6 +4,46 @@
 
 360 artifacts. Full entries are in the file named under each category.
 
+## Software & Dev
+
+File: [software.md](software.md)
+
+- Technical Design Document (TDD) (Definition)
+- System Architecture Diagram (Definition)
+- Database ERD (Structure)
+- Class Diagram (UML) (Structure)
+- Dependency Graph (Structure)
+- Deployment Pipeline Diagram (Structure)
+- Sequence Diagram (UML) (Narrative)
+- State Machine Diagram (Narrative)
+- User Story Map (Narrative)
+- Wireframe-to-Code Component Spec (Construction)
+- Sprint Board/Kanban Board (Execution)
+- Feature Flag Matrix (Execution)
+- API Documentation Sheet (Communication)
+- Code Review Annotation Sheet (Communication)
+
+## UI / UX
+
+File: [uiux.md](uiux.md)
+
+- Site Map (Structure)
+- Information Architecture Diagram (Structure)
+- User Flow Diagram (Structure)
+- Persona Sheet (Research)
+- Empathy Map (Research)
+- Usability Test Report (Research)
+- Card Sort Diagram (Research)
+- Heuristic Evaluation Grid (Research)
+- Wireframe (Low-Fidelity) (Construction)
+- High-Fidelity Mockup (Construction)
+- Responsive Breakpoint Grid (Construction)
+- Clickable Prototype (Execution)
+- Interaction Spec Sheet (Execution)
+- Onboarding Flow Diagram (Execution)
+- User Journey Map (Narrative)
+- Design System/Component Library (Communication)
+
 ## Research & Ideation
 
 File: [research.md](research.md)
@@ -273,27 +313,6 @@ File: [game-testing.md](game-testing.md)
 - Death Heatmap (Validation)
 - Asset Production Tracker (Execution)
 
-## UI / UX
-
-File: [uiux.md](uiux.md)
-
-- Site Map (Structure)
-- Information Architecture Diagram (Structure)
-- User Flow Diagram (Structure)
-- Persona Sheet (Research)
-- Empathy Map (Research)
-- Usability Test Report (Research)
-- Card Sort Diagram (Research)
-- Heuristic Evaluation Grid (Research)
-- Wireframe (Low-Fidelity) (Construction)
-- High-Fidelity Mockup (Construction)
-- Responsive Breakpoint Grid (Construction)
-- Clickable Prototype (Execution)
-- Interaction Spec Sheet (Execution)
-- Onboarding Flow Diagram (Execution)
-- User Journey Map (Narrative)
-- Design System/Component Library (Communication)
-
 ## Branding & Type
 
 File: [brand.md](brand.md)
@@ -310,25 +329,6 @@ File: [brand.md](brand.md)
 - Application Mockup Suite (Construction)
 - Logo Clearspace & Minimum Size Sheet (Validation)
 - Brand Guidelines Deck (Communication)
-
-## Software & Dev
-
-File: [software.md](software.md)
-
-- Technical Design Document (TDD) (Definition)
-- System Architecture Diagram (Definition)
-- Database ERD (Structure)
-- Class Diagram (UML) (Structure)
-- Dependency Graph (Structure)
-- Deployment Pipeline Diagram (Structure)
-- Sequence Diagram (UML) (Narrative)
-- State Machine Diagram (Narrative)
-- User Story Map (Narrative)
-- Wireframe-to-Code Component Spec (Construction)
-- Sprint Board/Kanban Board (Execution)
-- Feature Flag Matrix (Execution)
-- API Documentation Sheet (Communication)
-- Code Review Annotation Sheet (Communication)
 
 ## Info Viz & Systems
 
