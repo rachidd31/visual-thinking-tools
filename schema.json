@@ -74,7 +74,23 @@
             "brand",
             "games",
             "infoviz",
-            "handoff"
+            "handoff",
+            "sound",
+            "music",
+            "software",
+            "video",
+            "company",
+            "marketing",
+            "campaign",
+            "finance",
+            "competitor-analysis",
+            "project",
+            "game-vision",
+            "game-combat",
+            "game-levels",
+            "game-narrative",
+            "game-economy",
+            "game-testing"
           ]
         },
         "s": {

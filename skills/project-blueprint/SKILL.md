@@ -1,6 +1,6 @@
 ---
 name: project-blueprint
-description: Plans which design and planning artifacts a whole project needs, in what order and how each feeds the next, using a catalog of 275 types across games, film, animation, brand, UI/UX, software, marketing and business. Use when the user is starting or structuring a creative or product project (indie game, short film, app, brand launch, campaign, pitch), asks what documents, sheets or diagrams they need before building, or wants a pre-production plan, design package or game blueprint. For making a single artifact, use visual-artifact instead.
+description: Plans which design and planning artifacts a whole project needs, in what order and how each feeds the next, using a catalog of 360 types across games, film, animation, brand, UI/UX, software, marketing and business. Use when the user is starting or structuring a creative or product project (indie game, short film, app, brand launch, campaign, pitch), asks what documents, sheets or diagrams they need before building, or wants a pre-production plan, design package or game blueprint. For making a single artifact, use visual-artifact instead.
 ---
 
 # Project blueprint
@@ -13,11 +13,11 @@ Read what exists first (brief, docs, repo). You need: what is being made, for wh
 
 ## 2. Select
 
-Read [references/index.md](references/index.md) for all artifact names by category and stage, then `references/<category>.md` for the categories you will draw on (usually two to four) to see each candidate's inputs and outputs.
+Read [references/index.md](references/index.md) for all artifact names by category and stage, then `references/<category>.md` for the categories you will draw on (usually two to four; games have seven, so pick by the open questions) to see each candidate's inputs and outputs.
 
 Size to the project: about 5-7 artifacts for a solo or short project, 8-12 for a small team, up to 20 for a full production. Keep an artifact only if you can name the decision it settles or the person who cannot work without it. Skip what is already decided or done.
 
-Cover the riskiest unknown early. For a game that is usually whether the core loop is fun, for a film whether the story holds, for a product whether anyone needs it. The catalog is not exhaustive, so add a standard artifact it lacks (for a game, core loop or game pillars) and mark it "not in catalog".
+Cover the riskiest unknown early. For a game that is usually whether the core loop is fun, for a film whether the story holds, for a product whether anyone needs it. The catalog is not exhaustive, so add a standard artifact it lacks when the project needs one and mark it "not in catalog".
 
 ## 3. Order
 

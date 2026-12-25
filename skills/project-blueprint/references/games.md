@@ -109,3 +109,30 @@
 - **Output:** Poster-format visual pitch sheet summarizing key art, core narrative hook, target platforms, and visual pillars.
 - **Structure:** High-impact visual layout featuring central key art flanked by character turnaround thumbnails, color palette swatches, and bulleted USPs.
 - **Example:** Presenting a single-page concept art pitch sheet to studio executives to secure seed development funding for a gothic horror game.
+
+## Art Bible
+
+- **Stage:** Definition
+- **Purpose:** The reference that fixes a game's visual rules: style, color, materials, lighting and proportions, with right and wrong examples. It lets many artists, or an outsourcer, produce work that looks like one game.
+- **Inputs:** Game pillars, approved concept art, target platform limits, and camera distance.
+- **Output:** Illustrated guide with rules per asset type, do/don't pairs, and technical limits.
+- **Structure:** Chapters by asset type (characters, environments, props, VFX, UI), each pairing a stated rule with approved and rejected images.
+- **Example:** Ruling that in a paper-craft platformer every edge shows a white cut line and no surface uses a gradient, so new props match without review.
+
+## Shape Language Guide
+
+- **Stage:** Definition
+- **Purpose:** A sheet assigning meaning to basic shapes so players can read roles from silhouettes alone. It keeps friend, foe and hazard distinct at gameplay distance.
+- **Inputs:** Character and enemy rosters, game pillars, and gameplay camera distance.
+- **Output:** Shape-to-meaning key with silhouette tests for each faction or role.
+- **Structure:** Rows per faction: base shape, meaning, three silhouettes at full size, and the same three at in-game size.
+- **Example:** Giving healers round forms, tanks squares and assassins triangles, then checking that all nine heroes stay distinct at 64 pixels tall.
+
+## Color Script
+
+- **Stage:** Narrative
+- **Purpose:** A strip of small color studies showing how palette and light shift across the whole game. It ties mood to story beats and stops neighbouring areas from looking alike.
+- **Inputs:** Story outline or level list, emotional pacing, and environment concepts.
+- **Output:** One ordered strip of simplified color thumbnails with notes on mood.
+- **Structure:** Horizontal sequence of small frames in play order, each reduced to its main color masses, with the story beat captioned beneath.
+- **Example:** Moving a climbing game from warm valley ochres through grey storm layers to a stark white summit, reserving red for the final shelter.

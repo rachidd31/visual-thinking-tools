@@ -2,7 +2,7 @@
 
 # Artifact index
 
-275 artifacts. Full entries are in the file named under each category.
+360 artifacts. Full entries are in the file named under each category.
 
 ## Research & Ideation
 
@@ -177,6 +177,9 @@ File: [games.md](games.md)
 - Economy Balancing Spreadsheet Diagram (Validation)
 - Enemy/NPC Encounter Chart (Validation)
 - Concept Art Pitch Sheet (Communication)
+- Art Bible (Definition)
+- Shape Language Guide (Definition)
+- Color Script (Narrative)
 
 ## Info Viz & Systems
 
@@ -388,3 +391,115 @@ File: [project.md](project.md)
 - Sprint Retrospective Board (Validation)
 - Project Post-Mortem (Validation)
 - Stakeholder Communication Plan (Communication)
+
+## Game Vision & Core Loop
+
+File: [game-vision.md](game-vision.md)
+
+- Game Concept Document (Ideation)
+- Game Pillars Sheet (Definition)
+- Player Fantasy Statement (Definition)
+- Core Gameplay Loop Diagram (Structure)
+- Player Action Matrix (Structure)
+- Game Systems Interaction Matrix (Structure)
+- Control Scheme Map (Construction)
+- Risk/Reward Matrix (Validation)
+- Player Motivation Map (Research)
+- Emotional Pacing Graph (Narrative)
+- Challenge vs. Skill Graph (Validation)
+- New Player Experience Map (Narrative)
+- Feature Scope Matrix (Selection)
+- Game Accessibility Matrix (Validation)
+
+## Game Combat & Enemies
+
+File: [game-combat.md](game-combat.md)
+
+- Enemy Archetype Matrix (Structure)
+- Enemy Design Sheet (Definition)
+- Ability Counter Matrix (Validation)
+- Enemy Behavior Tree (Construction)
+- Enemy State Machine (Construction)
+- Enemy Introduction Schedule (Narrative)
+- Encounter Composition Table (Construction)
+- Combat Flow Diagram (Structure)
+- Combat Triangle Diagram (Definition)
+- Status Effect Matrix (Definition)
+- Damage Model Sheet (Definition)
+- Hitbox/Hurtbox Diagram (Construction)
+- Frame Data Sheet (Construction)
+- Boss Phase Diagram (Structure)
+- Boss Attack Telegraph Sheet (Definition)
+- Combat Arena Diagram (Construction)
+
+## Game Level Design
+
+File: [game-levels.md](game-levels.md)
+
+- Level Beat Chart (Structure)
+- Level Metrics Sheet (Definition)
+- Critical Path Map (Structure)
+- Room Connectivity Graph (Structure)
+- Lock-and-Key Map (Structure)
+- Sightline & Cover Map (Validation)
+- Traversal & Verticality Map (Construction)
+- Landmark & Wayfinding Map (Construction)
+- Enemy Placement & Spawn Map (Construction)
+- Loot & Secrets Map (Construction)
+- Checkpoint & Save Map (Validation)
+- Puzzle Dependency Chart (Structure)
+- Region & Biome Map (Exploration)
+
+## Game Narrative & Quests
+
+File: [game-narrative.md](game-narrative.md)
+
+- Narrative Design Document (Definition)
+- World Bible (Definition)
+- World Timeline (Structure)
+- Faction Relationship Diagram (Structure)
+- Character Relationship Map (Structure)
+- Quest Design Sheet (Definition)
+- Quest Dependency Graph (Structure)
+- Quest State Diagram (Construction)
+- Branching Narrative Map (Structure)
+- Dialogue Tree (Construction)
+- Choice/Consequence Matrix (Structure)
+- Ending Matrix (Structure)
+- NPC Schedule (Construction)
+- Cutscene List (Execution)
+
+## Game Progression & Economy
+
+File: [game-economy.md](game-economy.md)
+
+- Economy Flow Diagram (Structure)
+- XP & Level Curve (Structure)
+- Power Curve (Validation)
+- Technology & Unlock Tree (Structure)
+- Stat Growth Chart (Construction)
+- Reward Schedule (Structure)
+- Loot Table (Construction)
+- Item Database Sheet (Construction)
+- Crafting Recipe Matrix (Construction)
+- Weapon Comparison Matrix (Selection)
+- Item Synergy & Build Matrix (Exploration)
+- Shop & Pricing Matrix (Construction)
+- Class & Role Matrix (Definition)
+
+## Game Balance & Testing
+
+File: [game-testing.md](game-testing.md)
+
+- Balance Spreadsheet (Construction)
+- Difficulty Curve (Structure)
+- Time-to-Kill Chart (Validation)
+- Enemy Scaling Chart (Validation)
+- Win-Rate & Pick-Rate Chart (Validation)
+- Playtest Plan (Validation)
+- Playtest Questionnaire (Validation)
+- Playtest Feedback Matrix (Validation)
+- Telemetry Dashboard (Validation)
+- Retention & Churn Funnel (Validation)
+- Death Heatmap (Validation)
+- Asset Production Tracker (Execution)

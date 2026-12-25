@@ -1,6 +1,6 @@
 # 🎨 The Visual Thinking Toolkit
 
-> **A curated index and prompt-engineering suite of 275+ visual thinking artifacts used by designers, concept artists, animators, game developers, and filmmakers to explore, define, sequence, construct, validate, and communicate visual ideas.**
+> **A curated index and prompt-engineering suite of 360 visual thinking artifacts used by designers, concept artists, animators, game developers, and filmmakers to explore, define, sequence, construct, validate, and communicate visual ideas.**
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-4285F4?style=for-the-badge&logo=google-chrome)](https://rachidd31.github.io/visual-thinking-tools/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg?style=for-the-badge)](LICENSE)
@@ -13,7 +13,7 @@
 
 In creative production—whether designing an indie game, storyboarding a feature film, building an enterprise design system, or art-directing a brand campaign—ideas must be crystallized into **tangible visual artifacts** before execution.
 
-The **Visual Thinking Toolkit** establishes an authoritative taxonomy and interactive catalog of the visual models, diagrams, and production documents across 14 creative disciplines and 11 workflow stages.
+The **Visual Thinking Toolkit** establishes an authoritative taxonomy and interactive catalog of the visual models, diagrams, and production documents across 28 categories and 11 workflow stages.
 
 Every artifact in the catalog is paired with:
 * **Production Specifications**: Required Inputs, Deliverable Outputs, Spatial Structure, and Real-World Examples.
@@ -26,7 +26,7 @@ Every artifact in the catalog is paired with:
 
 * 🔍 **Instant Search & Real-Time Filtering**: Search across artifact names, definitions, stages, and outputs.
 * 🌓 **Material 3 Design System**: Native light and dark themes with smooth transitions and elevation tokens.
-* 🏷️ **14 Creative Disciplines**: Concept Art, Character Design, Storyboarding, UI/UX, Game Design, Infoviz, Motion Design, Brand Architecture, Animation, Environment, Audio, and Music.
+* 🏷️ **28 Categories**: Concept Art, Character Design, Storyboarding, Animation, Motion, UI/UX, Brand, Infoviz, Audio, Video, Software, Marketing, Finance, Project Management, and seven for Game Design.
 * ⏱️ **11 Production Workflow Stages**: Research $\to$ Ideation $\to$ Exploration $\to$ Selection $\to$ Definition $\to$ Structure $\to$ Narrative $\to$ Construction $\to$ Execution $\to$ Validation $\to$ Communication.
 * 🤖 **Dynamic AI Prompt Generator**: Automatically generates calibrated visual generation prompts and LLM design briefs from any card definition.
 * 💾 **Local Persistence**: Save your favorite artifacts and bookmarks directly in your browser (`localStorage`).
@@ -76,7 +76,7 @@ visual-thinking-tools/
 ├── index.html                       # Standalone single-page web application (GitHub Pages entrypoint)
 ├── tools.html                       # Master SPA source
 ├── schema.json                      # Formal JSON Schema (Draft 2020-12) validating tool data models
-├── categories.txt                   # Complete 275-artifact taxonomy across 14 categories & 11 stages
+├── categories.txt                   # Complete 360-artifact taxonomy across 28 categories & 11 stages
 ├── genData.txt                      # AI dataset generator prompt & contract
 ├── README.md                        # Project documentation
 ├── LICENSE                          # MIT License
@@ -113,6 +113,12 @@ visual-thinking-tools/
 | **UI/UX** | Information Architecture, Wireframe, User Journey Map, Component Library | Research, Structure, Execution |
 | **Brand** | Logo Construction Grid, Typography System Sheet, Brand Architecture Diagram | Definition, Structure, Validation |
 | **Games** | Game Design Document (GDD), Level Blockout, Skill Tree, UI/HUD Wireframe | Definition, Structure, Validation |
+| **Game Vision** | Game Pillars, Core Gameplay Loop, Player Action Matrix, New Player Experience Map | Ideation, Definition, Structure |
+| **Game Combat** | Enemy Archetype Matrix, Behavior Tree, Boss Phase Diagram, Frame Data Sheet | Definition, Structure, Construction |
+| **Game Levels** | Level Beat Chart, Lock-and-Key Map, Sightline & Cover Map, Puzzle Dependency Chart | Structure, Construction, Validation |
+| **Game Narrative** | World Bible, Quest Design Sheet, Dialogue Tree, Ending Matrix | Definition, Structure, Construction |
+| **Game Economy** | Economy Flow Diagram, XP Curve, Loot Table, Crafting Recipe Matrix | Structure, Construction, Validation |
+| **Game Testing** | Difficulty Curve, Time-to-Kill Chart, Playtest Plan, Death Heatmap | Validation, Construction, Execution |
 | **Infoviz** | Sankey Diagram, Gantt Chart, Heat Map, Process Swimlane Diagram | Structure, Execution, Communication |
 | **Handoff** | Design Spec (Redlines), Asset Manifest, Pipeline Diagram, QA Bug Template | Communication, Structure, Validation |
 | **Sound & Music** | Sound Palette, Foley Cue Sheet, Temp Track Playlist, Leitmotif Chart | Exploration, Definition, Construction |

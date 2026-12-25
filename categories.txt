@@ -1,4 +1,4 @@
-Here's the complete category → subcategory (stage) hierarchy, mapping all 275 titles to their production stage (`s` field: Research, Ideation, Exploration, Selection, Definition, Structure, Narrative, Construction, Execution, Validation, Communication).
+Here's the complete category → subcategory (stage) hierarchy, mapping all 360 titles to their production stage (`s` field: Research, Ideation, Exploration, Selection, Definition, Structure, Narrative, Construction, Execution, Validation, Communication).
 
 ## 1. research
 - **Research**: Reference Sheet, Ethnographic Field Notes, Site Survey Photography, Precedent Study, Teardown/Benchmarking Analysis, Cultural Context Map, Trend Report
@@ -64,10 +64,10 @@ Here's the complete category → subcategory (stage) hierarchy, mapping all 275 
 - **Communication**: Brand Guidelines Deck
 
 ## 10. games
-- **Definition**: Game Design Document (GDD), Game Mechanic Diagram
+- **Definition**: Game Design Document (GDD), Game Mechanic Diagram, Art Bible, Shape Language Guide
 - **Structure**: Level Design Blockout, Minimap/Level Flow Diagram, Skill Tree/Progression Chart
 - **Construction**: UI/HUD Wireframe, Sprite Sheet, Tile Set Sheet
-- **Narrative**: Player Journey Map
+- **Narrative**: Player Journey Map, Color Script
 - **Validation**: Economy Balancing Spreadsheet Diagram, Enemy/NPC Encounter Chart
 - **Communication**: Concept Art Pitch Sheet
 
@@ -159,8 +159,52 @@ Here's the complete category → subcategory (stage) hierarchy, mapping all 275 
 - **Validation**: Risk Register/Risk Matrix, Sprint Retrospective Board, Project Post-Mortem
 - **Communication**: Stakeholder Communication Plan
 
+## 23. game-vision
+- **Research**: Player Motivation Map
+- **Ideation**: Game Concept Document
+- **Selection**: Feature Scope Matrix
+- **Definition**: Game Pillars Sheet, Player Fantasy Statement
+- **Structure**: Core Gameplay Loop Diagram, Player Action Matrix, Game Systems Interaction Matrix
+- **Narrative**: Emotional Pacing Graph, New Player Experience Map
+- **Construction**: Control Scheme Map
+- **Validation**: Risk/Reward Matrix, Challenge vs. Skill Graph, Game Accessibility Matrix
+
+## 24. game-combat
+- **Definition**: Enemy Design Sheet, Combat Triangle Diagram, Status Effect Matrix, Damage Model Sheet, Boss Attack Telegraph Sheet
+- **Structure**: Enemy Archetype Matrix, Combat Flow Diagram, Boss Phase Diagram
+- **Narrative**: Enemy Introduction Schedule
+- **Construction**: Enemy Behavior Tree, Enemy State Machine, Encounter Composition Table, Hitbox/Hurtbox Diagram, Frame Data Sheet, Combat Arena Diagram
+- **Validation**: Ability Counter Matrix
+
+## 25. game-levels
+- **Exploration**: Region & Biome Map
+- **Definition**: Level Metrics Sheet
+- **Structure**: Level Beat Chart, Critical Path Map, Room Connectivity Graph, Lock-and-Key Map, Puzzle Dependency Chart
+- **Construction**: Traversal & Verticality Map, Landmark & Wayfinding Map, Enemy Placement & Spawn Map, Loot & Secrets Map
+- **Validation**: Sightline & Cover Map, Checkpoint & Save Map
+
+## 26. game-narrative
+- **Definition**: Narrative Design Document, World Bible, Quest Design Sheet
+- **Structure**: World Timeline, Faction Relationship Diagram, Character Relationship Map, Quest Dependency Graph, Branching Narrative Map, Choice/Consequence Matrix, Ending Matrix
+- **Construction**: Quest State Diagram, Dialogue Tree, NPC Schedule
+- **Execution**: Cutscene List
+
+## 27. game-economy
+- **Exploration**: Item Synergy & Build Matrix
+- **Selection**: Weapon Comparison Matrix
+- **Definition**: Class & Role Matrix
+- **Structure**: Economy Flow Diagram, XP & Level Curve, Technology & Unlock Tree, Reward Schedule
+- **Construction**: Stat Growth Chart, Loot Table, Item Database Sheet, Crafting Recipe Matrix, Shop & Pricing Matrix
+- **Validation**: Power Curve
+
+## 28. game-testing
+- **Structure**: Difficulty Curve
+- **Construction**: Balance Spreadsheet
+- **Execution**: Asset Production Tracker
+- **Validation**: Time-to-Kill Chart, Enemy Scaling Chart, Win-Rate & Pick-Rate Chart, Playtest Plan, Playtest Questionnaire, Playtest Feedback Matrix, Telemetry Dashboard, Retention & Churn Funnel, Death Heatmap
+
 ---
 
-**Totals**: 22 categories · 275 artifacts · all 11 stages represented in every category where applicable.
+**Totals**: 28 categories · 360 artifacts · all 11 stages represented in every category where applicable.
 
 Want this exported as a structured JSON/JS skeleton (category → stage → array of title stubs) so it's ready to receive the full field data next, or should I start generating complete objects now?

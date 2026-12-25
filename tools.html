@@ -4060,6 +4060,941 @@ const RAW_INITIAL_DATA =[
     "st": "Tabular schedule matrix: columns define Stakeholder Tier (Executive, Team, Client), Information Needs, Channel (Slack, Email, Meeting), Frequency, and Owner.",
     "ex": "Establishing a communication matrix: Executive Sponsors receive monthly dashboard summaries; Core Engineering participates in daily async standups.",
     "img": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=640&h=400&fit=crop"
+  },
+  {
+    "n": "Art Bible",
+    "c": "games",
+    "s": "Definition",
+    "e": "📕",
+    "p": "The reference that fixes a game's visual rules: style, color, materials, lighting and proportions, with right and wrong examples. It lets many artists, or an outsourcer, produce work that looks like one game.",
+    "i": "Game pillars, approved concept art, target platform limits, and camera distance.",
+    "o": "Illustrated guide with rules per asset type, do/don't pairs, and technical limits.",
+    "st": "Chapters by asset type (characters, environments, props, VFX, UI), each pairing a stated rule with approved and rejected images.",
+    "ex": "Ruling that in a paper-craft platformer every edge shows a white cut line and no surface uses a gradient, so new props match without review."
+  },
+  {
+    "n": "Shape Language Guide",
+    "c": "games",
+    "s": "Definition",
+    "e": "🔷",
+    "p": "A sheet assigning meaning to basic shapes so players can read roles from silhouettes alone. It keeps friend, foe and hazard distinct at gameplay distance.",
+    "i": "Character and enemy rosters, game pillars, and gameplay camera distance.",
+    "o": "Shape-to-meaning key with silhouette tests for each faction or role.",
+    "st": "Rows per faction: base shape, meaning, three silhouettes at full size, and the same three at in-game size.",
+    "ex": "Giving healers round forms, tanks squares and assassins triangles, then checking that all nine heroes stay distinct at 64 pixels tall."
+  },
+  {
+    "n": "Color Script",
+    "c": "games",
+    "s": "Narrative",
+    "e": "🌈",
+    "p": "A strip of small color studies showing how palette and light shift across the whole game. It ties mood to story beats and stops neighbouring areas from looking alike.",
+    "i": "Story outline or level list, emotional pacing, and environment concepts.",
+    "o": "One ordered strip of simplified color thumbnails with notes on mood.",
+    "st": "Horizontal sequence of small frames in play order, each reduced to its main color masses, with the story beat captioned beneath.",
+    "ex": "Moving a climbing game from warm valley ochres through grey storm layers to a stark white summit, reserving red for the final shelter."
+  },
+  {
+    "n": "Game Concept Document",
+    "c": "game-vision",
+    "s": "Ideation",
+    "e": "💡",
+    "p": "A one- or two-page summary of what the game is, who it is for and why it is worth making. It gets a team or a publisher to a yes or no before larger documents are written.",
+    "i": "The initial idea, target platform and audience, comparable games, and rough team size.",
+    "o": "Short document covering premise, genre, player goal, hook, audience, platform and scope.",
+    "st": "Single page: one-sentence pitch at the top, then short labelled blocks, with one key image or sketch.",
+    "ex": "Pitching a two-player co-op game about running a night ferry, with the hook that one player can only steer and the other can only see."
+  },
+  {
+    "n": "Game Pillars Sheet",
+    "c": "game-vision",
+    "s": "Definition",
+    "e": "🏛️",
+    "p": "Three to five statements of what the game must always feel like, used to accept or reject features. A pillar only works if it rules something out.",
+    "i": "Game concept, player fantasy, and reference games with notes on what to keep and avoid.",
+    "o": "One page of pillars, each with what it means in play and what it forbids.",
+    "st": "Three to five columns: pillar name on top, one-line meaning, features that support it, and features it rules out.",
+    "ex": "\"Every sound matters\" as a pillar for a stealth game, which rules out constant background music and noisy loot effects."
+  },
+  {
+    "n": "Player Fantasy Statement",
+    "c": "game-vision",
+    "s": "Definition",
+    "e": "🦸",
+    "p": "A short statement of who the player gets to be and what that should feel like. It gives design, art and audio one emotional target.",
+    "i": "Game concept, target audience, and references from film, books or games.",
+    "o": "One statement plus the moments that deliver it and the ones that would break it.",
+    "st": "Central sentence (\"I am...\") surrounded by supporting moments on one side and fantasy-breaking moments on the other.",
+    "ex": "\"I am the only medic the village has\": supported by patients remembering you, broken by a shop that sells instant cures."
+  },
+  {
+    "n": "Core Gameplay Loop Diagram",
+    "c": "game-vision",
+    "s": "Structure",
+    "e": "🔁",
+    "p": "A cycle showing what the player does repeatedly and how each step gives a reason to do the next. It exposes loops that stall, or rewards that feed nothing.",
+    "i": "Main player verbs, rewards, and session length target.",
+    "o": "Nested loop diagram for the moment, the session and the long term.",
+    "st": "Two or three concentric or linked cycles (seconds, minutes, hours), with arrows labelled by what carries over between steps.",
+    "ex": "Explore, find ore, forge a tool, reach deeper caves: the inner loop is digging, the outer loop is each new depth unlocked."
+  },
+  {
+    "n": "Player Action Matrix",
+    "c": "game-vision",
+    "s": "Structure",
+    "e": "🎮",
+    "p": "A grid of everything the player can do against everything it can be done to. Empty cells show verbs with too few uses, and full rows show where depth comes from.",
+    "i": "Mechanics list, object and enemy types, and control scheme.",
+    "o": "Matrix marking the result of each action on each target.",
+    "st": "Rows are player verbs, columns are targets (enemy, object, terrain, ally), and cells state the outcome or stay visibly blank.",
+    "ex": "Finding that Freeze affects enemies only, then letting it work on water and pipes so it also opens routes."
+  },
+  {
+    "n": "Game Systems Interaction Matrix",
+    "c": "game-vision",
+    "s": "Structure",
+    "e": "🕸️",
+    "p": "A grid showing how each game system affects every other one. It reveals isolated systems that could be cut and heavily linked ones that are risky to change.",
+    "i": "List of systems such as combat, crafting, weather and economy, with their rules.",
+    "o": "Square matrix describing the effect of each system on the others.",
+    "st": "The same systems along both axes; rows affect columns, the diagonal is blocked out, and link strength is shaded.",
+    "ex": "Seeing that weather changes farming and travel but not combat, so rain now puts out fire attacks."
+  },
+  {
+    "n": "Control Scheme Map",
+    "c": "game-vision",
+    "s": "Construction",
+    "e": "🕹️",
+    "p": "A layout of every input and what it does in each context. It catches conflicts, hard-to-reach combinations and overloaded buttons.",
+    "i": "Player action list, supported devices, and accessibility needs.",
+    "o": "Annotated device diagram and a table of bindings by context.",
+    "st": "Controller or keyboard drawing with callouts, above a table with inputs as rows and contexts (on foot, vehicle, menu) as columns.",
+    "ex": "Moving Dodge from a stick click to a face button because players must dodge while aiming with both sticks."
+  },
+  {
+    "n": "Risk/Reward Matrix",
+    "c": "game-vision",
+    "s": "Validation",
+    "e": "⚖️",
+    "p": "A plot of player choices by how dangerous they are and how much they pay. It finds options nobody would pick and options everybody will.",
+    "i": "List of choices or strategies, with their costs, failure chances and payoffs.",
+    "o": "2x2 plot with dominated and dominant options flagged.",
+    "st": "Risk on the horizontal axis, reward on the vertical; healthy options follow the diagonal, outliers sit off it.",
+    "ex": "Showing that the safe fishing spot pays as much as the storm route, so nobody sails out, and tripling the storm catch."
+  },
+  {
+    "n": "Player Motivation Map",
+    "c": "game-vision",
+    "s": "Research",
+    "e": "🧲",
+    "p": "A map linking what different players want, such as mastery, discovery or company, to the features that serve them. It shows which audience the game really serves.",
+    "i": "Audience research, playtest interviews, and feature list.",
+    "o": "Map of motivations to features, with unserved motivations marked.",
+    "st": "Motivations as columns, features placed beneath the ones they serve, and gaps left visible.",
+    "ex": "Finding eleven features for collectors and one for social players in a game marketed as something to play with friends."
+  },
+  {
+    "n": "Emotional Pacing Graph",
+    "c": "game-vision",
+    "s": "Narrative",
+    "e": "📈",
+    "p": "A curve of the emotion the player should feel from start to finish. It places relief after tension and stops the peak from arriving too early.",
+    "i": "Story beats, level list, and intended session length.",
+    "o": "Annotated curve with named emotions at key beats.",
+    "st": "Time runs left to right, intensity bottom to top, with beats labelled by emotion and rest sections shaded.",
+    "ex": "Adding a quiet campfire scene between two chases in a horror game because the curve stayed at its peak for forty minutes."
+  },
+  {
+    "n": "Challenge vs. Skill Graph",
+    "c": "game-vision",
+    "s": "Validation",
+    "e": "🌊",
+    "p": "A plot of game challenge against growing player skill, with a band between boredom and anxiety. It checks that difficulty rises with what the player has learned.",
+    "i": "Level list, skills taught per level, and playtest difficulty ratings.",
+    "o": "Plot of levels against the flow band, with outliers marked.",
+    "st": "Skill on the horizontal axis, challenge on the vertical, a diagonal flow band, and one point per level.",
+    "ex": "Level 6 sits well above the band because it needs wall-jumping, which is only taught in Level 7, so the two are swapped."
+  },
+  {
+    "n": "New Player Experience Map",
+    "c": "game-vision",
+    "s": "Narrative",
+    "e": "🚪",
+    "p": "A minute-by-minute map of what a new player sees, learns and feels in the first session. It shows where people get confused or quit before the game gets good.",
+    "i": "Core loop, control scheme, tutorial plan, and first-session playtest notes.",
+    "o": "Timeline of the first session with lessons, feelings and drop-off risks.",
+    "st": "Time in columns; rows for what happens, what is taught, expected feeling, and risk of quitting.",
+    "ex": "Finding that the first real choice arrives at minute 14, and moving it to minute 3."
+  },
+  {
+    "n": "Feature Scope Matrix",
+    "c": "game-vision",
+    "s": "Selection",
+    "e": "✂️",
+    "p": "A sort of features by value to the pillars and cost to build, including things deliberately left out. It settles cuts before the deadline forces them.",
+    "i": "Feature list, game pillars, effort estimates, and release date.",
+    "o": "Prioritised grid plus an explicit list of non-goals.",
+    "st": "2x2 of player value against effort, with a separate Not Doing column giving the reason for each entry.",
+    "ex": "Moving online co-op to Not Doing for a two-person team while keeping photo mode, which is cheap and supports a pillar."
+  },
+  {
+    "n": "Game Accessibility Matrix",
+    "c": "game-vision",
+    "s": "Validation",
+    "e": "♿",
+    "p": "A grid of game features against player needs, showing who is currently blocked and what would fix it. It brings access in while changes are still cheap.",
+    "i": "Control scheme, UI mockups, audio cue list, and accessibility guidelines.",
+    "o": "Matrix of barriers and planned options, ordered by impact.",
+    "st": "Rows are game features, columns are needs (vision, hearing, motor, cognitive), and cells hold the barrier and the option that removes it.",
+    "ex": "A puzzle that relies on red and green runes gets distinct symbols, and a stealth game shows footstep direction on screen."
+  },
+  {
+    "n": "Enemy Archetype Matrix",
+    "c": "game-combat",
+    "s": "Structure",
+    "e": "👾",
+    "p": "A grid comparing enemy types by role, range, speed, toughness and weakness. It shows whether each enemy asks something different of the player.",
+    "i": "Player abilities, game pillars, and early enemy ideas.",
+    "o": "Comparison matrix with duplicated and missing roles flagged.",
+    "st": "Rows are enemy types; columns are role, range, speed, defense, special behavior and counter.",
+    "ex": "Finding three slow melee enemies and nothing that forces movement, then turning one into a charging hunter."
+  },
+  {
+    "n": "Enemy Design Sheet",
+    "c": "game-combat",
+    "s": "Definition",
+    "e": "👹",
+    "p": "A one-page specification of a single enemy: look, behavior, stats, attacks and counterplay. It gives art, animation, code and audio the same target.",
+    "i": "Enemy archetype matrix, player abilities, shape language, and level context.",
+    "o": "One page per enemy with visuals, stats, attack list and intended counter.",
+    "st": "Silhouette and concept on the left; purpose, stats, attacks with timings, tells, weakness and audio notes on the right.",
+    "ex": "A Bog Lurker that hides underwater, shows bubbles 0.8 seconds before it strikes, and is stunned if it hits a shield."
+  },
+  {
+    "n": "Ability Counter Matrix",
+    "c": "game-combat",
+    "s": "Validation",
+    "e": "🛡️",
+    "p": "A grid of player abilities against enemies showing what beats, hurts or fails against what. It exposes tools that solve everything and enemies with a single answer.",
+    "i": "Player ability list, enemy roster, and combat rules.",
+    "o": "Rated matrix with totals per ability and per enemy.",
+    "st": "Enemies as rows, abilities as columns, cells rated on a defined scale such as 0 to 2, and totals on both edges.",
+    "ex": "The fire bomb is the best answer to six of eight enemies, so two of them become resistant to fire."
+  },
+  {
+    "n": "Enemy Behavior Tree",
+    "c": "game-combat",
+    "s": "Construction",
+    "e": "🌳",
+    "p": "A tree of the checks and actions an AI runs to decide what to do. It makes priorities explicit so designers and programmers can discuss the same logic.",
+    "i": "Enemy design sheet, available animations, and sensor rules such as sight and hearing.",
+    "o": "Behavior tree with selectors, sequences, conditions and actions.",
+    "st": "Root at the top; branches ordered left to right by priority, with distinct node shapes for selector, sequence, condition and action.",
+    "ex": "A guard tests in order: flee if health is under 20%, attack if the player is visible, search the last known spot, otherwise patrol."
+  },
+  {
+    "n": "Enemy State Machine",
+    "c": "game-combat",
+    "s": "Construction",
+    "e": "🔀",
+    "p": "A diagram of the states an enemy can be in and what moves it between them. It reveals missing exits, such as an enemy stuck searching forever.",
+    "i": "Enemy design sheet, triggers, and timing values.",
+    "o": "State diagram with labelled transitions.",
+    "st": "Rounded state nodes (Idle, Alert, Attack, Stunned) joined by arrows labelled with trigger and timing.",
+    "ex": "A drone returns from Alert to Patrol after 6 seconds without seeing the player; the diagram showed Stunned had no way out."
+  },
+  {
+    "n": "Enemy Introduction Schedule",
+    "c": "game-combat",
+    "s": "Narrative",
+    "e": "🗓️",
+    "p": "A chart of when each enemy first appears, is practised, and is combined with others. It paces learning and keeps late levels from running out of surprises.",
+    "i": "Enemy roster, level list, and difficulty curve.",
+    "o": "Schedule of introduction, practice and combination per level.",
+    "st": "Levels as columns, enemies as rows, cells marked Introduce, Practise, Combine or Absent.",
+    "ex": "Four new enemies in Level 2 and none in Levels 5 to 8 leads to moving the Sniper and the Mimic later."
+  },
+  {
+    "n": "Encounter Composition Table",
+    "c": "game-combat",
+    "s": "Construction",
+    "e": "⚔️",
+    "p": "A table specifying which enemies make up each fight, in what numbers and waves, and what problem they pose together. It turns a roster into varied fights.",
+    "i": "Enemy archetype matrix, arena layouts, and target difficulty.",
+    "o": "Table of encounters with composition, waves, purpose and difficulty.",
+    "st": "One row per encounter: location, enemies and counts, wave triggers, the player problem posed, and rating.",
+    "ex": "Two shield bearers guarding one healer asks the player to break formation, which neither enemy does alone."
+  },
+  {
+    "n": "Combat Flow Diagram",
+    "c": "game-combat",
+    "s": "Structure",
+    "e": "🥊",
+    "p": "A diagram of the choices and states in a fight: approach, attack, defend, recover, finish. It shows whether combat offers decisions or one repeated answer.",
+    "i": "Player abilities, enemy behaviors, and resource rules such as stamina.",
+    "o": "Flow diagram of combat states and player decisions.",
+    "st": "Cycle of phases with decision points between them, each branch labelled with its cost and payoff.",
+    "ex": "After a parry the player can counter for damage or reposition for safety; before the diagram, countering was always right."
+  },
+  {
+    "n": "Combat Triangle Diagram",
+    "c": "game-combat",
+    "s": "Definition",
+    "e": "🔺",
+    "p": "A diagram of a counter relationship where each option beats one and loses to another. It gives players a rule they can learn and exploit.",
+    "i": "Weapon, unit or attack types, and their intended strengths.",
+    "o": "Relationship diagram with the size of each advantage.",
+    "st": "Three or more nodes in a ring, with arrows pointing from winner to loser and labelled by bonus.",
+    "ex": "Spear beats cavalry, cavalry beats archer, archer beats spear, each dealing 50% more damage to the type it beats."
+  },
+  {
+    "n": "Status Effect Matrix",
+    "c": "game-combat",
+    "s": "Definition",
+    "e": "☠️",
+    "p": "A table defining every status effect, how it stacks, and how effects combine. It prevents contradictory rules and accidental infinite stuns.",
+    "i": "List of effects, damage model, and enemy resistances.",
+    "o": "Effect definitions and a pairwise interaction grid.",
+    "st": "Upper table with duration, stacking, source and cure; lower square grid showing the result of each pair.",
+    "ex": "Wet plus Shock chains to nearby enemies, Wet plus Burn cancels both, and a second Freeze within 5 seconds is ignored."
+  },
+  {
+    "n": "Damage Model Sheet",
+    "c": "game-combat",
+    "s": "Definition",
+    "e": "🧮",
+    "p": "A sheet setting out the damage formula, its inputs and worked results. It lets designers predict outcomes and catch numbers that break at the extremes.",
+    "i": "Stat list, damage types, and target number of hits to kill.",
+    "o": "Formula, variable definitions, worked examples and edge cases.",
+    "st": "Formula at the top, variable table below, then a results grid of attack against defense.",
+    "ex": "With damage = attack x 100 / (100 + armor), 60 attack deals 60 to an unarmored target and 30 to one with 100 armor."
+  },
+  {
+    "n": "Hitbox/Hurtbox Diagram",
+    "c": "game-combat",
+    "s": "Construction",
+    "e": "🎯",
+    "p": "Overlays showing where an attack connects and where a character can be hit, frame by frame. It is how combat is made to feel fair.",
+    "i": "Animation key poses, frame data, and collision rules.",
+    "o": "Annotated pose sheet with colored volumes per frame.",
+    "st": "Row of key frames with attack volumes and vulnerable volumes in two colors, plus dimensions.",
+    "ex": "A sword's hit area extends slightly past the blade while the hero's hurt area is slimmer than the body, so near misses favor the player."
+  },
+  {
+    "n": "Frame Data Sheet",
+    "c": "game-combat",
+    "s": "Construction",
+    "e": "🎞️",
+    "p": "A table of startup, active and recovery frames for every move. It makes speed and punish windows measurable.",
+    "i": "Move list, animation timings, and game frame rate.",
+    "o": "Table of timings, damage and advantage per move.",
+    "st": "One row per move; columns for startup, active, recovery, total, damage and advantage on block.",
+    "ex": "A heavy slash with 18 startup, 4 active and 24 recovery frames totals 46, about 0.77 seconds at 60 frames per second."
+  },
+  {
+    "n": "Boss Phase Diagram",
+    "c": "game-combat",
+    "s": "Structure",
+    "e": "🐉",
+    "p": "A diagram of a boss fight's phases, what triggers each one, and how the problem changes. It keeps a long fight from repeating itself.",
+    "i": "Boss concept, player abilities at that point, and arena layout.",
+    "o": "Phase diagram with triggers, attacks and the new demand in each.",
+    "st": "Health bar across the top divided into phases, with a column below each for attacks, arena changes and the skill tested.",
+    "ex": "At 60% health the kraken floods the arena, turning a dodge fight into one about controlling the remaining platforms."
+  },
+  {
+    "n": "Boss Attack Telegraph Sheet",
+    "c": "game-combat",
+    "s": "Definition",
+    "e": "⚠️",
+    "p": "A table pairing every boss attack with its warning, timing and intended response. It checks that each hit can be read and answered.",
+    "i": "Boss phase diagram, animation plan, and audio cues.",
+    "o": "Table of attacks with tells, reaction window and safe response.",
+    "st": "One row per attack: visual tell, audio tell, warning time, danger area sketch, correct response and punish window.",
+    "ex": "Two attacks share the same raised-arm tell, so the slam gains a ground glow and a low horn."
+  },
+  {
+    "n": "Combat Arena Diagram",
+    "c": "game-combat",
+    "s": "Construction",
+    "e": "🏟️",
+    "p": "A top-down plan of a fight space with cover, hazards, entrances and routes. It tests how the space changes the fight before anything is built.",
+    "i": "Encounter composition, movement and weapon ranges, and level context.",
+    "o": "Scaled plan with positions, ranges and expected movement.",
+    "st": "Top-down plan on a metric grid with symbols for cover, spawns and hazards, plus weapon range circles.",
+    "ex": "Range circles show snipers cover the whole arena from one ledge, so a central wall is added to split the view."
+  },
+  {
+    "n": "Level Beat Chart",
+    "c": "game-levels",
+    "s": "Structure",
+    "e": "🗒️",
+    "p": "A table of all levels with their setting, goal, new mechanic, enemies and mood. It shows the whole game's content on one page and reveals repetition.",
+    "i": "Core loop, story outline, enemy introduction schedule, and mechanics list.",
+    "o": "One-page chart of the full level sequence.",
+    "st": "One row per level; columns for location, objective, new mechanic, enemies, story beat, mood and length.",
+    "ex": "Three snow levels in a row and no new mechanic after Level 7 stand out at once, so two levels are swapped."
+  },
+  {
+    "n": "Level Metrics Sheet",
+    "c": "game-levels",
+    "s": "Definition",
+    "e": "📏",
+    "p": "The fixed measurements levels are built to: jump height, gap width, door size, cover height. It keeps every space playable and consistent.",
+    "i": "Character movement values, camera setup, and weapon ranges.",
+    "o": "Dimensioned reference sheet with safe, hard and impossible values.",
+    "st": "Side-view drawings of each action with dimensions, and a table of comfortable, maximum and impossible values.",
+    "ex": "A running jump clears 4 meters, so normal gaps are 3, challenge gaps 3.75, and anything over 4.5 reads as a barrier."
+  },
+  {
+    "n": "Critical Path Map",
+    "c": "game-levels",
+    "s": "Structure",
+    "e": "🛤️",
+    "p": "A level map showing the required route and how optional paths leave and rejoin it. It checks that players can finish without finding secrets.",
+    "i": "Level layout, objectives, and gates or keys.",
+    "o": "Annotated map separating required from optional space.",
+    "st": "Top-down map with one thick main route, thinner optional branches, and numbered objectives.",
+    "ex": "The map reveals that the only healing item sits on an optional branch, so one is added to the main route before the boss."
+  },
+  {
+    "n": "Room Connectivity Graph",
+    "c": "game-levels",
+    "s": "Structure",
+    "e": "🔗",
+    "p": "A graph of rooms and the connections between them, ignoring size and shape. It tests loops, dead ends and backtracking before drawing a layout.",
+    "i": "Room list, objectives, and intended flow.",
+    "o": "Node graph with door types and direction.",
+    "st": "Nodes for rooms, lines for doors, with one-way, locked and hidden links drawn differently.",
+    "ex": "A mansion with 14 rooms had nine dead ends; adding three links makes loops and gives players escape routes."
+  },
+  {
+    "n": "Lock-and-Key Map",
+    "c": "game-levels",
+    "s": "Structure",
+    "e": "🗝️",
+    "p": "A dependency diagram of every gate and what opens it, whether a key, an ability or a story event. It proves the game cannot be locked into an unwinnable state.",
+    "i": "World layout, ability list, and quest order.",
+    "o": "Dependency graph of gates, keys and reachable areas.",
+    "st": "Areas as nodes, gates on the links labelled with their requirement, and keys shown in the area where they are found.",
+    "ex": "The grapple hook sits behind a gap that needs the grapple hook; the diagram shows the loop and the item moves."
+  },
+  {
+    "n": "Sightline & Cover Map",
+    "c": "game-levels",
+    "s": "Validation",
+    "e": "👁️",
+    "p": "A plan showing what can be seen and shot from key positions, and where cover blocks it. It finds dominant positions and unfair angles.",
+    "i": "Level blockout, weapon ranges, and spawn positions.",
+    "o": "Map overlay of view cones, cover quality and exposed zones.",
+    "st": "Top-down plan with view cones from numbered positions, full and half cover in two styles, and exposed ground shaded.",
+    "ex": "One balcony sees both objectives in a multiplayer map, so a beam blocks its view of the second."
+  },
+  {
+    "n": "Traversal & Verticality Map",
+    "c": "game-levels",
+    "s": "Construction",
+    "e": "🧗",
+    "p": "A side or layered view of how players move through height: climbs, drops, jumps and shortcuts. Top-down maps hide exactly this.",
+    "i": "Level metrics, movement abilities, and level layout.",
+    "o": "Section view with routes marked by ability and direction.",
+    "st": "Vertical section with floors at true height, and routes colored by required ability with arrows for one-way drops.",
+    "ex": "The tower takes four minutes to climb again after a fall, so drop-down ladders are added at each third."
+  },
+  {
+    "n": "Landmark & Wayfinding Map",
+    "c": "game-levels",
+    "s": "Construction",
+    "e": "🗼",
+    "p": "A map of the visual cues that tell players where they are and where to go. It reduces reliance on markers and minimaps.",
+    "i": "Level layout, critical path, and environment concepts.",
+    "o": "Map of landmarks, their visibility, and guiding cues at decisions.",
+    "st": "Top-down map with landmarks, the area each can be seen from, and notes on light, color or lines at each junction.",
+    "ex": "Playtesters got lost at the market crossing, where no landmark was visible, so the clock tower was raised."
+  },
+  {
+    "n": "Enemy Placement & Spawn Map",
+    "c": "game-levels",
+    "s": "Construction",
+    "e": "📍",
+    "p": "A level map of where enemies start, patrol and spawn, and what triggers them. It lets pacing and fairness be reviewed before scripting.",
+    "i": "Level layout, encounter composition table, and sightlines.",
+    "o": "Annotated map of enemies, patrol routes and spawn triggers.",
+    "st": "Top-down map with enemy symbols, facing, patrol lines, trigger zones and wave numbers.",
+    "ex": "A trigger zone spawns enemies behind the player in a dead end, so the spawn moves to the visible doorway."
+  },
+  {
+    "n": "Loot & Secrets Map",
+    "c": "game-levels",
+    "s": "Construction",
+    "e": "💎",
+    "p": "A map of rewards and hidden areas with how each is found. It checks that exploring pays and that supplies arrive before they are needed.",
+    "i": "Level layout, reward schedule, and loot table.",
+    "o": "Map of pickups and secrets with the clue for each.",
+    "st": "Top-down map with icons by reward type, secret areas outlined, and the clue written beside each.",
+    "ex": "All five secrets sit in the first half of the level, so two move later and one gains a cracked-wall clue."
+  },
+  {
+    "n": "Checkpoint & Save Map",
+    "c": "game-levels",
+    "s": "Validation",
+    "e": "💾",
+    "p": "A map of where progress is saved and how much is replayed after failure. It keeps failure from costing more time than it teaches.",
+    "i": "Critical path, encounter list, and difficulty curve.",
+    "o": "Level strip with checkpoints and replay time per section.",
+    "st": "Level drawn as a line with checkpoints, fights and cutscenes, and replay time written above each gap.",
+    "ex": "Dying to the boss means replaying six minutes and an unskippable scene, so a checkpoint is placed at the door."
+  },
+  {
+    "n": "Puzzle Dependency Chart",
+    "c": "game-levels",
+    "s": "Structure",
+    "e": "🧩",
+    "p": "A chart of puzzles and which must be solved before others. It shows where players have several things to try and where one puzzle blocks everything.",
+    "i": "Puzzle list, items, and story gates.",
+    "o": "Directed chart of puzzles, items and bottlenecks.",
+    "st": "Puzzles as nodes flowing downward, with items on the links; wide sections mean choice and narrow ones mean bottlenecks.",
+    "ex": "Act 2 is a single chain of seven puzzles, so three are made parallel to give stuck players something else to do."
+  },
+  {
+    "n": "Region & Biome Map",
+    "c": "game-levels",
+    "s": "Exploration",
+    "e": "🏜️",
+    "p": "A world map of regions with their climate, resources, inhabitants and gameplay identity. It makes each place matter to play as well as to looks.",
+    "i": "World bible, resource list, and enemy roster.",
+    "o": "Regional map with a key describing each biome's gameplay role.",
+    "st": "Map divided into colored regions, with a card per region listing climate, resources, enemies and signature mechanic.",
+    "ex": "The salt desert had its own art but the same play as the plains, so heat now drains water and pushes travel to night."
+  },
+  {
+    "n": "Narrative Design Document",
+    "c": "game-narrative",
+    "s": "Definition",
+    "e": "📖",
+    "p": "The plan for how story is delivered through play: tools, structure, tone and rules. It covers how the story is told, where a script covers what is said.",
+    "i": "Story outline, core loop, game pillars, and production limits.",
+    "o": "Document of delivery methods, structure, voice rules and content budget.",
+    "st": "Sections for premise, story structure, delivery methods, player agency, tone, and a count of lines and scenes.",
+    "ex": "Deciding that a mining game tells its story only through radio chatter and found objects, with no cutscenes and 400 lines in total."
+  },
+  {
+    "n": "World Bible",
+    "c": "game-narrative",
+    "s": "Definition",
+    "e": "🌍",
+    "p": "The authority on a setting's rules, history, cultures and vocabulary. It keeps writers, artists and designers consistent across years of work.",
+    "i": "Game concept, setting ideas, and gameplay rules that need explaining.",
+    "o": "Structured reference with canon facts, open questions and a glossary.",
+    "st": "Sections for world rules, history, places, factions, daily life and glossary, with canon and undecided facts marked.",
+    "ex": "Fixing that magic always costs memory explains the healer's story and stops a quest writer from using it for free."
+  },
+  {
+    "n": "World Timeline",
+    "c": "game-narrative",
+    "s": "Structure",
+    "e": "⏳",
+    "p": "A dated chart of the setting's past and the events of the game. It exposes contradictions and shows what characters could know.",
+    "i": "World bible, character backstories, and main plot.",
+    "o": "Timeline of historical, character and in-game events.",
+    "st": "Horizontal axis with separate tracks for world events, factions and characters, and the start of the game marked.",
+    "ex": "The mentor claims to have fought in a war that ended 20 years before their birth, so the war moves later."
+  },
+  {
+    "n": "Faction Relationship Diagram",
+    "c": "game-narrative",
+    "s": "Structure",
+    "e": "🤝",
+    "p": "A network of the groups in the world and how they feel about each other. It drives who fights, trades and reacts to the player.",
+    "i": "World bible, faction goals, and resources they compete for.",
+    "o": "Relationship map with the cause of each link.",
+    "st": "Faction nodes sized by power, links colored by attitude and labelled with the reason, and arrows where feelings differ.",
+    "ex": "Every faction hates the Empire and nothing else, so a water dispute is added between two of the rebel groups."
+  },
+  {
+    "n": "Character Relationship Map",
+    "c": "game-narrative",
+    "s": "Structure",
+    "e": "💞",
+    "p": "A map of how characters are linked, what they want from each other, and what they hide. It finds isolated characters and untapped conflict.",
+    "i": "Character bibles, plot outline, and faction map.",
+    "o": "Network of characters with labelled two-way relationships.",
+    "st": "Portrait nodes joined by paired arrows, one per direction, each labelled with feeling and motive; secrets drawn dashed.",
+    "ex": "The blacksmith connects to nobody but the player, so she becomes the exiled captain's sister."
+  },
+  {
+    "n": "Quest Design Sheet",
+    "c": "game-narrative",
+    "s": "Definition",
+    "e": "📜",
+    "p": "A one-page specification of a quest: goal, steps, choices, rewards and what makes it worth playing. It catches fetch quests before they are built.",
+    "i": "Narrative design document, location, available characters, and reward schedule.",
+    "o": "One page per quest with steps, variations, rewards and required assets.",
+    "st": "Header with purpose and hook, numbered steps with fail states, then choices, rewards, characters and asset list.",
+    "ex": "A deliver-the-letter quest gains a choice when the player can read the letter and learn it is a warrant."
+  },
+  {
+    "n": "Quest Dependency Graph",
+    "c": "game-narrative",
+    "s": "Structure",
+    "e": "🧵",
+    "p": "A graph of which quests unlock, block or change others. It finds dead content and orders that break the story.",
+    "i": "Quest list, story gates, and world state variables.",
+    "o": "Directed graph of quests with conditions on each link.",
+    "st": "Quests as nodes in columns by act, solid arrows for unlocks and barred arrows for quests that close others.",
+    "ex": "Finishing the harbor quest early locks out a companion quest with no warning, so a notice is added."
+  },
+  {
+    "n": "Quest State Diagram",
+    "c": "game-narrative",
+    "s": "Construction",
+    "e": "🚦",
+    "p": "A state diagram of one quest: not started, active, each step, failed, completed. It makes sure every order of play is handled.",
+    "i": "Quest design sheet, trigger list, and world events.",
+    "o": "State diagram with triggers and handling of unusual orders.",
+    "st": "States left to right, transitions labelled by event, and out-of-order cases drawn in a separate color.",
+    "ex": "The player can kill the bandit leader before meeting the quest giver, so a path from Not Started to Reward is added."
+  },
+  {
+    "n": "Branching Narrative Map",
+    "c": "game-narrative",
+    "s": "Structure",
+    "e": "🌿",
+    "p": "A map of story branches, where they split and where they merge. It shows how much content each choice costs and which paths few players see.",
+    "i": "Plot outline, key choices, and content budget.",
+    "o": "Branch map with merge points and content per path.",
+    "st": "Flow from left to right with choices as diamonds, scenes as boxes, and merges marked; branch size shows amount of content.",
+    "ex": "A choice in Act 1 needs 40 minutes of unique scenes, so the branches merge after one and return as changed dialogue."
+  },
+  {
+    "n": "Dialogue Tree",
+    "c": "game-narrative",
+    "s": "Construction",
+    "e": "💬",
+    "p": "The structure of a conversation with player options, replies, conditions and effects. It checks that choices differ in meaning and that no reply leads nowhere.",
+    "i": "Character voice notes, quest state, and conversation goal.",
+    "o": "Tree of lines with conditions and consequences.",
+    "st": "Nodes for lines, branches for player options, tags for conditions (item, trust) and effects (quest, attitude).",
+    "ex": "All three replies to the guard lead to the same line, so the polite one now saves the bribe."
+  },
+  {
+    "n": "Choice/Consequence Matrix",
+    "c": "game-narrative",
+    "s": "Structure",
+    "e": "🦋",
+    "p": "A table of major choices with their immediate, later and final effects. It checks that promises made to players are kept.",
+    "i": "Branching narrative map, character list, and world state variables.",
+    "o": "Table of choices and effects over time.",
+    "st": "One row per choice option; columns for immediate effect, later effect, ending effect, and how the player finds out.",
+    "ex": "Sparing the smuggler changes nothing after Act 1, so she returns in Act 3 with a boat if she lived."
+  },
+  {
+    "n": "Ending Matrix",
+    "c": "game-narrative",
+    "s": "Structure",
+    "e": "🏁",
+    "p": "A grid of the game's endings against the conditions that lead to each. It catches unreachable endings and combinations with no ending.",
+    "i": "Choice/consequence matrix, main plot, and theme.",
+    "o": "Condition grid covering all combinations, with a default ending.",
+    "st": "Endings as columns and conditions as rows, with required, forbidden and irrelevant marked differently.",
+    "ex": "Two yes-or-no conditions give four combinations but only three endings are written; the missing one gets a default."
+  },
+  {
+    "n": "NPC Schedule",
+    "c": "game-narrative",
+    "s": "Construction",
+    "e": "🕰️",
+    "p": "A timetable of where characters are and what they do through the day. It makes a place feel lived in and keeps key characters reachable.",
+    "i": "Character list, location map, and day length.",
+    "o": "Timetable by character with quest exceptions.",
+    "st": "Hours across the top, characters down the side, colored blocks for location and activity, and notes on overrides.",
+    "ex": "The baker and the only shopkeeper both sleep when most players arrive at night, so the shop gets a night assistant."
+  },
+  {
+    "n": "Cutscene List",
+    "c": "game-narrative",
+    "s": "Execution",
+    "e": "🎬",
+    "p": "An inventory of every non-interactive scene with purpose, length and cost. It keeps cinematics within budget and shows what could be told in play.",
+    "i": "Narrative design document, plot outline, and production budget.",
+    "o": "Table of scenes with length, characters, assets, status and priority.",
+    "st": "One row per scene; columns for trigger, purpose, seconds, characters, technique, skippable, and status.",
+    "ex": "Total length is 38 minutes against a budget for 20, so nine scenes become in-game conversations."
+  },
+  {
+    "n": "Economy Flow Diagram",
+    "c": "game-economy",
+    "s": "Structure",
+    "e": "💧",
+    "p": "A diagram of where resources enter the game, how they convert, and where they leave. It shows the causes of inflation and shortage; a balancing spreadsheet then sets the amounts.",
+    "i": "Currency and resource list, rewards, shops, and crafting rules.",
+    "o": "Flow diagram of sources, stores, converters and sinks.",
+    "st": "Sources on the left, converters in the middle, sinks on the right, with arrow width showing amount per hour.",
+    "ex": "Gold comes from five sources and leaves through one shop, so travel fees and repairs are added as sinks."
+  },
+  {
+    "n": "XP & Level Curve",
+    "c": "game-economy",
+    "s": "Structure",
+    "e": "🪜",
+    "p": "A curve of experience needed for each level and the time it takes. It sets the pace of growth and finds levels that feel endless.",
+    "i": "Target play length, level cap, and XP per activity.",
+    "o": "Table and graph of XP per level and expected hours.",
+    "st": "Level on the horizontal axis; XP required and hours per level plotted as two separate charts, with unlocks marked.",
+    "ex": "At 100 x level XP per level, reaching level 10 from 1 takes 4,500 XP, or 9 hours at 500 XP per hour."
+  },
+  {
+    "n": "Power Curve",
+    "c": "game-economy",
+    "s": "Validation",
+    "e": "💪",
+    "p": "A graph of total player strength over the game against what enemies demand. It shows where players will feel weak, matched or unstoppable.",
+    "i": "Stat growth, equipment tiers, and enemy scaling.",
+    "o": "Two-line graph with intended gaps annotated.",
+    "st": "Progress on the horizontal axis, player power and enemy power as two lines, and unlocks marked as steps.",
+    "ex": "The player jumps ahead at the plasma cutter and stays there for four levels, so enemy armor now starts two levels sooner."
+  },
+  {
+    "n": "Technology & Unlock Tree",
+    "c": "game-economy",
+    "s": "Structure",
+    "e": "🔬",
+    "p": "A tree of what can be unlocked, in what order and at what cost. It turns progress into planning, provided that the branches offer real alternatives.",
+    "i": "Feature and item list, core loop, and progression pace.",
+    "o": "Tree with costs, prerequisites and tiers.",
+    "st": "Tiers as columns from left to right, nodes with icon and cost, and lines for prerequisites; exclusive choices are bracketed.",
+    "ex": "Every route passes through Steel, so an alternative route through Ceramics is added for players avoiding war."
+  },
+  {
+    "n": "Stat Growth Chart",
+    "c": "game-economy",
+    "s": "Construction",
+    "e": "📊",
+    "p": "A table and graph of how each stat grows by level for each class. It keeps classes distinct from the first level to the last.",
+    "i": "Class list, damage model, and level cap.",
+    "o": "Growth values per level and comparison graph.",
+    "st": "Small graphs side by side, one per stat, with one line per class on the same scale.",
+    "ex": "Mage and rogue health meet at level 30, so the rogue gains 6 per level where the mage gains 4."
+  },
+  {
+    "n": "Reward Schedule",
+    "c": "game-economy",
+    "s": "Structure",
+    "e": "🎁",
+    "p": "A plan of when and how often players are rewarded, and with what. It finds long gaps and piles of rewards that cheapen each other.",
+    "i": "Core loop, session length, loot table, and unlock tree.",
+    "o": "Timeline of guaranteed and random rewards.",
+    "st": "Play time across the top, one row per reward type, and gaps longer than the target highlighted.",
+    "ex": "Nothing new is earned between minutes 35 and 70, so a guaranteed map upgrade is placed at minute 50."
+  },
+  {
+    "n": "Loot Table",
+    "c": "game-economy",
+    "s": "Construction",
+    "e": "📦",
+    "p": "A table of what each source can drop, with chances by rarity. It turns the feel of luck into numbers that can be checked.",
+    "i": "Item list, rarity tiers, drop sources, and target time to obtain items.",
+    "o": "Drop chances per source with expected attempts.",
+    "st": "One row per item; columns for source, rarity, chance, quantity, and average attempts, with chances per source adding to 100%.",
+    "ex": "A 2% drop takes 50 tries on average, but about 36% of players still lack it after 50, so a guarantee at 80 is added."
+  },
+  {
+    "n": "Item Database Sheet",
+    "c": "game-economy",
+    "s": "Construction",
+    "e": "🗃️",
+    "p": "The master list of every item with stats, cost, rarity and source. It is the single source used by design, code, art and text.",
+    "i": "Item categories, stat definitions, and naming rules.",
+    "o": "Structured table with one unique ID per item.",
+    "st": "One row per item: ID, name, type, rarity, stats, price, source, icon status, and description.",
+    "ex": "Sorting by source shows 14 weapons that nothing drops or sells, which are then cut or placed."
+  },
+  {
+    "n": "Crafting Recipe Matrix",
+    "c": "game-economy",
+    "s": "Construction",
+    "e": "⚒️",
+    "p": "A grid of recipes against ingredients showing what is needed for what. It finds materials with no use and those everything competes for.",
+    "i": "Item database, resource list, and gathering rates.",
+    "o": "Matrix of quantities with total demand per material.",
+    "st": "Recipes as rows, materials as columns, quantities in the cells, and totals beneath each column.",
+    "ex": "Iron is used by 22 of 25 recipes and amber by one, so amber replaces iron in the lantern recipes."
+  },
+  {
+    "n": "Weapon Comparison Matrix",
+    "c": "game-economy",
+    "s": "Selection",
+    "e": "🗡️",
+    "p": "A side-by-side of weapons by damage, speed, range, cost and special use. It checks that each weapon is the best choice in some situation.",
+    "i": "Weapon list, damage model, and enemy archetypes.",
+    "o": "Comparison grid with the best use of each weapon.",
+    "st": "Weapons as rows, stats as columns with shared scales, and a final column naming the situation where it wins.",
+    "ex": "The short sword has no situation where it wins, so it becomes the only weapon usable while climbing."
+  },
+  {
+    "n": "Item Synergy & Build Matrix",
+    "c": "game-economy",
+    "s": "Exploration",
+    "e": "🧬",
+    "p": "A grid of how items or abilities combine, marking strong, weak and broken pairs. It supports varied builds and finds runaway combinations early.",
+    "i": "Item database, ability list, and status effect matrix.",
+    "o": "Pairwise grid plus a list of named builds.",
+    "st": "Same items on both axes, cells shaded by strength of the pairing, with builds outlined and listed beside it.",
+    "ex": "Double-hit gloves with on-hit healing make a player unkillable, so the healing gains a one-second cooldown."
+  },
+  {
+    "n": "Shop & Pricing Matrix",
+    "c": "game-economy",
+    "s": "Construction",
+    "e": "🏪",
+    "p": "A table of prices by item and tier against what players earn. It keeps purchases meaningful, neither trivial nor out of reach.",
+    "i": "Economy flow, income per hour, and item database.",
+    "o": "Price table with time-to-afford for each item.",
+    "st": "Items as rows; columns for price, tier, resale value, power gained, and minutes of play needed.",
+    "ex": "A 1,200 gold armor at 400 gold per hour takes 3 hours, longer than the act where it is useful, so it drops to 500."
+  },
+  {
+    "n": "Class & Role Matrix",
+    "c": "game-economy",
+    "s": "Definition",
+    "e": "🧙",
+    "p": "A comparison of playable classes by role, strengths, weaknesses and difficulty. It makes sure each class has a reason to exist alone and in a group.",
+    "i": "Player fantasy, ability list, and party size.",
+    "o": "Matrix of roles with overlaps and gaps marked.",
+    "st": "Classes as rows; columns for role, range, resource, strengths, weakness, difficulty, and best partner.",
+    "ex": "Two of five classes are ranged damage and none can protect others, so the engineer becomes a shield builder."
+  },
+  {
+    "n": "Balance Spreadsheet",
+    "c": "game-testing",
+    "s": "Construction",
+    "e": "🧾",
+    "p": "A linked workbook of all tunable values and the results they produce. It lets a designer change one number and see its effects everywhere.",
+    "i": "Damage model, stats, item and enemy lists, and target values.",
+    "o": "Workbook with inputs, calculations and checks separated.",
+    "st": "Tabs for inputs, enemies, weapons and results; editable cells in one color, formulas in another, and out-of-range results flagged.",
+    "ex": "Raising base health from 100 to 120 turns three time-to-kill cells red before anyone plays a build."
+  },
+  {
+    "n": "Difficulty Curve",
+    "c": "game-testing",
+    "s": "Structure",
+    "e": "🎢",
+    "p": "A graph of intended difficulty across levels, compared with what testers report. It places peaks, breathers and the final climb on purpose.",
+    "i": "Level list, enemy introduction schedule, and playtest ratings.",
+    "o": "Graph of intended and measured difficulty with notes.",
+    "st": "Levels in order on the horizontal axis, difficulty on a defined 1 to 10 scale, intended and measured as two lines.",
+    "ex": "Level 4 is meant to be a breather at 4 but testers rate it 7, because its timer was carried over from Level 3."
+  },
+  {
+    "n": "Time-to-Kill Chart",
+    "c": "game-testing",
+    "s": "Validation",
+    "e": "⏱️",
+    "p": "A grid of how long each weapon takes to defeat each enemy. It turns the feel of combat into seconds that can be compared with a target.",
+    "i": "Weapon damage and fire rate, enemy health and armor, and target range.",
+    "o": "Heat grid of seconds with out-of-target cells marked.",
+    "st": "Weapons as rows, enemies as columns, seconds in the cells, and shading by distance from the target.",
+    "ex": "A rifle dealing 20 damage 5 times per second needs 5 hits for 100 health: 0.8 seconds, because the first shot lands at zero."
+  },
+  {
+    "n": "Enemy Scaling Chart",
+    "c": "game-testing",
+    "s": "Validation",
+    "e": "🦖",
+    "p": "A graph of enemy health and damage by level against player growth. It prevents enemies that only become slower to kill.",
+    "i": "Enemy stats, player stat growth, and level list.",
+    "o": "Graph and table of scaling with hits-to-kill per level.",
+    "st": "Level on the horizontal axis, with separate small charts for health, damage, and hits needed to kill.",
+    "ex": "Hits to kill an ordinary soldier rise from 3 to 11 by the last level, so health growth is halved and new attacks are added."
+  },
+  {
+    "n": "Win-Rate & Pick-Rate Chart",
+    "c": "game-testing",
+    "s": "Validation",
+    "e": "🥇",
+    "p": "A scatter of how often each character or weapon is chosen against how often it wins. It separates what is strong from what is merely popular.",
+    "i": "Match data by character, skill bracket and version, with sample sizes.",
+    "o": "Scatter plot with outliers and suggested action.",
+    "st": "Pick rate on the horizontal axis, win rate on the vertical, a line at 50% wins, and point size showing matches played.",
+    "ex": "A hero with a 57% win rate but a 2% pick rate is strong in the hands of specialists, so its controls are reviewed before its damage."
+  },
+  {
+    "n": "Playtest Plan",
+    "c": "game-testing",
+    "s": "Validation",
+    "e": "🧪",
+    "p": "A plan stating what a playtest must answer, with whom and how. It stops sessions from producing opinions that change no decision.",
+    "i": "Current build, open design questions, and target audience.",
+    "o": "One-page plan with questions, participants, tasks and measures.",
+    "st": "Header with goal and build, then a table of question, method, measure, and the decision each answer will lead to.",
+    "ex": "Asking whether players understand the light meter unaided: six new players, no hints, and a redesign if two or more miss it."
+  },
+  {
+    "n": "Playtest Questionnaire",
+    "c": "game-testing",
+    "s": "Validation",
+    "e": "📝",
+    "p": "A short set of neutral questions asked in the same way to every tester. It makes answers comparable across sessions and builds.",
+    "i": "Playtest plan, features under test, and session length.",
+    "o": "Question sheet with rating scales and open questions.",
+    "st": "Background first, then what they remember, then rated statements on one scale, with leading questions avoided.",
+    "ex": "\"What were you trying to do in the cave?\" replaces \"Was the cave confusing?\", which suggested its own answer."
+  },
+  {
+    "n": "Playtest Feedback Matrix",
+    "c": "game-testing",
+    "s": "Validation",
+    "e": "🗂️",
+    "p": "A table grouping what testers did and said by issue, frequency and severity. It separates one loud opinion from a pattern.",
+    "i": "Session notes, recordings, and questionnaire answers.",
+    "o": "Ranked list of issues with evidence and next step.",
+    "st": "Issues as rows, testers as columns with marks, then count, severity, likely cause and action.",
+    "ex": "Five of six testers missed the crouch prompt while one disliked the music, so the prompt is fixed first."
+  },
+  {
+    "n": "Telemetry Dashboard",
+    "c": "game-testing",
+    "s": "Validation",
+    "e": "📡",
+    "p": "A view of what players actually do, built from events recorded by the game. It answers set questions, such as where players stop, at a scale no playtest can reach.",
+    "i": "Questions to answer, event list, and player consent and privacy rules.",
+    "o": "Event plan and dashboard with one chart per question.",
+    "st": "Row of headline numbers, then one chart per question, with filters for version, platform and new or returning players.",
+    "ex": "Average session time looked healthy, but the split showed that new players leave after 8 minutes."
+  },
+  {
+    "n": "Retention & Churn Funnel",
+    "c": "game-testing",
+    "s": "Validation",
+    "e": "🫗",
+    "p": "A chart of how many players reach each step or return each day. It shows where players are lost, so work goes to the leak that matters.",
+    "i": "Telemetry of key steps, install dates, and version history.",
+    "o": "Funnel of progress steps plus return curve by day.",
+    "st": "Bars from install to each milestone with the share lost between them, beside a line of return rate by day.",
+    "ex": "Of 1,000 installs, 900 start the tutorial and 540 finish it: 40% of starters are lost there, the largest single drop."
+  },
+  {
+    "n": "Death Heatmap",
+    "c": "game-testing",
+    "s": "Validation",
+    "e": "💀",
+    "p": "A level map shaded by where players die, with causes. It shows unfair spots and unintended hazards at a glance.",
+    "i": "Position and cause of deaths from telemetry or tests, and the level map.",
+    "o": "Heat overlay on the map with clusters explained.",
+    "st": "Top-down map with density shading, a scale with counts, and callouts for the main clusters.",
+    "ex": "A dense cluster at a harmless-looking ledge turns out to be a camera change that hides the edge."
+  },
+  {
+    "n": "Asset Production Tracker",
+    "c": "game-testing",
+    "s": "Execution",
+    "e": "🏗️",
+    "p": "A table of every asset with owner, stage, estimate and blockers. It shows whether the remaining content fits the remaining time.",
+    "i": "Asset list from level and character designs, team capacity, and milestones.",
+    "o": "Status table with totals by type and stage.",
+    "st": "One row per asset; columns for type, owner, stage (concept, model, texture, in game), estimate, actual, and blocker.",
+    "ex": "Props take 1.5 days each against an estimate of 1, so 40 remaining props need 60 days instead of 40."
   }
 ]
 ;
@@ -4069,13 +5004,22 @@ const ORIGINAL_DATA = JSON.parse(JSON.stringify(RAW_INITIAL_DATA));
 let DATA = JSON.parse(JSON.stringify(RAW_INITIAL_DATA));
 
 // Load user-added custom cards
+// Saved edits are keyed by a card's original name, so adding built-in cards never moves them.
+const CARD_KEYS = DATA.map(d => d.n);
+
 function loadCustomCards() {
   try {
     const customCards = JSON.parse(localStorage.getItem("vt-custom-cards") || "[]");
     if (Array.isArray(customCards) && customCards.length) {
       customCards.forEach(c => {
-        if (c && c.n && !DATA.some(d => d.n === c.n)) {
+        if (!c || !c.n) return;
+        const existing = CARD_KEYS.indexOf(c.n);
+        if (existing >= 0) {
+          // A built-in card now has this name: keep the user's version.
+          Object.assign(DATA[existing], c);
+        } else {
           DATA.push(c);
+          CARD_KEYS.push(c.n);
         }
       });
     }
@@ -4084,14 +5028,31 @@ function loadCustomCards() {
   }
 }
 
+// Edits used to be keyed by list position, when there were 275 built-in cards.
+function migrateCardOverrides() {
+  if (localStorage.getItem("vt-overrides-version") === "2") return;
+  const LEGACY_COUNT = 275;
+  const old = JSON.parse(localStorage.getItem("vt-card-overrides") || "{}");
+  const names = RAW_INITIAL_DATA.slice(0, LEGACY_COUNT).map(d => d.n);
+  JSON.parse(localStorage.getItem("vt-custom-cards") || "[]").forEach(c => {
+    if (c && c.n && !names.includes(c.n)) names.push(c.n);
+  });
+  const next = {};
+  Object.entries(old).forEach(([id, fields]) => {
+    if (names[+id]) next[names[+id]] = fields;
+  });
+  localStorage.setItem("vt-card-overrides", JSON.stringify(next));
+  localStorage.setItem("vt-overrides-version", "2");
+}
+
 // Apply saved card modifications from localStorage
 function loadSavedCardOverrides() {
   try {
+    migrateCardOverrides();
     const overrides = JSON.parse(localStorage.getItem("vt-card-overrides") || "{}");
-    Object.entries(overrides).forEach(([id, customFields]) => {
-      if (DATA[+id]) {
-        Object.assign(DATA[+id], customFields);
-      }
+    Object.entries(overrides).forEach(([key, customFields]) => {
+      const id = CARD_KEYS.indexOf(key);
+      if (id >= 0) Object.assign(DATA[id], customFields);
     });
   } catch(e) {
     console.warn("Could not load card overrides", e);
@@ -4124,7 +5085,13 @@ const CATS = {
   campaign:              {n:"Campaign",                c:"#bf360c", tint:"#fbe9e7"},
   finance:               {n:"Finance & Business",      c:"#2e7d32", tint:"#e8f5e9"},
   "competitor-analysis": {n:"Competitor Analysis",    c:"#283593", tint:"#e8eaf6"},
-  project:               {n:"Project Management",      c:"#5d4037", tint:"#efebe9"}
+  project:               {n:"Project Management",      c:"#5d4037", tint:"#efebe9"},
+  "game-vision":         {n:"Game Vision & Core Loop", c:"#6200ea", tint:"#ede7f6"},
+  "game-combat":         {n:"Game Combat & Enemies", c:"#d50000", tint:"#ffebee"},
+  "game-levels":         {n:"Game Level Design", c:"#00838f", tint:"#e0f7fa"},
+  "game-narrative":      {n:"Game Narrative & Quests", c:"#ad1457", tint:"#fce4ec"},
+  "game-economy":        {n:"Game Progression & Economy", c:"#ef6c00", tint:"#fff3e0"},
+  "game-testing":        {n:"Game Balance & Testing", c:"#558b2f", tint:"#f1f8e9"}
 };
 const STAGES = ["Research","Ideation","Exploration","Selection","Definition","Structure","Narrative","Construction","Execution","Validation","Communication"];
 
@@ -4583,15 +5550,18 @@ async function loadComponent(name, slotId) {
 
 /* ============ IMAGE FALLBACK ============ */
 window.ph = img => {
-  const n = (img.dataset.n||"ARTIFACT").toUpperCase().slice(0,24);
+  const name = (img.dataset.n||"Artifact").slice(0,60);
+  const size = Math.min(34, Math.floor(1000 / name.length));
+  const n = name.replace(/&/g,"&amp;").replace(/</g,"&lt;");
   const c = img.dataset.c || "#e8eaed";
   const e = img.dataset.e || "🎨";
   img.onerror = null;
   img.src = "data:image/svg+xml," + encodeURIComponent(
     `<svg xmlns='http://www.w3.org/2000/svg' width='640' height='400'>
-      <rect width='640' height='400' fill='${c}'/>
+      <rect width='640' height='400' fill='#fff'/>
+      <rect width='640' height='400' fill='${c}' fill-opacity='.16'/>
       <text x='320' y='200' font-size='100' text-anchor='middle'>${e}</text>
-      <text x='320' y='280' font-size='28' font-family='Google Sans,Arial' font-weight='500' text-anchor='middle' fill='#202124'>${n}</text>
+      <text x='320' y='280' font-size='${size}' font-family='Google Sans,Arial' font-weight='500' text-anchor='middle' fill='#202124'>${n}</text>
     </svg>`
   );
 };
@@ -4871,7 +5841,7 @@ function saveEditedCard() {
 
   try {
     const overrides = JSON.parse(localStorage.getItem("vt-card-overrides") || "{}");
-    overrides[id] = updated;
+    overrides[CARD_KEYS[id]] = updated;
     localStorage.setItem("vt-card-overrides", JSON.stringify(overrides));
   } catch(e) {
     console.warn("Could not save card overrides", e);
@@ -4898,7 +5868,7 @@ function resetCardToDefault() {
 
     try {
       const overrides = JSON.parse(localStorage.getItem("vt-card-overrides") || "{}");
-      delete overrides[id];
+      delete overrides[CARD_KEYS[id]];
       localStorage.setItem("vt-card-overrides", JSON.stringify(overrides));
     } catch(e) {}
 
@@ -5005,6 +5975,7 @@ function submitJsonCards() {
       Object.assign(DATA[existingIndex], card);
     } else {
       DATA.push(card);
+      CARD_KEYS.push(card.n);
       customCards.push(card);
     }
   });
