@@ -35,6 +35,40 @@ Every artifact in the catalog is paired with:
 
 ---
 
+## 🔌 Use It in Your AI Coding Agent
+
+The catalog also ships as two agent skills:
+
+| Skill | Ask for | You get |
+| :--- | :--- | :--- |
+| `visual-artifact` | "Make a user journey map for this app", "Which diagram should I use to compare enemy types?" | The right artifact type, made with your content and saved as Markdown, Mermaid, SVG or HTML |
+| `project-blueprint` | "What do I need to design before building my indie game?" | A short, ordered checklist of artifacts with dependencies and checkpoints |
+
+**Claude Code**
+
+```
+/plugin marketplace add rachidd31/visual-thinking-tools
+/plugin install visual-thinking@visual-thinking-tools
+```
+
+**Google Antigravity** (CLI)
+
+```bash
+agy plugin install https://github.com/rachidd31/visual-thinking-tools
+```
+
+**Codex, Cursor, Gemini CLI and other agents that read `SKILL.md`**
+
+```bash
+npx skills add rachidd31/visual-thinking-tools
+```
+
+Or copy the folders in `skills/` to your project's `.agents/skills/` (Antigravity and others) or `.claude/skills/` (Claude Code).
+
+The reference files inside the skills are generated from the data in `index.html`. After changing it, run `node scripts/build-skills.mjs`.
+
+---
+
 ## 📁 Repository Structure
 
 ```
@@ -47,6 +81,11 @@ visual-thinking-tools/
 ├── README.md                        # Project documentation
 ├── LICENSE                          # MIT License
 ├── .gitignore                       # Git ignore definitions
+│
+├── .claude-plugin/                  # Claude Code plugin and marketplace manifests
+├── .antigravity-plugin/             # Google Antigravity plugin manifest
+├── skills/                          # Agent skills: visual-artifact, project-blueprint
+├── scripts/build-skills.mjs         # Regenerates the skills' catalog from index.html
 │
 └── components/                      # Modular HTML UI components
     ├── hero.html                    # Top hero banner component
