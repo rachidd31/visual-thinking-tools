@@ -2,9 +2,10 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "visual-thinking",
   "displayName": "Visual Thinking Toolkit",
-  "version": "0.2.0",
-  "description": "Pick, create and sequence visual thinking artifacts (boards, matrices, flows, maps, curves, sheets) from a catalog of 450 production-grade types.",
+  "version": "0.3.0",
+  "description": "Turn any goal into a visual guide: eight small questions, one picture each, ending in what to do today. Plus a catalog of 450 visual thinking tools.",
   "suggestedPrompts": [
+    "Break this goal into small pictures: open a small café",
     "Which visual artifact should I use to compare our enemy types?",
     "Make a user journey map for this app",
     "Plan the design artifacts for my indie game, in order"

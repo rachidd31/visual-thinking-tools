@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generates each skill's catalog references from assets/catalog.js.
+// Generates each skill's catalog references from assets/catalog.js, and copies the guide framework.
 //   node scripts/build-skills.mjs           write the files
 //   node scripts/build-skills.mjs --check   exit 1 if they are out of date
 // Every skill gets its own copy because skills can be installed one at a time.
@@ -50,6 +50,13 @@ files.set("index.md", index);
 
 const check = process.argv.includes("--check");
 const stale = [];
+// The guide skill carries the framework and the look of its pictures, so it works on its own.
+for (const [from, to] of [["assets/frame.js", "frame.cjs"], ["assets/scenes.css", "scenes.css"]]) {
+  const text = readFileSync(join(root, from), "utf8"), path = join(root, "skills/visual-guide/scripts", to);
+  if (existsSync(path) && readFileSync(path, "utf8") === text) continue;
+  stale.push(relative(root, path));
+  if (!check) writeFileSync(path, text);
+}
 for (const skill of SKILLS) {
   const dir = join(root, "skills", skill, "references");
   mkdirSync(dir, { recursive: true });

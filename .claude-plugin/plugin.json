@@ -1,7 +1,7 @@
 {
   "name": "visual-thinking",
-  "version": "0.2.0",
-  "description": "Pick, create and sequence visual thinking artifacts (boards, matrices, flows, maps, curves, sheets) from a catalog of 450 production-grade types.",
+  "version": "0.3.0",
+  "description": "Turn any goal into a visual guide: eight small questions, one picture each, ending in what to do today. Plus a catalog of 450 visual thinking tools.",
   "author": { "name": "rachidd31", "url": "https://github.com/rachidd31" },
   "homepage": "https://rachidd31.github.io/visual-thinking-tools/",
   "repository": "https://github.com/rachidd31/visual-thinking-tools",
