@@ -80,7 +80,7 @@
     $("#ask").textContent = s.ask;
     $("#credit").innerHTML = s.credit || (i === 0 ? `Follow the red. It is ${p.red} in every picture.` : "");
     $("#prev").disabled = i === 0;
-    $("#next").textContent = i < p.steps.length - 1 ? `Next: ${p.steps[i + 1].name.toLowerCase()}` : "Pick another path";
+    $("#next").textContent = i < p.steps.length - 1 ? `Next: ${p.steps[i + 1].name.toLowerCase()}` : "Now do your own";
     $("#play").hidden = !s.play && !s.sound; label();
     const f = $("#film"); f.hidden = !s.film; showing = false; f.setAttribute("aria-pressed", "false");
     if (s.film) f.innerHTML = `<img src="${s.film.src}" width="1280" height="692" alt=""><span><b>In ${s.film.name}</b>${s.film.why}</span>`;
@@ -113,7 +113,7 @@
     if (!path) return;
     const s = path.steps[at + by];
     if (s) location.hash = link(path, s);
-    else if (by > 0) location.hash = "";
+    else if (by > 0) location.href = "guide.html";
   }
 
   function setTheme(t) {
@@ -127,6 +127,7 @@
   build();
   route(true);
   addEventListener("hashchange", () => route(false));
+  $("#goalform").addEventListener("submit", e => { e.preventDefault(); const t = $("#goal").value.trim(); if (t) location.href = "guide.html#new=" + encodeURIComponent(t); });
   $("#home").addEventListener("click", e => { e.preventDefault(); location.hash = ""; });
   $("#jump").addEventListener("click", e => { const b = e.target.closest("button"); if (b) document.getElementById(b.dataset.to).scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" }); });
   $("#next").addEventListener("click", () => go(1));

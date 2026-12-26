@@ -52,18 +52,24 @@
 .strip a[aria-current] .mini { outline: 3px solid var(--red); }
 .strip span:last-child { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-@media (max-width: 900px) {
+/* Long groups need a row of their own before the window gets this narrow. */
+@media (max-width: 1300px) {
   .reader .bar { flex-wrap: wrap; }
   .reader .brand { margin-right: auto; }
   .reader .tabs[hidden] + .btn { margin-left: 0; }
   .tabs { order: 2; flex: 1 0 100%; margin: 0; overflow-x: auto; scrollbar-width: none; }
   .tabs a:first-child { padding-left: 0; }
+  .now { grid-template-columns: minmax(15rem, 1fr) minmax(0, calc((100dvh - 20rem) * 1.6)); }
+}
+@media (max-width: 900px) {
   .now { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: stretch; gap: 1.1rem; }
   #ask { max-width: none; font-size: 1.15rem; margin-top: .4rem; }
   .go { margin-top: 1rem; }
   .strip li { flex: 0 0 7rem; }
 }
 @media (max-width: 560px) {
+  .brand .long { display: none; }
+  .reader .bar { gap: .2rem; }
   #path { padding-inline: 0; }
   #picture { border-radius: 0; }
   .say, .strip { padding-inline: 1rem; }
@@ -82,11 +88,17 @@
 .still img { width: 100%; height: auto; display: block; }
 .still figcaption { color: #c9d3e6; font-size: .8rem; padding: .4rem .8rem; }
 
+.hello .goalform { display: grid; gap: .6rem; margin-top: 1.4rem; }
+.hello .goalform input { min-width: 0; font-size: 1.15rem; padding: .7rem .9rem; background: var(--sheet); border: 2px solid var(--graphite); border-radius: 8px; }
+.hello .goalform input::placeholder { color: var(--soft); opacity: .75; }
+.hello .goalform .btn { padding: .7rem 1rem; }
+.hello .or { font-weight: 600; font-size: 1rem; margin-top: 2rem; }
+.hello .or + .jump { margin-top: .7rem; }
 .hello p { font-size: 1.25rem; line-height: 1.4; color: var(--soft); margin-top: 1rem; max-width: 24ch; }
 
 /* Start: the question stays on the left while the three groups scroll past. */
 @media (min-width: 901px) {
   #start:not([hidden]) { display: grid; grid-template-columns: minmax(15rem, 1fr) minmax(0, 3.4fr); gap: 2.5rem; align-items: start; }
-  .hello { position: sticky; top: 24vh; }
+  .hello { position: sticky; top: 16vh; }
   #start .goals { margin-top: 0; }
 }

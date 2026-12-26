@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your guide | Visual Thinking Tools</title>
+<meta name="description" content="Write one goal and break it into small pictures: why, what, which, how, when, how much, what if, and what to do today.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d2a44'/%3E%3Cpath d='M7 25C14 25 13 9 19 9s4 7 6 7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='19' cy='9' r='4' fill='%23e2364a'/%3E%3C/svg%3E">
+<script>
+  try { const t = localStorage.getItem("vt-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/scenes.css">
+<link rel="stylesheet" href="assets/reader.css">
+<link rel="stylesheet" href="assets/guide.css">
+</head>
+<body class="reader guide">
+<header class="bar">
+  <a class="brand" href="./">Visual Thinking<span class="long"> Tools</span></a>
+  <a class="btn" href="guide.html">Your guides</a>
+  <button class="btn icon" id="themeBtn" aria-label="Switch to dark theme"></button>
+</header>
+
+<main id="list" hidden>
+  <h1>What do you want to do?</h1>
+  <form class="goalform" id="goalform">
+    <input id="goal" maxlength="60" placeholder="Move to a new home" aria-label="Your goal" autocomplete="off" required>
+    <button class="btn solid">Break it down</button>
+  </form>
+  <p class="note" id="note" role="status"></p>
+  <section id="mine" hidden><h2>Your guides</h2><div class="tiles" id="mytiles"></div><p class="note">They are saved only in this browser. Use "Copy link" to keep one or share it.</p></section>
+</main>
+
+<main id="edit" hidden>
+  <p class="crumb" id="crumb"></p>
+  <div class="now">
+    <div class="say">
+      <h1 id="question" tabindex="-1"></h1>
+      <p class="hint" id="hint"></p>
+      <textarea id="lines" rows="5" spellcheck="true" aria-labelledby="question" aria-describedby="hint warn"></textarea>
+      <p class="note" id="warn" role="status"></p>
+      <div class="go">
+        <button class="btn line" id="prev">Back</button>
+        <button class="btn solid" id="next"></button>
+      </div>
+    </div>
+    <div class="stagebox">
+      <div id="picture"></div>
+      <div class="under"><p class="note" id="tip"></p><button class="btn line" id="deeper" hidden></button></div>
+    </div>
+  </div>
+  <ol class="strip" id="strip"></ol>
+</main>
+
+<main id="whole" hidden>
+  <p class="crumb" id="crumb2"></p>
+  <h1 id="title" tabindex="-1"></h1>
+  <div class="go">
+    <button class="btn solid" id="copy">Copy link</button>
+    <button class="btn line" id="help">Fill in with an AI</button>
+    <button class="btn line" id="print">Print</button>
+    <button class="btn danger" id="drop">Delete</button>
+  </div>
+  <p class="note" id="said" role="status"></p>
+  <div class="note" id="guesses" hidden></div>
+  <div class="sheets" id="sheets"></div>
+</main>
+
+<dialog class="ai" id="ai" aria-labelledby="aihead">
+  <form method="dialog">
+    <h2 id="aihead">Let an AI fill in the rest</h2>
+    <p>1. Copy this request and paste it into Claude, ChatGPT or any other AI chat.</p>
+    <button type="button" class="btn solid" id="copyask">Copy the request</button>
+    <label for="answer">2. Answer its questions. Then paste its last reply here.</label>
+    <textarea id="answer" rows="6"></textarea>
+    <p class="note" id="aiwarn" role="status">Your own lines stay as they are.</p>
+    <div class="go"><button type="button" class="btn solid" id="draw">Draw it</button><button class="btn line">Close</button></div>
+  </form>
+</dialog>
+
+<script src="assets/frame.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Visual Thinking Tools
 
-> **See the picture you need at each stage, from the first idea to the finished work.**
+> **Write one goal. Break it into small pictures. Know what to do today.**
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-4285F4?style=for-the-badge&logo=google-chrome)](https://rachidd31.github.io/visual-thinking-tools/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg?style=for-the-badge)](LICENSE)
@@ -9,6 +9,32 @@
 ---
 
 ## The idea
+
+A goal is hard to start because it is one big thing. This project breaks it into eight small questions, and each question has one shape that answers it:
+
+| Question | Picture | What you get |
+| :--- | :--- | :--- |
+| **Why** do you want it? | A ladder of "why?" | The real reason |
+| **What** is it made of? | A tree of parts | Nothing forgotten |
+| **Which** way will you go? | A table of options | One choice |
+| **How**: what comes first, and then? | A chain of steps | An order |
+| **When** does it happen? | A timeline | Dates |
+| **How much** does it cost you? | Bars | The big cost, and what you don't know yet |
+| **What if** it goes wrong? | If, then | A plan for the likely problems |
+| **Today**: what can you do now? | A short checklist | A first step under half an hour |
+
+Three rules keep it simple:
+
+1. **Seven things at most in one picture.** If a piece is still too big, break it down into a guide of its own.
+2. **One red thing in each picture.** It is the piece that matters most.
+3. **A gap stays a gap.** A number nobody knows is drawn as a "?", never invented.
+
+You can use it in two ways, and a guide made in one opens in the other:
+
+* **On the site**: write a goal on the [home page](https://rachidd31.github.io/visual-thinking-tools/). Your lines become the pictures while you type. Guides are saved in your browser, and "Copy link" puts the whole guide inside a link. "Fill in with an AI" gives you a request to paste into any AI chat.
+* **With an agent**: the `visual-guide` skill asks a few questions, fills in the pieces, checks its own work and gives you the pictures.
+
+## The examples
 
 A good project moves forward one picture at a time. A developer draws a class diagram, then a sequence diagram. An animator draws thumbnails, a storyboard, then key poses. Each picture answers one question, and everyone can see where the work is now.
 
@@ -31,10 +57,11 @@ Every picture is a finished example with real content, never a placeholder. Move
 
 ## 🔌 Use It in Your AI Coding Agent
 
-The catalog also ships as two agent skills:
+The framework and the catalog ship as three agent skills:
 
 | Skill | Ask for | You get |
 | :--- | :--- | :--- |
+| `visual-guide` | "Break this down for me: I want to open a small café", "Help me plan my move, visually" | Your goal as small pictures, one page you can open and print, and a link to keep editing on the site |
 | `visual-artifact` | "Make a user journey map for this app", "Which diagram should I use to compare enemy types?" | The right artifact type, made with your content and saved as Markdown, Mermaid, SVG or HTML |
 | `project-blueprint` | "What do I need to design before building my indie game?" | A short, ordered checklist of artifacts with dependencies and checkpoints |
 
@@ -59,6 +86,8 @@ npx skills add rachidd31/visual-thinking-tools
 
 Or copy the folders in `skills/` to your project's `.agents/skills/` (Antigravity and others) or `.claude/skills/` (Claude Code).
 
+In Claude Code you can also run the whole session as the agent: `claude --agent visual-thinking:visual-thinker`.
+
 The reference files inside the skills are generated from `assets/catalog.js`. After changing it, run `node scripts/build-skills.mjs`.
 
 ---
@@ -67,9 +96,12 @@ The reference files inside the skills are generated from `assets/catalog.js`. Af
 
 ```
 visual-thinking-tools/
-├── index.html                # The paths (GitHub Pages entry point)
+├── index.html                # Start: your goal, or a finished example
+├── guide.html                # Your own guide
 ├── tools.html                # All 450 tools
 ├── assets/
+│   ├── frame.js              # The framework: eight questions, their pictures and the checks
+│   ├── guide.js, guide.css   # The page where you write your guide
 │   ├── paths.js              # The steps of each path
 │   ├── scenes.js             # Draws every picture and the playable shot
 │   ├── scenes-learn.js       # Pictures for math, biology, space, history, data and writing
@@ -86,7 +118,8 @@ visual-thinking-tools/
 │   ├── film/                 # Public-domain film pictures
 │   ├── anime/                # Studio Ghibli stills, see Picture credits
 │   └── fonts/                # Mona Sans (SIL Open Font License)
-├── skills/                   # Agent skills: visual-artifact, project-blueprint
+├── skills/                   # Agent skills: visual-guide, visual-artifact, project-blueprint
+├── agents/                   # The visual-thinker agent for Claude Code
 ├── scripts/build-skills.mjs  # Regenerates the skills' catalog from assets/catalog.js
 ├── .claude-plugin/           # Claude Code plugin and marketplace manifests
 ├── .antigravity-plugin/      # Google Antigravity plugin manifest

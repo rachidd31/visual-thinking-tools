@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visual Thinking Tools</title>
-<meta name="description" content="See the picture you need at each stage, from the first idea to the finished work, for software, games, animation, film, brands and music.">
+<meta name="description" content="Write one goal and break it into small pictures, from why you want it to what you can do today. Or follow one of 40 finished examples.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d2a44'/%3E%3Cpath d='M7 25C14 25 13 9 19 9s4 7 6 7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='19' cy='9' r='4' fill='%23e2364a'/%3E%3C/svg%3E">
 <script>
@@ -18,16 +18,22 @@
 </head>
 <body class="reader">
 <header class="bar">
-  <a class="brand" href="#" id="home">Visual Thinking Tools</a>
+  <a class="brand" href="#" id="home">Visual Thinking<span class="long"> Tools</span></a>
   <nav class="tabs" id="tabs" aria-label="Paths" hidden></nav>
+  <a class="btn" href="guide.html">Your guides</a>
   <a class="btn" href="tools.html">All tools</a>
   <button class="btn icon" id="themeBtn" aria-label="Switch to dark theme"></button>
 </header>
 
 <main id="start">
   <div class="hello">
-    <h1>What are you working on?</h1>
-    <p>Pick one. Follow it one picture at a time, from the first question to the finished thing.</p>
+    <h1>What do you want to do?</h1>
+    <form class="goalform" id="goalform">
+      <input id="goal" maxlength="60" placeholder="Move to a new home" aria-label="Your goal" autocomplete="off" required>
+      <button class="btn solid">Break it down</button>
+    </form>
+    <p>Eight small questions. Each answer becomes a picture.</p>
+    <p class="or">Or follow a finished example:</p>
     <div class="jump" id="jump"></div>
   </div>
   <div class="goals" id="goals"></div>
